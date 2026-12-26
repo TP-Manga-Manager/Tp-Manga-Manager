@@ -19,13 +19,13 @@ Application de gestion d'un catalogue de 100 mangas, développée progressivemen
 | 11 | Disposition du menu | [Etape_11](Etape_11/) |
 | 12 | Ajout, modification, suppression et persistance JSON | [Etape_12](Etape_12/) |
 
-Versions complémentaires : [Extension graphique](ExtensionGraphique/), [MangaManagerExpert](MangaManagerExpert/), puis **[MangaManagerFinal](MangaManagerFinal/)**, la version à présenter. Les fichiers de départ restent consultables dans [la version historique](https://github.com/imankass576-hub/Tp-Manga-Manager/tree/438ecf233f5c18c581798ccd6f6e44fbd98180b6/Original).
+Versions complémentaires : [Extension graphique](ExtensionGraphique/), [MangaManagerExpert](MangaManagerExpert/), puis **[MangaManagerFinal](MangaManagerFinal/)**, la version à présenter. Les fichiers de départ restent consultables dans [la version historique](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/tree/438ecf233f5c18c581798ccd6f6e44fbd98180b6/Original).
 
 ## Historique de progression
 
-- [10 décembre 2026 — ajout des étapes 1 à 5](https://github.com/imankass576-hub/Tp-Manga-Manager/commit/3e17f4b).
-- [16 décembre 2026 — mise à jour de l'étape 5 et nettoyage](https://github.com/imankass576-hub/Tp-Manga-Manager/commit/438ecf233f5c18c581798ccd6f6e44fbd98180b6).
-- [26 décembre 2026 — ajout des étapes 6 à 12, des extensions, de la documentation et des tests](https://github.com/imankass576-hub/Tp-Manga-Manager/commit/73a815270377917be2d45972de0dc6e5d9118ee1).
+- [10 décembre 2026 — ajout des étapes 1 à 5](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/commit/3e17f4b).
+- [16 décembre 2026 — mise à jour de l'étape 5 et nettoyage](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/commit/438ecf233f5c18c581798ccd6f6e44fbd98180b6).
+- [26 décembre 2026 — ajout des étapes 6 à 12, des extensions, de la documentation et des tests](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/commit/73a815270377917be2d45972de0dc6e5d9118ee1).
 
 Les sources, les données et les captures des étapes 1 à 5 des premiers commits sont conservées à l'identique. La finalisation a ajouté le schéma de flux et sa documentation à l'étape 1 et retiré les exécutables générés, conformément au guide du TP. Les anciennes versions restent accessibles par les commits ci-dessus.
 
