@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "source": "Fixture fictive - test hors ligne, pas une donnée de Jikan",
+  "mal_id": 102,
+  "title": "Aurore",
+  "original": "Aurore (titre fictif)",
+  "alternatives": ["Aube imaginaire"],
+  "author": "Auteur fictif",
+  "date": "2025-04-15",
+  "status": "Terminé",
+  "genres": ["Aventure", "Mystere"],
+  "chapters": 30,
+  "score": 9.2
+}

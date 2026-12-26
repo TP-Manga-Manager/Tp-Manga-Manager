@@ -1,0 +1,106 @@
+{
+  "data": [
+    {
+      "mal_id": 101,
+      "title": "Les Archives du Vent",
+      "chapters": 24,
+      "score": 9.2,
+      "original_title": "Kaze no Kiroku",
+      "alternative_titles": [
+        "Archives du Vent"
+      ],
+      "author": "Auteur fictif",
+      "date": "2025",
+      "status": "En cours",
+      "synopsis": "Une cartographe explore les archives d'une cite imaginaire.",
+      "genres": [
+        "Aventure",
+        "Mystere"
+      ],
+      "media": {
+        "cover": "assets/images/archives_du_vent.png",
+        "trailer": "assets/videos/archives_du_vent_demo.mp4",
+        "audio": {
+          "file": "assets/audio/archives_du_vent_ambiance.mp3",
+          "enabled": true,
+          "volume": 70
+        }
+      },
+      "characters": [
+        {
+          "id": 1,
+          "name": "Nara",
+          "age": null,
+          "height": null,
+          "role": "Cartographe",
+          "description": null,
+          "abilities": [
+            "Cartographie"
+          ],
+          "image": null
+        },
+        {
+          "id": 2,
+          "name": "Tilo",
+          "age": 20,
+          "height": null,
+          "role": "Archiviste",
+          "description": null,
+          "abilities": [],
+          "image": null
+        }
+      ]
+    },
+    {
+      "mal_id": 102,
+      "title": "Aurore",
+      "chapters": null,
+      "score": 9.2,
+      "media": {
+        "cover": "assets/images/introuvable.png",
+        "trailer": "assets/videos/introuvable.mp4",
+        "audio": {
+          "file": "assets/audio/introuvable.mp3",
+          "enabled": true,
+          "volume": 70
+        }
+      }
+    },
+    {
+      "mal_id": 103,
+      "title": "Cite des Brumes",
+      "chapters": 0,
+      "score": 0,
+      "media": {
+        "cover": "../hors_projet.png",
+        "audio": {
+          "file": "assets/audio/archives_du_vent_ambiance.mp3",
+          "enabled": false,
+          "volume": 25
+        }
+      }
+    },
+    {
+      "mal_id": 104,
+      "title": "Horizons",
+      "chapters": 5
+    },
+    {
+      "mal_id": 105,
+      "title": "Lumiere",
+      "chapters": "invalide",
+      "score": 12
+    },
+    {
+      "mal_id": 101,
+      "title": "Doublon a ignorer",
+      "chapters": 6,
+      "score": 8
+    },
+    {
+      "mal_id": 106,
+      "chapters": 10,
+      "score": 8
+    }
+  ]
+}

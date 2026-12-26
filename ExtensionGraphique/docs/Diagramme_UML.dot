@@ -1,0 +1,29 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", pad=0.30, nodesep=0.40, ranksep=0.80, splines=polyline, fontname="DejaVu Sans", labelloc=t, label="Manga Manager — diagramme de classes (étape 12)", fontsize=22, dpi=150];
+  node [shape=record, style="filled", fillcolor="#f1f5f9", color="#46627c", fontname="DejaVu Sans", fontsize=10, margin="0.13,0.1"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#46627c"];
+  App [label="{Application|- bibliotheque : Bibliotheque\l- audio : AudioService\l- interface : InterfaceConsole\l- fichierActuel : string\l|+ executer() : int\l- menuGestion()\l- menuGestionPersonnages()\l- enregistrer(brouillon) : bool\l}"];
+  Biblio [label="{Bibliotheque|- mangas : vector\<Manga\>\l- sourceJson : string\l- fichierCharge : string\l- enregistrementsIgnores : bool\l|+ charger(fichier) : bool\l+ sauvegarder() : bool\l+ ajouterManga(manga) : bool\l+ rechercherParId(id) : Manga*\l+ supprimerManga(id) : bool\l+ trierMultiCriteres()\l+ filtrerParScore(minimum)\l+ rechercherPersonnageGlobal(nom)\l}"];
+  Manga [label="{Manga|- id : int\l- titre : string\l- chapitres : optional\<int\>\l- score : optional\<double\>\l- informations complementaires\l- media : Media\l- personnages : vector\<Personnage\>\l|+ getId() : int\l+ setTitre(titre)\l+ afficherFicheComplete()\l+ rechercherPersonnageParId(id)\l+ ajouterPersonnage(p) : bool\l+ modifierPersonnage(p) : bool\l+ supprimerPersonnage(id) : bool\l}"];
+  Personnage [label="{Personnage|- id : int\l- nom : string\l- age : optional\<int\>\l- taille : optional\<double\>\l- role : string\l- description : string\l- capacites : vector\<string\>\l- image : string\l|+ getId() : int\l+ getNom() : const string&\l+ afficherFiche() const\l+ afficherResume() const\l}"];
+  Media [label="{Media|+ couverture : string\l+ bandeAnnonce : string\l+ audio : string\l+ audioActif : bool\l+ volume : int\l}"];
+  Audio [label="{AudioService|- idManga : int\l- sonGlobalActif : bool\l- volumeGlobal : int\l- volumePiste : int\l|+ jouer()\l+ pause()\l+ reprendre()\l+ arreter()\l+ setVolumeGlobal(volume) : bool\l}"];
+  Interface [label="{InterfaceConsole|- position : Disposition\l- derniereAction : string\l|+ chargerConfig()\l+ modifierDisposition(choix) : bool\l+ afficherAccueil(nombre, largeur)\l}"];
+  Console [label="{ConsoleService|+ largeur() : int\l+ hauteur() : int\l+ basculerPleinEcran()\l+ modeFenetre()\l+ effacer()\l}"];
+  MediaService [label="{MediaService|+ verifier(chemin, type, resultat) : bool\l+ ouvrir(chemin, type) : bool\l}"];
+  Json [label="{JsonManager|+ enregistrer(fichier, sourceAttendue,\l   nouveauJson, erreur) : bool\l}"];
+  {rank=same; Biblio; Audio; Interface; MediaService}
+  {rank=same; Manga; Json; Console}
+  {rank=same; Personnage; Media}
+  App -> Biblio [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1"];
+  App -> Audio [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1"];
+  App -> Interface [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1"];
+  App -> MediaService [style=dashed, arrowhead=open, label="utilise"];
+  Biblio -> Manga [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
+  Manga -> Personnage [dir=both, arrowtail=diamond, arrowhead=none, headlabel="0..*"];
+  Manga -> Media [dir=both, arrowtail=diamond, arrowhead=none, headlabel="1"];
+  Biblio -> Json [style=dashed, arrowhead=open, label="utilise"];
+  Interface -> Console [style=dashed, arrowhead=open, label="utilise"];
+  Audio -> MediaService [style=dashed, arrowhead=open, label="verifie"];
+  App -> Console [style=dashed, arrowhead=open, constraint=false];
+}

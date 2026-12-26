@@ -1,1 +1,27 @@
-/.vscode
+# IDE, fichiers locaux et compilation
+.vscode/
+build/
+build_*/
+CMakeFiles/
+CMakeCache.txt
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+*.so
+*.user
+
+# Données générées, préférences, sauvegardes et caches
+*.bak
+*.profils.json
+*.profils.json.lock
+*.cache_jikan/
+interface_graphique.ini
+tests/mangas_travail*.json
+tests/mangas_api_test.json
+tests/mangas_expert_test.json
+tests/mangas_demo_horsligne.json
+tests/mangas_video_*.json
+.env
+.env.*

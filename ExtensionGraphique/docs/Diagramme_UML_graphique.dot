@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.55, ranksep=0.65, labelloc=t, label="Manga Manager — architecture graphique", fontname="DejaVu Sans", fontsize=22, dpi=150];
+  node [shape=record, style=filled, fillcolor="#eaf3f4", color="#46746f", fontname="DejaVu Sans", fontsize=11];
+  edge [color="#46627c", fontname="DejaVu Sans", fontsize=10];
+  GUI [label="{InterfaceGraphique|- bibliotheque : Bibliotheque\l- idSelection : int\l- lecteurAudio / lecteurVideo\l|+ ouvrirCatalogue()\l+ actualiser()\l- afficherFiche()\l- editerManga() / editerPersonnage()\l- enregistrer()\l}"];
+  Qt [label="{Qt 6|QMainWindow\lQMediaPlayer\lQAudioOutput\lQVideoWidget\lQSettings\l}"];
+  C [label="{Application|InterfaceConsole (version conservée)\l}"];
+  B [label="{Bibliotheque|- mangas : vector\<Manga\>\l|+ charger()\l+ sauvegarder()\l+ ajouterManga()\l+ rechercherParId()\l}"];
+  M [label="{Manga|- id, titre, score, chapitres\l- genres, synopsis, media\l|+ rechercherPersonnageParId()\l+ ajouterPersonnage()\l+ modifierPersonnage()\l+ supprimerPersonnage()\l}"];
+  P [label="{Personnage|- id, nom, âge, taille\l- rôle, description, capacités, image\l}"];
+  J [label="{JsonManager|+ enregistrer() : bool\l}"];
+  S [label="{MediaService|+ verifier() : bool\l+ ouvrir() : bool\l}"];
+  Media [label="{Media|couverture, bande annonce, audio\lactivation, volume\l}"];
+  GUI -> Qt [style=dashed,label="utilise"];
+  GUI -> B [dir=both,arrowtail=diamond,arrowhead=none];
+  GUI -> S [style=dashed,label="vérifie les fichiers"];
+  C -> B [dir=both,arrowtail=diamond,arrowhead=none];
+  B -> M [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+  B -> J [style=dashed,label="sauvegarde"];
+  M -> P [dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"];
+  M -> Media [dir=both,arrowtail=diamond,arrowhead=none];
+}

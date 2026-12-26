@@ -1,0 +1,505 @@
+#include "Application.h"
+#include "MediaService.h"
+#include "ConsoleService.h"
+#include <algorithm>
+#include <cctype>
+#include <iostream>
+#include <sstream>
+#include <iomanip>
+#include <cstdlib>
+
+int Application::lireEntier()
+{
+    string ligne;
+    int valeur;
+    char reste;
+    while (true)
+    {
+        if (!getline(cin, ligne))
+            exit(0);
+        stringstream flux(ligne);
+        if (flux >> valeur && !(flux >> reste))
+            return valeur;
+        cout << "Saisie invalide. Entrez un entier : ";
+    }
+}
+
+double Application::lireScore()
+{
+    string ligne;
+    double score;
+    char reste;
+    while (true)
+    {
+        if (!getline(cin, ligne))
+            exit(0);
+        stringstream flux(ligne);
+        // -1 permet de signaler un score inconnu sans lui donner une fausse note.
+        if (flux >> score && !(flux >> reste) &&
+            (score == -1 || (score >= 0 && score <= 10)))
+            return score;
+        cout << "Entrez un score entre 0 et 10 (-1 si inconnu) : ";
+    }
+}
+
+void Application::afficherMenu() const
+{
+    interface.afficherAccueil(bibliotheque.nombreMangas());
+}
+
+void Application::menuRecherche()
+{
+    cout << "\n===== RECHERCHE =====\n"
+         << "1. Rechercher par titre\n2. Rechercher par ID\n0. Retour\nVotre choix : ";
+    switch (lireEntier())
+    {
+        case 1:
+        {
+            string titre;
+            cout << "Entrez le titre : ";
+            getline(cin, titre);
+            if (titre.empty())
+            {
+                cout << "Titre vide.\n";
+                break;
+            }
+            auto resultats = bibliotheque.rechercherParTitre(titre);
+            for (const Manga& m : resultats)
+                m.afficherInformations();
+            if (resultats.empty())
+                cout << "Aucun manga trouve.\n";
+            cout << "Resultats : " << resultats.size() << '\n';
+            break;
+        }
+        case 2: consulterDetails(); break;
+        case 0: break;
+        default: cout << "Choix invalide.\n";
+    }
+}
+
+void Application::menuTri()
+{
+    cout << "\n===== TRI DES MANGAS =====\n"
+         << "1. Trier par ID\n2. Trier par titre\n"
+         << "3. Trier par chapitres\n4. Trier par score\n"
+         << "5. Trier par score puis par titre\n0. Retour\nVotre choix : ";
+    switch (lireEntier())
+    {
+        case 1: bibliotheque.trierParId(); break;
+        case 2: bibliotheque.trierParTitre(); break;
+        case 3:
+            bibliotheque.trierParChapitres();
+            cout << "Chapitres inconnus places a la fin.\n";
+            break;
+        case 4: bibliotheque.trierParScore(); break;
+        case 5: bibliotheque.trierMultiCriteres(); break;
+        case 0: return;
+        default: cout << "Choix invalide.\n"; return;
+    }
+    cout << "Tri effectue avec succes.\n";
+    bibliotheque.afficher();
+}
+
+void Application::filtrerScore()
+{
+    cout << "\n===== FILTRAGE PAR SCORE =====\nEntrez le score minimal : ";
+    double minimum = lireScore();
+    while (minimum < 0)
+    {
+        cout << "Le minimum doit etre entre 0 et 10 : ";
+        minimum = lireScore();
+    }
+    auto resultats = bibliotheque.filtrerParScore(minimum);
+    if (resultats.empty())
+        cout << "Aucun manga ne correspond au filtre.\n";
+    for (const Manga& m : resultats)
+        m.afficherInformations();
+    cout << "Nombre de resultats : " << resultats.size() << '\n';
+}
+
+// Etape 6 : fiche detaillee associee a l'ID choisi.
+void Application::consulterDetails()
+{
+    cout << "Entrez l'identifiant du manga : ";
+    int id = lireEntier();
+    Manga* manga = bibliotheque.rechercherParId(id);
+    if (manga == nullptr)
+    {
+        cout << "Manga introuvable.\n";
+        return;
+    }
+    manga->afficherFicheComplete();
+    audio.selectionner(manga->getId(), manga->getMedia());
+    menuMedia(*manga);
+}
+
+// Etape 7 : ouverture des ressources dans un logiciel externe.
+void Application::menuMedia(const Manga& manga)
+{
+    int choix;
+    do
+    {
+        cout << "\n===== MULTIMEDIA =====\n"
+             << "1. Ouvrir la couverture\n"
+             << "2. Lire la bande-annonce\n"
+             << "3. Gestion du son\n"
+             << "4. Consulter les personnages\n"
+             << "0. Retour au menu principal\nVotre choix : ";
+        choix = lireEntier();
+        switch (choix)
+        {
+            case 1:
+                MediaService::ouvrir(manga.getMedia().couverture, TypeMedia::Image);
+                break;
+            case 2:
+                MediaService::ouvrir(manga.getMedia().bandeAnnonce, TypeMedia::Video);
+                break;
+            case 3:
+                menuAudio(manga);
+                break;
+            case 4:
+                menuPersonnages(manga);
+                break;
+            case 0: break;
+            default: cout << "Choix invalide.\n";
+        }
+    } while (choix != 0);
+}
+
+// Etape 8 : controles audio lies au manga selectionne.
+void Application::menuAudio(const Manga& manga)
+{
+    audio.selectionner(manga.getId(), manga.getMedia());
+    int choix;
+    do
+    {
+        cout << "\n===== GESTION DU SON =====\n";
+        audio.afficherEtat();
+        cout << "1. Lecture (Play)\n"
+             << "2. Pause\n"
+             << "3. Reprise (Resume)\n"
+             << "4. Arret (Stop)\n"
+             << "5. Activer / desactiver le son global\n"
+             << "6. Regler le volume global\n"
+             << "7. Regler le volume de la piste\n"
+             << "8. Activer / desactiver cette piste\n"
+             << "0. Retour au menu multimedia\nVotre choix : ";
+        choix = lireEntier();
+        switch (choix)
+        {
+            case 1: audio.jouer(); break;
+            case 2: audio.pause(); break;
+            case 3: audio.reprendre(); break;
+            case 4: audio.arreter(); break;
+            case 5: audio.basculerSonGlobal(); break;
+            case 6:
+                cout << "Volume global (0 a 100) : ";
+                audio.setVolumeGlobal(lireEntier());
+                break;
+            case 7:
+                cout << "Volume piste (0 a 100) : ";
+                audio.setVolumePiste(lireEntier());
+                break;
+            case 8: audio.basculerPiste(); break;
+            case 0: break;
+            default: cout << "Choix invalide.\n";
+        }
+    } while (choix != 0);
+}
+
+// Etape 9 : liste et fiche de chaque personnage d'un manga.
+void Application::menuPersonnages(const Manga& manga)
+{
+    cout << "\n===== PERSONNAGES : " << manga.getTitre() << " =====\n";
+    manga.afficherPersonnages();
+    if (manga.getPersonnages().empty())
+        return;
+    while (true)
+    {
+        cout << "ID du personnage (0 = Retour) : ";
+        int id = lireEntier();
+        if (id == 0)
+            return;
+        const Personnage* p = manga.rechercherPersonnageParId(id);
+        if (!p)
+        {
+            cout << "Personnage introuvable dans ce manga.\n";
+            continue;
+        }
+        p->afficherFiche();
+        if (!p->getImage().empty())
+        {
+            cout << "Ouvrir le portrait ? (1 = Oui, 0 = Non) : ";
+            if (lireEntier() == 1)
+                MediaService::ouvrir(p->getImage(), TypeMedia::Image);
+        }
+    }
+}
+
+void Application::rechercherPersonnage()
+{
+    cout << "Nom ou partie du nom du personnage : ";
+    string nom;
+    getline(cin, nom);
+    if (nom.find_first_not_of(" \t\r\n") == string::npos)
+    {
+        cout << "Nom vide.\n";
+        return;
+    }
+    bibliotheque.rechercherPersonnageGlobal(nom);
+}
+
+// Les operations de l'etape 5 restent en memoire. La sauvegarde viendra a l'etape 12.
+void Application::ajouter()
+{
+    cout << "\n===== AJOUT =====\nID : ";
+    int id = lireEntier();
+    if (id <= 0 || bibliotheque.rechercherParId(id) != nullptr)
+    {
+        cout << "ID invalide ou deja utilise.\n";
+        return;
+    }
+    string titre;
+    cout << "Titre : ";
+    getline(cin, titre);
+    if (titre.find_first_not_of(" \t\r\n") == string::npos)
+    {
+        cout << "Titre invalide.\n";
+        return;
+    }
+    cout << "Chapitres (-1 si inconnu) : ";
+    int nombre = lireEntier();
+    if (nombre < -1)
+    {
+        cout << "Nombre de chapitres invalide.\n";
+        return;
+    }
+    cout << "Score (-1 si inconnu) : ";
+    double score = lireScore();
+    bibliotheque.ajouterManga(Manga(id, titre,
+        nombre == -1 ? nullopt : optional<int>(nombre),
+        score == -1 ? nullopt : optional<double>(score)));
+    cout << "Manga ajoute en memoire.\n";
+}
+
+void Application::modifier()
+{
+    cout << "\n===== MODIFICATION =====\nID du manga : ";
+    int id = lireEntier();
+    Manga* manga = bibliotheque.rechercherParId(id);
+    if (!manga)
+    {
+        cout << "Manga introuvable.\n";
+        return;
+    }
+    string titre;
+    cout << "Nouveau titre : ";
+    getline(cin, titre);
+    if (titre.find_first_not_of(" \t\r\n") == string::npos)
+    {
+        cout << "Titre invalide.\n";
+        return;
+    }
+    cout << "Nouveau nombre de chapitres (-1 si inconnu) : ";
+    int nombre = lireEntier();
+    if (nombre < -1)
+    {
+        cout << "Nombre invalide.\n";
+        return;
+    }
+    cout << "Nouveau score (-1 si inconnu) : ";
+    double score = lireScore();
+    // Les donnees enrichies sont conservees.
+    manga->setTitre(titre);
+    manga->setChapitres(nombre == -1 ? nullopt : optional<int>(nombre));
+    manga->setScore(score == -1 ? nullopt : optional<double>(score));
+    cout << "Manga modifie en memoire.\n";
+}
+
+void Application::supprimer()
+{
+    cout << "\n===== SUPPRESSION =====\nID du manga : ";
+    int id = lireEntier();
+    if (!bibliotheque.rechercherParId(id))
+    {
+        cout << "Manga introuvable.\n";
+        return;
+    }
+    cout << "Confirmer ? (1 = Oui, 0 = Non) : ";
+    if (lireEntier() == 1 && bibliotheque.supprimerManga(id))
+        cout << "Manga supprime en memoire.\n";
+    else
+        cout << "Suppression annulee.\n";
+}
+
+void Application::menuGestion()
+{
+    cout << "\n===== GESTION DES MANGAS =====\n"
+         << "1. Ajouter un manga\n2. Modifier un manga\n"
+         << "3. Supprimer un manga\n0. Retour\nVotre choix : ";
+    switch (lireEntier())
+    {
+        case 1: ajouter(); break;
+        case 2: modifier(); break;
+        case 3: supprimer(); break;
+        case 0: break;
+        default: cout << "Choix invalide.\n";
+    }
+}
+
+void Application::menuParametres()
+{
+    cout << "\n===== PARAMETRES =====\n1. Nombre total de mangas\n"
+         << "2. Recharger le fichier JSON\n0. Retour\nVotre choix : ";
+    switch (lireEntier())
+    {
+        case 1: cout << "Total : " << bibliotheque.nombreMangas() << " mangas.\n"; break;
+        case 2:
+            cout << "Les modifications en memoire seront perdues.\n"
+                 << "Confirmer ? (1 = Oui, 0 = Non) : ";
+            if (lireEntier() == 1)
+            {
+                if (bibliotheque.charger(fichierActuel))
+                {
+                    bibliotheque.trierParId();
+                    cout << "Chargement reussi.\n";
+                }
+                else
+                    cout << "Echec : ancienne collection conservee.\n";
+            }
+            break;
+        case 0: break;
+        default: cout << "Choix invalide.\n";
+    }
+}
+
+// Commandes textuelles : n'intercepte pas les touches du logiciel hote.
+// Le F11 physique de VS Code appartient a VS Code, pas au programme C++.
+int Application::lireChoixPrincipal()
+{
+    while (true)
+    {
+        string ligne;
+        if (!getline(cin, ligne))
+            return 0;
+
+        size_t debut = ligne.find_first_not_of(" \t\r");
+        size_t fin = ligne.find_last_not_of(" \t\r");
+        string commande = debut == string::npos ? "" : ligne.substr(debut, fin - debut + 1);
+        transform(commande.begin(), commande.end(), commande.begin(),
+                  [](unsigned char c) { return static_cast<char>(tolower(c)); });
+
+        if (commande == "f11")
+            ConsoleService::basculerPleinEcran();
+        else if (commande == "esc" || commande == "echap")
+            ConsoleService::modeFenetre();
+        else if (commande == "q")
+        {
+            cout << "Confirmer la sortie ? (1 = Oui, 0 = Non) : ";
+            if (lireEntier() == 1)
+                return 0;
+            cout << "Sortie annulee.\n";
+        }
+        else
+        {
+            int valeur;
+            char reste;
+            stringstream flux(commande);
+            if (flux >> valeur && !(flux >> reste))
+                return valeur;
+            cout << "Saisie invalide.\n";
+        }
+        afficherMenu();
+    }
+}
+
+void Application::menuAffichage()
+{
+    int choix;
+    do
+    {
+        cout << "\n===== AFFICHAGE CONSOLE =====\n"
+             << "1. Essayer le basculement plein ecran\n"
+             << "2. Revenir au mode fenetre\n"
+             << "3. Dimensions actuelles\n"
+             << "0. Retour au menu principal\nVotre choix : ";
+        choix = lireEntier();
+        switch (choix)
+        {
+            case 1: ConsoleService::basculerPleinEcran(); break;
+            case 2: ConsoleService::modeFenetre(); break;
+            case 3: ConsoleService::dimensions(); break;
+            case 0: break;
+            default: cout << "Choix invalide.\n";
+        }
+    } while (choix != 0);
+}
+
+void Application::menuDisposition()
+{
+    cout << "\n===== DISPOSITION DU MENU =====\n"
+         << "Position actuelle : " << interface.nomDisposition() << '\n'
+         << "1. Horizontal en haut\n"
+         << "2. Horizontal en bas\n"
+         << "3. Vertical a gauche\n"
+         << "4. Vertical a droite\n"
+         << "0. Retour\nVotre choix : ";
+    int choix = lireEntier();
+    if (choix != 0)
+        interface.modifierDisposition(choix);
+}
+
+void Application::traiterChoixUtilisateur(int choix)
+{
+    switch (choix)
+    {
+        case 1: bibliotheque.afficher(); break;
+        case 2: menuRecherche(); break;
+        case 3: bibliotheque.afficherTop5(); break;
+        case 4: menuTri(); break;
+        case 5: consulterDetails(); break;
+        case 6: audio.arreter(); menuGestion(); break;
+        case 7: filtrerScore(); break;
+        case 8: audio.arreter(); menuParametres(); break;
+        case 9: rechercherPersonnage(); break;
+        case 10: menuAffichage(); break;
+        case 11: menuDisposition(); break;
+        case 0: cout << "Au revoir !\n"; break;
+        default: cout << "Choix invalide. Reessayez.\n";
+    }
+}
+
+int Application::executer(const string& nomFichier)
+{
+    fichierActuel = nomFichier;
+    if (!bibliotheque.charger(fichierActuel))
+        return 1;
+    bibliotheque.trierParId();
+    interface.chargerConfig();
+    string ligne;
+
+    while (true)
+    {
+        ConsoleService::effacer();
+        afficherMenu();
+        int choix = lireChoixPrincipal();
+
+        if (choix == 0)
+        {
+            traiterChoixUtilisateur(0);
+            break;
+        }
+
+        ConsoleService::effacer();
+        string action = InterfaceConsole::nomAction(choix);
+        interface.afficherNavigation(action);
+        traiterChoixUtilisateur(choix);
+        interface.memoriserAction(action);
+
+        // Les resultats restent visibles jusqu'au retour explicite.
+        cout << "\nAppuyez sur Entree pour revenir au menu principal...";
+        if (!getline(cin, ligne))
+            break;
+    }
+    return 0;
+}

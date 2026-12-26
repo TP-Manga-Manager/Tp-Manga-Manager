@@ -1,0 +1,25 @@
+digraph G {
+  graph [rankdir=TB,bgcolor="white",pad=0.3,labelloc=t,label="Manga Manager — fonctionnement graphique",fontname="DejaVu Sans",fontsize=22,dpi=150];
+  node [shape=box,style="rounded,filled",color="#46746f",fillcolor="#eaf3f4",fontname="DejaVu Sans",fontsize=11];
+  edge [fontname="DejaVu Sans",color="#46627c",fontsize=10];
+  debut [label="Démarrage Qt / chargement JSON"];
+  val [shape=diamond,label="Catalogue valide ?"];
+  err [label="Message d'erreur\nChoisir un autre JSON"];
+  fenetre [label="Fenêtre : catalogue, navigation, fiche",fillcolor="#d5eee7"];
+  action [shape=diamond,label="Action utilisateur"];
+  lire [label="Recherche / tri / fiche"];
+  media [label="Vérifier les chemins et lire les médias"];
+  crud [label="Formulaire et confirmation\nCopie de la bibliothèque"];
+  save [label="JsonManager : temporaire, contrôle, .bak, remplacement"];
+  ok [shape=diamond,label="Sauvegarde réussie ?"];
+  garder [label="Conserver le catalogue précédent",fillcolor="#fce9e3"];
+  maj [label="Remplacer les données en mémoire\nActualiser la fenêtre",fillcolor="#d5eee7"];
+  lecture [label="Mon espace : profil, favoris, suivi, recommandations"];
+  ecriture [label="QSaveFile : fichier de profils séparé (JSON)"];
+  fin [label="Quitter"];
+  action -> lecture; lecture -> ecriture [label="modification"]; lecture -> fenetre [label="consultation"]; ecriture -> fenetre;
+  debut -> val; val->fenetre [label="oui"]; val->err [label="non"]; err->debut;
+  fenetre->action; action->lire; action->media; action->crud; action->fin;
+  lire->fenetre; media->fenetre; crud->save; save->ok; ok->garder [label="non"]; ok->maj [label="oui"];
+  garder->fenetre; maj->fenetre;
+}

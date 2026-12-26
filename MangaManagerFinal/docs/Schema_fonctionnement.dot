@@ -1,0 +1,36 @@
+digraph Flux {
+  graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.45, fontname="DejaVu Sans", labelloc=t, label="Manga Manager — fonctionnement et sauvegarde", fontsize=22, dpi=150];
+  node [shape=box, style="rounded,filled", color="#46627c", fillcolor="#f1f5f9", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.09"];
+  edge [fontname="DejaVu Sans", color="#46627c", fontsize=10];
+  debut [shape=oval, label="Démarrage"];
+  charger [label="Charger et valider mangas.json\nConstruire les objets Manga / Personnage"];
+  valide [shape=diamond, style=filled, label="Chargement\nréussi ?"];
+  finErreur [shape=oval, fillcolor="#fce8e5", label="Message d'erreur\nFin du programme"];
+  menu [label="Menu principal\nCatalogue, recherche, tri, médias, affichage, gestion", fillcolor="#dbeafe"];
+  choix [shape=diamond, style=filled, label="Action ?"];
+  consulter [label="Consultation / recherche / média / affichage"];
+  brouillon [label="CRUD : copier la bibliothèque\nValider identifiant, saisie, confirmation"];
+  correct [shape=diamond, style=filled, label="Modification\nvalide ?"];
+  preparer [label="Sérialiser en JSON\nÉcrire et relire le fichier temporaire"];
+  securite [label="Vérifier la source et le temporaire\nConserver l'ancienne version dans .bak"];
+  succes [shape=diamond, style=filled, label="Remplacement\nréussi ?"];
+  abandon [label="Annuler la modification\nConserver les anciennes données", fillcolor="#fce8e5"];
+  nouveau [label="Valider le nouveau catalogue en mémoire\nJSON prêt pour le prochain démarrage", fillcolor="#dcfce7"];
+  fin [shape=oval, label="Quitter"];
+  debut -> charger -> valide;
+  valide -> menu [label="oui"];
+  valide -> finErreur [label="non"];
+  menu -> choix;
+  choix -> consulter [label="consulter"];
+  choix -> brouillon [label="gérer"];
+  choix -> fin [label="quitter"];
+  consulter -> menu;
+  brouillon -> correct;
+  correct -> preparer [label="oui"];
+  correct -> abandon [label="non"];
+  preparer -> securite -> succes;
+  succes -> abandon [label="non"];
+  succes -> nouveau [label="oui"];
+  abandon -> menu;
+  nouveau -> menu;
+}

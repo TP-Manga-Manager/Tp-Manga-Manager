@@ -1,0 +1,60 @@
+# Manga Manager — TP C++
+
+Application de gestion d'un catalogue de 100 mangas, développée progressivement en C++17. Le projet comprend les douze étapes du TP et une extension graphique Qt 6. Le catalogue réel est inclus dans chaque jalon ; les petits catalogues fictifs servent uniquement à tester les fonctionnalités.
+
+## Parcours du projet
+
+| Étape | Fonctionnalité | Dossier |
+| --- | --- | --- |
+| 1 | Lecture manuelle, correction, tri et affichage | [Etape1](Etape1/) · [Schéma original](Etape1/Schema_flux_Etape1.webp) |
+| 2 | Lecture JSON structurée et validation | [Etape2](Etape2/) |
+| 3 | Modèle objet : Manga, Bibliotheque, Application | [Etape3](Etape3/) · [UML](Etape3/Diagramme_UML.png) |
+| 4 | Navigation et menu interactif | [Etape4](Etape4/) |
+| 5 | Recherche, classement, tris et filtres | [Etape5](Etape5/) |
+| 6 | Métadonnées et fiches enrichies | [Etape6](Etape6/) |
+| 7 | Couverture et vidéo | [Etape7](Etape7/) |
+| 8 | Gestion du son | [Etape8](Etape8/) |
+| 9 | Personnages et recherche | [Etape9](Etape9/) |
+| 10 | Modes d'affichage | [Etape10](Etape10/) |
+| 11 | Disposition du menu | [Etape11](Etape11/) |
+| 12 | Ajout, modification, suppression et persistance JSON | [Etape12](Etape12/) |
+
+Versions complémentaires : [Extension graphique](ExtensionGraphique/), [MangaManagerExpert](MangaManagerExpert/), puis **[MangaManagerFinal](MangaManagerFinal/)**, la version à présenter. Le dossier [Original](Original/) conserve les fichiers de départ.
+
+## Exécuter la version finale (Windows)
+
+Prérequis : MSYS2 UCRT64, GCC compatible C++17, CMake ≥ 3.15, Ninja, Qt ≥ 6.2 avec Widgets, Multimedia, MultimediaWidgets et Network ; Python 3 pour les tests facultatifs. Utiliser le terminal UCRT64.
+
+Depuis la racine du dépôt :
+
+```bash
+cd MangaManagerFinal
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j2
+./build/manga_graphique.exe
+```
+
+Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt : configurer un autre dossier avec `-DMANGA_GUI=OFF`. Les médias sont des ressources locales (PNG, MP4 et MP3) ; le lecteur Windows ou le backend multimédia Qt doit prendre en charge ces formats.
+
+[Instructions détaillées, architecture et mode hors ligne](MangaManagerFinal/README_FINAL.md).
+
+## Documentation et démonstration
+
+- [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
+- [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
+- [UML et flux console final](Etape12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
+- [Vidéo de démonstration V2](Demonstration_MangaManager_V2.mp4).
+- [Captures d'écran réelles](MangaManagerFinal/docs/Captures/).
+- [Bilan de vérification et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
+
+## Tests
+
+Depuis `MangaManagerFinal` après compilation :
+
+```bash
+ctest --test-dir build --output-on-failure
+python tests/test_etape12.py build/manga_etape12.exe
+python tests/test_cas_limites.py build/manga_etape12.exe
+```
+
+Les scénarios testent les copies temporaires des catalogues, notamment les données absentes, doublons, fichiers invalides et sauvegardes. La démonstration hors ligne utilise un cache fictif ; l'import Jikan en ligne dépend du réseau. Les exécutables, profils personnels, caches de travail et sauvegardes générées ne sont pas versionnés.

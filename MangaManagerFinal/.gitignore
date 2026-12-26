@@ -1,0 +1,12 @@
+build/
+*.exe
+*.o
+*.bak
+*.profils.json
+*.profils.json.lock
+interface_graphique.ini
+tests/mangas_travail*.json
+tests/mangas_expert_test.json
+build_corrige/
+*.cache_jikan/
+tests/mangas_api_test.json

@@ -1,0 +1,5 @@
+# Manga Manager — extension graphique
+
+Commencer par [README_GRAPHIQUE.md](README_GRAPHIQUE.md).
+La version console de l'étape 12 reste disponible : [README_Etape12.md](README_Etape12.md).
+Copier votre catalogue corrigé mangas.json dans ce dossier avant le lancement.
