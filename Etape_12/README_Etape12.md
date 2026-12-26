@@ -12,10 +12,10 @@ Téléchargements, puis exécuter :
 
 ```powershell
 cd "$env:USERPROFILE\Desktop\Tp Manga Manager"
-Expand-Archive "$env:USERPROFILE\Downloads\Etape12_corrigee.zip" -DestinationPath Etape12
-Copy-Item .\Etape11\json.hpp .\Etape12
-Copy-Item .\Etape11\mangas.json .\Etape12
-cd Etape12
+Expand-Archive "$env:USERPROFILE\Downloads\Etape12_corrigee.zip" -DestinationPath Etape_12
+Copy-Item .\Etape_11\json.hpp .\Etape_12
+Copy-Item .\Etape_11\mangas.json .\Etape_12
+cd Etape_12
 g++ -std=c++17 -Wall -Wextra main.cpp Manga.cpp Personnage.cpp Bibliotheque.cpp Application.cpp MediaService.cpp AudioService.cpp ConsoleService.cpp InterfaceConsole.cpp JsonManager.cpp -o manga_etape12.exe -lshell32 -lwinmm
 .\manga_etape12.exe
 ```

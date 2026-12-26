@@ -11,10 +11,10 @@ Exécuter les commandes ligne par ligne :
 
 ```powershell
 cd "$env:USERPROFILE\Desktop\Tp Manga Manager"
-Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\Etape10_corrigee.zip" -DestinationPath .\Etape10
-Copy-Item .\Etape9\json.hpp .\Etape10\json.hpp
-Copy-Item .\Etape9\mangas.json .\Etape10\mangas.json
-cd Etape10
+Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\Etape10_corrigee.zip" -DestinationPath .\Etape_10
+Copy-Item .\Etape9\json.hpp .\Etape_10\json.hpp
+Copy-Item .\Etape9\mangas.json .\Etape_10\mangas.json
+cd Etape_10
 g++ -std=c++17 -Wall -Wextra main.cpp Manga.cpp Personnage.cpp Bibliotheque.cpp Application.cpp MediaService.cpp AudioService.cpp ConsoleService.cpp -o manga_etape10.exe -lshell32 -lwinmm
 .\manga_etape10.exe
 ```

@@ -7,14 +7,14 @@ et ses classes métier. La fenêtre graphique est un deuxième exécutable,
 ## 1. Préparer le dossier
 
 Décompresser l'archive dans un dossier **ExtensionGraphique**, à côté de
-Etape12. Copier **Etape12/mangas.json**, la version corrigée à 100 mangas,
+Etape_12. Copier **Etape_12/mangas.json**, la version corrigée à 100 mangas,
 dans ExtensionGraphique. Le json.hpp 3.11.3 est déjà joint (licence MIT).
 Le catalogue de 2 mangas fictifs est un jeu de test séparé. Ne pas remplacer
 le catalogue réel par ce fichier.
 
 Depuis PowerShell à la racine du TP :
 ```powershell
-Copy-Item .\Etape12\mangas.json .\ExtensionGraphique\mangas.json
+Copy-Item .\Etape_12\mangas.json .\ExtensionGraphique\mangas.json
 ```
 
 ## 2. Dépendances Windows (MSYS2 UCRT64)

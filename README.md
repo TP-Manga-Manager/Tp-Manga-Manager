@@ -15,11 +15,21 @@ Application de gestion d'un catalogue de 100 mangas, développée progressivemen
 | 7 | Couverture et vidéo | [Etape7](Etape7/) |
 | 8 | Gestion du son | [Etape8](Etape8/) |
 | 9 | Personnages et recherche | [Etape9](Etape9/) |
-| 10 | Modes d'affichage | [Etape10](Etape10/) |
-| 11 | Disposition du menu | [Etape11](Etape11/) |
-| 12 | Ajout, modification, suppression et persistance JSON | [Etape12](Etape12/) |
+| 10 | Modes d'affichage | [Etape_10](Etape_10/) |
+| 11 | Disposition du menu | [Etape_11](Etape_11/) |
+| 12 | Ajout, modification, suppression et persistance JSON | [Etape_12](Etape_12/) |
 
-Versions complémentaires : [Extension graphique](ExtensionGraphique/), [MangaManagerExpert](MangaManagerExpert/), puis **[MangaManagerFinal](MangaManagerFinal/)**, la version à présenter. Le dossier [Original](Original/) conserve les fichiers de départ.
+Versions complémentaires : [Extension graphique](ExtensionGraphique/), [MangaManagerExpert](MangaManagerExpert/), puis **[MangaManagerFinal](MangaManagerFinal/)**, la version à présenter. Les fichiers de départ restent consultables dans [la version historique](https://github.com/imankass576-hub/Tp-Manga-Manager/tree/438ecf233f5c18c581798ccd6f6e44fbd98180b6/Original).
+
+## Historique de progression
+
+- [10 décembre 2026 — ajout des étapes 1 à 5](https://github.com/imankass576-hub/Tp-Manga-Manager/commit/3e17f4b).
+- [16 décembre 2026 — mise à jour de l'étape 5 et nettoyage](https://github.com/imankass576-hub/Tp-Manga-Manager/commit/438ecf233f5c18c581798ccd6f6e44fbd98180b6).
+- [26 décembre 2026 — ajout des étapes 6 à 12, des extensions, de la documentation et des tests](https://github.com/imankass576-hub/Tp-Manga-Manager/commit/73a815270377917be2d45972de0dc6e5d9118ee1).
+
+Les sources, les données et les captures des étapes 1 à 5 des premiers commits sont conservées à l'identique. La finalisation a ajouté le schéma de flux et sa documentation à l'étape 1 et retiré les exécutables générés, conformément au guide du TP. Les anciennes versions restent accessibles par les commits ci-dessus.
+
+La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste soit dans l'ordre numérique sur GitHub, sans renommer les anciens dossiers.
 
 ## Exécuter la version finale (Windows)
 
@@ -42,7 +52,7 @@ Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt :
 
 - [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
 - [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
-- [UML et flux console final](Etape12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
+- [UML et flux console final](Etape_12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
 - [Vidéo de démonstration V2](Demonstration_MangaManager_V2.mp4).
 - [Captures d'écran réelles](MangaManagerFinal/docs/Captures/).
 - [Bilan de vérification et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).

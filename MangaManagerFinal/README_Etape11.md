@@ -1,7 +1,7 @@
 # Manga Manager — Etape 11 : Navigation et disposition
 
 Cette archive est une version cumulative : elle contient aussi les fonctions
-des etapes precedentes. Garder les anciens dossiers Etape1 a Etape10.
+des etapes precedentes. Garder les anciens dossiers Etape1 a Etape_10.
 Les README des etapes precedentes documentent leurs anciennes versions.
 
 ## Installation sous Windows (PowerShell, depuis VS Code)
@@ -11,10 +11,10 @@ Exécuter les commandes ligne par ligne :
 
 ```powershell
 cd "$env:USERPROFILE\Desktop\Tp Manga Manager"
-Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\Etape11_corrigee.zip" -DestinationPath .\Etape11
-Copy-Item .\Etape10\json.hpp .\Etape11\json.hpp
-Copy-Item .\Etape10\mangas.json .\Etape11\mangas.json
-cd Etape11
+Expand-Archive -LiteralPath "$env:USERPROFILE\Downloads\Etape11_corrigee.zip" -DestinationPath .\Etape_11
+Copy-Item .\Etape_10\json.hpp .\Etape_11\json.hpp
+Copy-Item .\Etape_10\mangas.json .\Etape_11\mangas.json
+cd Etape_11
 g++ -std=c++17 -Wall -Wextra main.cpp Manga.cpp Personnage.cpp Bibliotheque.cpp Application.cpp MediaService.cpp AudioService.cpp ConsoleService.cpp InterfaceConsole.cpp -o manga_etape11.exe -lshell32 -lwinmm
 .\manga_etape11.exe
 ```
