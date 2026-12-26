@@ -1,6 +1,6 @@
 # Application Manga Manager — Windows
 
-[**Télécharger MangaManager_Application.zip**](https://github.com/imankass576-hub/Tp-Manga-Manager/releases/download/v1.0/MangaManager_Application.zip)
+[**Télécharger MangaManager_Application.zip**](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/releases/download/v1.0/MangaManager_Application.zip)
 
 1. Télécharger `MangaManager_Application.zip` en cliquant sur le lien ci-dessus.
 2. Extraire entièrement l’archive ZIP dans un dossier.
