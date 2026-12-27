@@ -37,6 +37,10 @@ private:
     vector<Personnage> personnages;
 
 public:
+    const string& getTitreOriginal() const { return titreOriginal; }
+    const vector<string>& getTitresAlternatifs() const { return titresAlternatifs; }
+    const vector<string>& getGenres() const { return genres; }
+    const string& getAuteur() const { return auteur; }
     Manga();
     Manga(int id, string titre, optional<int> chapitres,
           optional<double> score);

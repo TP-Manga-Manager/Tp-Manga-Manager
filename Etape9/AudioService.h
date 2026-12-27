@@ -8,6 +8,7 @@
 class AudioService
 {
 private:
+    std::wstring alias;
     int idManga = -1;
     std::string chemin;
     bool sonGlobalActif = true;
@@ -22,7 +23,7 @@ private:
     void actualiserEtat();
 
 public:
-    AudioService() = default;
+    explicit AudioService(bool fond = false) : alias(fond ? L"ambiance" : L"manga_audio") {}
     ~AudioService();
     AudioService(const AudioService&) = delete;
     AudioService& operator=(const AudioService&) = delete;

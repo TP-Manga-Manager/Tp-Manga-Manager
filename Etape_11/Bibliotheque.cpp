@@ -261,13 +261,22 @@ bool Bibliotheque::supprimerManga(int id)
     return true;
 }
 
-vector<Manga> Bibliotheque::rechercherParTitre(const string& titre) const
+vector<Manga> Bibliotheque::rechercherParMotCle(const string& titre) const
 {
     vector<Manga> resultats;
     string recherche = minuscules(titre);
+    // Une fiche peut correspondre a plusieurs champs. On ne la renvoie qu'une fois.
     for (const Manga& m : mangas)
-        if (minuscules(m.getTitre()).find(recherche) != string::npos)
-            resultats.push_back(m);
+    {
+        bool trouve = minuscules(m.getTitre()).find(recherche) != string::npos
+                   || minuscules(m.getTitreOriginal()).find(recherche) != string::npos
+                   || minuscules(m.getAuteur()).find(recherche) != string::npos;
+        for (const string& alias : m.getTitresAlternatifs())
+            if (minuscules(alias).find(recherche) != string::npos) trouve = true;
+        for (const string& genre : m.getGenres())
+            if (minuscules(genre).find(recherche) != string::npos) trouve = true;
+        if (trouve) resultats.push_back(m);
+    }
     return resultats;
 }
 

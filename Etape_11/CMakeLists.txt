@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.15)
+project(MangaManager LANGUAGES CXX)
+add_executable(manga_etape11 Application.cpp AudioService.cpp Bibliotheque.cpp ConsoleService.cpp InterfaceConsole.cpp Manga.cpp MediaService.cpp Personnage.cpp main.cpp)
+target_compile_features(manga_etape11 PRIVATE cxx_std_17)
+if(WIN32)
+    target_link_libraries(manga_etape11 PRIVATE shell32 winmm)
+endif()

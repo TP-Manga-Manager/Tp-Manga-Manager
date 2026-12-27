@@ -13,12 +13,13 @@ private:
     vector<Manga> mangas;
 
 public:
+    const vector<Manga>& catalogue() const { return mangas; }
     bool charger(const string& nomFichier);
 
     void ajouterManga(const Manga& manga);
     bool supprimerManga(int id);
 
-    vector<Manga> rechercherParTitre(const string& titre) const;
+    vector<Manga> rechercherParMotCle(const string& titre) const;
     Manga* rechercherParId(int id);
     void rechercherPersonnageGlobal(const string& nom) const;
 
