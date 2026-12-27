@@ -2,6 +2,11 @@
 #include "MediaService.h"
 #include <QtWidgets>
 #include <QImageReader>
+#include <QDesktopServices>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QFile>
 #include <QSaveFile>
 #include <QSet>
 #include <QStandardPaths>
@@ -63,29 +68,19 @@ QString cheminMedia(const std::string& chemin, TypeMedia type) {
     if (!MediaService::verifier(chemin, type, resultat)) return {};
     return q(resultat.u8string());
 }
-// Couverture de remplacement typographique, originale et clairement identifiée.
-QPixmap vignetteOriginale(const Manga& m) {
-    QPixmap image(440,260); image.fill(Qt::transparent);
-    QPainter p(&image); p.setRenderHint(QPainter::Antialiasing);
-    int teinte=(m.getId()%360+360)%360;
-    QLinearGradient fond(0,0,440,260);
-    fond.setColorAt(0,QColor::fromHsv(teinte,125,54));
-    fond.setColorAt(1,QColor::fromHsv((teinte+40)%360,180,115));
-    p.setPen(Qt::NoPen); p.setBrush(fond); p.drawRoundedRect(image.rect(),16,16);
-    p.setPen(QPen(QColor(255,255,255,32),2));
-    for(int i=0;i<6;++i) { p.drawEllipse(QPointF(400,40),40+i*28,40+i*28); }
-    p.setPen(QColor("#E0F2FE"));
-    p.setFont(QFont("Segoe UI",11,QFont::DemiBold));
-    p.drawText(QRect(22,17,395,25),Qt::AlignLeft,"MANGA MANAGER  •  FICHE");
-    p.setPen(Qt::white); p.setFont(QFont("Segoe UI",23,QFont::Bold));
-    p.drawText(QRect(22,49,394,155),Qt::AlignLeft|Qt::AlignVCenter|Qt::TextWordWrap,q(m.getTitre()));
-    p.setPen(QColor("#DDEAF3")); p.setFont(QFont("Segoe UI",10));
-    p.drawText(QRect(22,222,400,25),Qt::AlignLeft,"Vignette originale · couverture officielle absente");
-    return image;
+// Sources fournies par le répertoire HTML de l'équipe; aucune image inventée.
+QStringList sourcesAffiche(const QString& catalogue,int id) {
+    QFile f(QDir(QFileInfo(catalogue).absolutePath()).filePath("assets/sources_affiches.json"));
+    if(!f.open(QIODevice::ReadOnly)) return {};
+    const auto objet=QJsonDocument::fromJson(f.readAll()).object();
+    QStringList urls;
+    for(const auto& source:objet.value(QString::number(id)).toObject().value("urls").toArray()) {
+        const QUrl url(source.toString());
+        if(url.isValid() && url.scheme()=="https" && !url.host().isEmpty()) urls<<url.toString();
+    }
+    return urls;
 }
 
-// Visuels originaux, thématiques : le catalogue peut aussi afficher les médias
-// importés et autorisés par l'utilisateur. Aucune image officielle n'est simulée.
 QPixmap recadrer(const QPixmap& image, const QSize& taille) {
     if(image.isNull()||taille.width()<1||taille.height()<1) return {};
     auto p=image.scaled(taille,Qt::KeepAspectRatioByExpanding,Qt::SmoothTransformation);
@@ -104,7 +99,12 @@ protected:
         if(!visuel.isNull()) {
             const int debut=large?0:qRound(width()*.33);
             const QRect zone(debut,0,width()-debut,height());
-            p.drawPixmap(zone,recadrer(visuel,zone.size()));
+            if(large || visuel.width()>=visuel.height()) p.drawPixmap(zone,recadrer(visuel,zone.size()));
+            else {
+                const auto affiche=visuel.scaled(zone.size(),Qt::KeepAspectRatio,Qt::SmoothTransformation);
+                const QPoint position(zone.left()+(zone.width()-affiche.width())/2,zone.top()+(zone.height()-affiche.height())/2);
+                p.drawPixmap(position,affiche);
+            }
         }
         QLinearGradient fade(0,0,width(),0);
         fade.setColorAt(0,QColor(10,13,30,250));
@@ -130,7 +130,14 @@ public:
         p->fillRect(r,QColor("#22263c"));
         const auto icon=qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
         auto image=icon.pixmap(QSize(480,480),QIcon::Normal,QIcon::Off);
-        if(!image.isNull()) p->drawPixmap(r,recadrer(image,r.size()));
+        if(!image.isNull()) {
+            const QSize taille(r.width()-8,r.height()-8);
+            const auto affiche=image.scaled(taille,Qt::KeepAspectRatio,Qt::SmoothTransformation);
+            p->drawPixmap(r.left()+(r.width()-affiche.width())/2,r.top()+(r.height()-affiche.height())/2,affiche);
+        } else {
+            auto font=opt.font;font.setPixelSize(13);p->setFont(font);p->setPen(QColor("#b4aacd"));
+            p->drawText(r.adjusted(10,10,-10,-66),Qt::AlignCenter|Qt::TextWordWrap,"Affiche non fournie");
+        }
         QLinearGradient ombre(r.topLeft(),r.bottomLeft());
         ombre.setColorAt(0,QColor(5,7,16,0));ombre.setColorAt(.51,QColor(5,7,16,0));ombre.setColorAt(.82,QColor(5,7,16,180));ombre.setColorAt(1,QColor(5,7,16,248));p->fillRect(r,ombre);
         QRect titre=r.adjusted(10,r.height()-63,-9,-23);
@@ -144,11 +151,6 @@ public:
     }
 private: QListWidget* liste;
 };
-QPixmap portraitAmbiance(int id, int rang) {
-    const int n=id==13 ? rang%3 : (qAbs(id)+rang)%6;
-    return QPixmap(QString("assets/illustrations/portrait-%1.jpg").arg(n+1));
-}
-
 QSettings preferences() {
     return QSettings(QSettings::IniFormat, QSettings::UserScope, "TP Manga Manager", "Manga Manager V4");
 }
@@ -253,9 +255,22 @@ void InterfaceGraphique::construire() {
     auto* heroActions = new QHBoxLayout;
     auto* bandeAnnonce = bouton("▶  Bande-annonce",heroActions); bandeAnnonce->setObjectName("primary");
     auto* ficheComplete = bouton("Fiche complète",heroActions);
+    sourceAffiche = bouton("Source de l’affiche ↗",heroActions);
+    sourceAffiche->setEnabled(false);
+    connect(sourceAffiche,&QPushButton::clicked,this,[this]{
+        const auto urls=sourcesAffiche(fichier,idSelection);
+        if(urls.isEmpty()) return;
+        if(urls.size()==1) { QDesktopServices::openUrl(QUrl(urls.first())); return; }
+        QMenu menu(this);
+        for(const auto& adresse:urls) {
+            auto* action=menu.addAction(QUrl(adresse).host());
+            connect(action,&QAction::triggered,this,[adresse]{QDesktopServices::openUrl(QUrl(adresse));});
+        }
+        menu.exec(sourceAffiche->mapToGlobal(QPoint(0,sourceAffiche->height())));
+    });
     heroActions->addStretch(); introduction->addLayout(heroActions);
-    heroLayout->addLayout(introduction,5);
-    heroLayout->addStretch(7);
+    heroLayout->addLayout(introduction,6);
+    heroLayout->addStretch(6);
     banniere->setFixedHeight(277);
     racine->addWidget(banniere);
 
@@ -315,7 +330,7 @@ void InterfaceGraphique::construire() {
     suivant = bouton("Suivant", pagination);
     listeLayout->addLayout(pagination);
     racine->addWidget(liste);
-    auto* provenance=texte("Illustrations originales de catalogue · visuels non officiels");
+    auto* provenance=texte("Affiches locales · les sources de référence sont accessibles depuis chaque fiche");
     provenance->setObjectName("artLabel");racine->addWidget(provenance);
     auto* titrePersonnages = texte("Personnages principaux");
     titrePersonnages->setObjectName("heading"); racine->addWidget(titrePersonnages);
@@ -622,7 +637,7 @@ void InterfaceGraphique::actualiser() {
             auto chemin=cheminMedia(m.getMedia().couverture,TypeMedia::Image);
             if(!chemin.isEmpty()) miniature.load(chemin);
         }
-        if(miniature.isNull()) miniature=vignetteOriginale(m);
+        
         auto* carte=new QListWidgetItem(QIcon(miniature),titre+"\n"+nombre(m.getScore())+" / 10",galerie);
         carte->setData(Qt::UserRole+1,titre);
         carte->setData(Qt::UserRole+2,nombre(m.getScore())+" / 10");
@@ -858,10 +873,11 @@ void InterfaceGraphique::statistiques() {
 // La bannière et la rangée de personnages reflètent la fiche réellement sélectionnée.
 void InterfaceGraphique::actualiserBanniere(const Manga* m) {
     while(auto* element=cartesPersonnages->takeAt(0)) {
-        if(element->widget()) element->widget()->deleteLater();
+        if(element->widget()) { element->widget()->hide(); element->widget()->deleteLater(); }
         delete element;
     }
     static_cast<HeroFrame*>(banniere)->artwork(QPixmap());
+    sourceAffiche->setEnabled(m && !sourcesAffiche(fichier,m->getId()).isEmpty());
     if(!m) {
         heroTitre->setText("Aucun résultat"); heroMeta->clear();
         heroResume->setText("Modifiez la recherche ou les filtres.");
@@ -876,8 +892,9 @@ void InterfaceGraphique::actualiserBanniere(const Manga* m) {
     QPixmap image;
     const auto chemin=cheminMedia(m->getMedia().couverture,TypeMedia::Image);
     if(!chemin.isEmpty()) image.load(chemin);
-    if(image.isNull()) image=vignetteOriginale(*m);
-    QPixmap panorama(QString("assets/illustrations/banniere-%1.jpg").arg(m->getId()));
+    // Un bandeau panoramique fourni localement peut compléter une véritable affiche.
+    const QDir racine(QFileInfo(fichier).absolutePath());
+    QPixmap panorama(racine.filePath(QString("assets/banners/%1.jpg").arg(m->getId())));
     static_cast<HeroFrame*>(banniere)->artwork(panorama.isNull()?image:panorama,!panorama.isNull());
     int ligne=0;
     for(const auto& p:m->getPersonnages()) {
@@ -889,15 +906,13 @@ void InterfaceGraphique::actualiserBanniere(const Manga* m) {
         const auto cheminPortrait=cheminMedia(p.getImage(),TypeMedia::Image);
         if(!cheminPortrait.isEmpty()) portraitLocal.load(cheminPortrait);
         const bool portraitReel=!portraitLocal.isNull();
-        if(!portraitReel) portraitLocal=portraitAmbiance(m->getId(),ligne);
-        if(portraitLocal.isNull()) portraitLocal=image;
         if(!portraitLocal.isNull()) photo->setPixmap(recadrer(portraitLocal,photo->size()));
-        photo->setToolTip(portraitReel?"Portrait fourni":"Illustration originale de rôle, pas un portrait officiel");
+        if(!portraitReel) photo->setText("Portrait\nnon fourni");
+        photo->setToolTip(portraitReel?"Portrait fourni":"Aucun portrait fourni");
         contenu->addWidget(photo);
         auto* colonne=new QVBoxLayout;
         auto* nom=bouton(q(p.getNom()),colonne);nom->setObjectName("characterName");
         colonne->addWidget(texte(connu(p.getRole())));
-        if(!portraitReel) { auto* note=texte("Illustration de rôle");note->setObjectName("artLabel");colonne->addWidget(note); }
         contenu->addLayout(colonne,1);
         const int index=ligne++;
         connect(nom,&QPushButton::clicked,this,[this,index]{
@@ -954,6 +969,8 @@ bool InterfaceGraphique::capturerDemonstration(const QString& dossier) {
     int n=0; const int fps=10;
     auto frame=[&]{
         QApplication::processEvents();
+        QCoreApplication::sendPostedEvents(nullptr,QEvent::DeferredDelete);
+        QApplication::processEvents();
         return grab().save(QDir(dossier).filePath(QString("frame-%1.jpg").arg(++n,4,10,QChar('0'))),"JPG",92);
     };
     auto hold=[&](double secondes){
@@ -961,6 +978,8 @@ bool InterfaceGraphique::capturerDemonstration(const QString& dossier) {
         return true;
     };
     auto key=[&](int index){
+        QApplication::processEvents();
+        QCoreApplication::sendPostedEvents(nullptr,QEvent::DeferredDelete);
         QApplication::processEvents();
         return grab().save(QDir(dossier).filePath(QString("vue-%1.png").arg(index,2,10,QChar('0'))));
     };

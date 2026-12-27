@@ -1,9 +1,9 @@
-# Manga Manager — application Windows V4
+# Manga Manager — application Windows
 
-La version V4 est compilée depuis les sources de [MangaManagerFinal](../MangaManagerFinal/) par le [workflow V4](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v4.yml).
+Le code est dans [MangaManagerFinal](../MangaManagerFinal/). Le [workflow Manga Manager](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-manager.yml) compile et teste les versions. Lorsque les 100 affiches locales sont fournies, le paquet Windows complet et la démonstration sont régénérés.
 
-1. Ouvrir la dernière exécution réussie de ce workflow.
-2. Télécharger l'artefact `MangaManager_Application_V4`, puis extraire complètement `MangaManager_Application_V4.zip`.
+1. Ouvrir une exécution réussie du workflow et télécharger `MangaManager_Application`.
+2. Extraire complètement `MangaManager_Application.zip`.
 3. Double-cliquer sur `Lancer_ApplicationMangaManager_app.bat`.
 
-Les 100 nouvelles illustrations originales et les médias existants sont intégrés à l'archive. Les visuels sont thématiques, non officiels. Le téléchargement v1.0 et la V3 ne correspondent pas à la V4. L'archive n'est disponible qu'après la réussite du workflow.
+En attendant les affiches, compiler le code source selon la documentation. Les liens de référence ne sont pas des fichiers images.

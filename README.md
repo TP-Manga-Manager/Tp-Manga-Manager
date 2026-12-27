@@ -31,17 +31,16 @@ Les sources, les données et les captures des étapes 1 à 5 des premiers commit
 
 La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste soit dans l'ordre numérique sur GitHub, sans renommer les anciens dossiers.
 
-## Version V4 — interface illustrée
+## Interface graphique Manga Manager
 
-La V4 privilégie un bandeau panoramique immersif, six cartes illustrées visibles sur une largeur de bureau, une navigation compacte avec recherche, une galerie horizontale et les fiches de personnages. Les 100 mangas utilisent de **nouvelles illustrations originales, distinctes et thématiques**. Les visuels ne sont pas des affiches promotionnelles officielles. Toutes les données et fonctionnalités de l'étape 12 sont conservées ; les étapes 1 à 12 restent inchangées.
+La galerie horizontale conserve la présentation bleu nuit et violet : grand bandeau, six cartes visibles, recherche, Top 5, personnages et favoris. Le bandeau affiche uniquement une affiche ou un panorama réellement fourni. Les anciennes illustrations fictives ont été retirées, tout comme les portraits de substitution.
 
-- [Code source et téléchargement de l'application Windows](MangaManager_Application/)
-- [Documentation, provenance des illustrations et contrôles V4](MangaManagerFinal/docs/REFONTE_V4.md)
-- [Illustrations de distribution](IllustrationsV4/)
-- [Compilation, vérification et vidéo V4 sur GitHub Actions](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v4.yml)
-- [Démonstration V4 (produite par Qt)](Demonstration_MangaManager_V4.mp4)
+- [Application Windows et instructions de téléchargement](MangaManager_Application/)
+- [Répertoire des affiches fourni par l'équipe](MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html) : 100 identifiants, 98 fiches avec au moins une référence (114 liens), deux fiches à vérifier.
+- [Guide pour importer les affiches](MangaManagerFinal/docs/GUIDE_AFFICHES.md)
+- [Compilation et démonstration](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-manager.yml)
 
-Si vous avez des affiches récentes et des portraits dont vous êtes autorisés à faire usage, importez-les localement sans modifier le code. Les ressources originales évitent une galerie vide et sont disponibles sans Internet.
+**Important :** le fichier HTML contient des liens vers des pages, pas les fichiers images. Le dépôt n'inclut pas les affiches promotionnelles non fournies. Cliquer sur **Source de l'affiche** pour ouvrir la page associée; importer ensuite en une seule fois les images autorisées par leur identifiant. Les étapes 1 à 12 sont inchangées.
 
 ## Exécuter la version finale (Windows)
 
@@ -65,8 +64,7 @@ Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt :
 - [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
 - [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
 - [UML et flux console final](Etape_12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
-- **[Démonstration V3 réelle (28 secondes)](Demonstration_MangaManager_V3.mp4)** : galerie, recherche, Top 5 et fiches.
-- [Vidéo historique de démonstration V2](Demonstration_MangaManager_V2.mp4).
+- Une seule vidéo : `Demonstration_MangaManager.mp4`, publiée par le workflow lorsque les 100 affiches locales sont fournies. Les anciennes vidéos sont conservées uniquement dans l’historique Git.
 - [Captures d'écran historiques](MangaManagerFinal/docs/Captures/).
 - [Bilan de vérification historique et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
 

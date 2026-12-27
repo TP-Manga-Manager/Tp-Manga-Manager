@@ -56,6 +56,7 @@ private:
     QComboBox* genre = nullptr;
     QFrame* banniere = nullptr;
     QLabel *heroTitre = nullptr, *heroMeta = nullptr, *heroResume = nullptr, *heroImage = nullptr;
+    QPushButton* sourceAffiche = nullptr;
     QHBoxLayout* cartesPersonnages = nullptr;
     QScrollArea* defilement = nullptr;
     void actualiserBanniere(const Manga* manga);

@@ -1,4 +1,4 @@
-> **V4 :** véritable galerie illustrée, bandeau panoramique, 100 scènes originales, recherche dans la navigation et vidéo de démonstration actualisée. Consultez [la documentation V4](../MangaManagerFinal/docs/REFONTE_V4.md). Les visuels sont des illustrations thématiques originales, pas des affiches ou portraits officiels. Les captures et instructions ci-dessous décrivent aussi les jalons précédents.
+> **Interface actuelle :** galerie horizontale, recherche, sources des affiches et import local par identifiant. Les images non fournies restent signalées explicitement. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
 
 # Manga Manager — extensions avancées : jalon 1
 
