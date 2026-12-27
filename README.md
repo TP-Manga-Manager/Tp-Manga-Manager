@@ -31,6 +31,16 @@ Les sources, les données et les captures des étapes 1 à 5 des premiers commit
 
 La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste soit dans l'ordre numérique sur GitHub, sans renommer les anciens dossiers.
 
+## Version V3 — nouvelle interface
+
+La V3 remplace la présentation des extensions graphiques par une navigation horizontale, un bandeau de fiche, une galerie défilante, une rangée de personnages et une fiche détaillée séparée. Les **100 fiches enrichies** et leurs médias existants sont synchronisés avec l'étape 12 ; les étapes 1 à 12 sont conservées sans modification.
+
+- [Bilan V3, provenance des médias et contrôles](MangaManagerFinal/docs/REFONTE_V3.md)
+- [Téléchargement de l'application portable V3 après compilation](MangaManager_Application/)
+- [Compilation, captures et vidéo V3 : GitHub Actions](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v3.yml)
+
+Les fichiers d'origine sont réutilisés, mais ce ne sont pas 100 affiches promotionnelles récentes vérifiées. Le bouton **Importer les affiches** accepte en une fois les images autorisées nommées par identifiant. Aucune image protégée n'est téléchargée ou redistribuée automatiquement.
+
 ## Exécuter la version finale (Windows)
 
 Prérequis : MSYS2 UCRT64, GCC compatible C++17, CMake ≥ 3.15, Ninja, Qt ≥ 6.2 avec Widgets, Multimedia, MultimediaWidgets et Network ; Python 3 pour les tests facultatifs. Utiliser le terminal UCRT64.
@@ -53,9 +63,9 @@ Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt :
 - [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
 - [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
 - [UML et flux console final](Etape_12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
-- [Vidéo de démonstration V2](Demonstration_MangaManager_V2.mp4).
-- [Captures d'écran réelles](MangaManagerFinal/docs/Captures/).
-- [Bilan de vérification et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
+- [Vidéo historique de démonstration V2](Demonstration_MangaManager_V2.mp4).
+- [Captures d'écran historiques](MangaManagerFinal/docs/Captures/).
+- [Bilan de vérification historique et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
 
 ## Tests
 
