@@ -58,20 +58,20 @@ void Application::afficherMenu() const
 void Application::menuRecherche()
 {
     cout << "\n===== RECHERCHE =====\n"
-         << "1. Rechercher par titre\n2. Rechercher par ID\n0. Retour\nVotre choix : ";
+         << "1. Titre, auteur ou genre\n2. Rechercher par ID\n0. Retour\nVotre choix : ";
     switch (lireEntier())
     {
         case 1:
         {
             string titre;
-            cout << "Entrez le titre : ";
+            cout << "Mot cle : ";
             getline(cin, titre);
             if (titre.empty())
             {
                 cout << "Titre vide.\n";
                 break;
             }
-            auto resultats = bibliotheque.rechercherParTitre(titre);
+            auto resultats = bibliotheque.rechercherParMotCle(titre);
             for (const Manga& m : resultats)
                 m.afficherInformations();
             if (resultats.empty())

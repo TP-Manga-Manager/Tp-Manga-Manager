@@ -55,6 +55,10 @@ public:
           optional<double> score);
 
     int getId() const;
+    const string& getTitreOriginal() const { return titreOriginal; }
+    const vector<string>& getTitresAlternatifs() const { return titresAlternatifs; }
+    const string& getAuteur() const { return auteur; }
+    const vector<string>& getGenres() const { return genres; }
     string getTitre() const;
     optional<int> getChapitres() const;
     optional<double> getScore() const;

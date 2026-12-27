@@ -8,7 +8,9 @@ class Application
 {
 private:
     Bibliotheque bibliotheque;
-    AudioService audio;
+    AudioService piste;
+    AudioService ambiance{true};
+    void menuAudio(AudioService& lecteur);
     string fichierActuel;
 
     void afficherMenu() const;
@@ -20,7 +22,8 @@ private:
     void filtrerScore();
     void consulterDetails();
     void menuMedia(const Manga& manga);
-    void menuAudio(const Manga& manga);
+    void galerie();
+    void demonstration();
     void ajouter();
     void modifier();
     void supprimer();

@@ -96,7 +96,7 @@ void Manga::afficherFicheComplete() const
     cout << "Titres alternatifs : ";
     afficherListe(titresAlternatifs);
     cout << "Auteur : " << texteConnu(auteur) << '\n';
-    cout << "Date de publication : " << texteConnu(datePublication) << '\n';
+    cout << "Debut de publication : " << texteConnu(datePublication) << '\n';
     cout << "Statut : " << texteConnu(statut) << '\n';
     cout << "Genres : ";
     afficherListe(genres);

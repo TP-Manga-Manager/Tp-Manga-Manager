@@ -7,7 +7,7 @@ int main(int argc, char* argv[])
     // Un autre fichier peut etre fourni pour les tests.
     if (argc > 2)
     {
-        std::cerr << "Usage : manga_etape6 [fichier.json]\n";
+        std::cerr << "Usage : manga_etape7 [fichier.json]\n";
         return 1;
     }
     Application application;

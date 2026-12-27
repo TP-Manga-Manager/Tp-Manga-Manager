@@ -13,7 +13,7 @@ int Application::lireEntier()
     while (true)
     {
         if (!getline(cin, ligne))
-            exit(0);
+            throw ios_base::failure("Fin de saisie");
         stringstream flux(ligne);
         if (flux >> valeur && !(flux >> reste))
             return valeur;
@@ -29,7 +29,7 @@ double Application::lireScore()
     while (true)
     {
         if (!getline(cin, ligne))
-            exit(0);
+            throw ios_base::failure("Fin de saisie");
         stringstream flux(ligne);
         // -1 permet de signaler un score inconnu sans lui donner une fausse note.
         if (flux >> score && !(flux >> reste) &&
@@ -52,6 +52,9 @@ void Application::afficherMenu() const
     cout << "6. Ajouter / modifier / supprimer\n";
     cout << "7. Filtrer par score minimal\n";
     cout << "8. Parametres\n";
+    cout << "9. Galerie des couvertures\n";
+    cout << "10. Demo image et video - Les Archives du Vent\n";
+    cout << "11. Musique d'ambiance\n";
     cout << "0. Quitter\n";
     cout << "================================\nVotre choix : ";
 }
@@ -59,20 +62,20 @@ void Application::afficherMenu() const
 void Application::menuRecherche()
 {
     cout << "\n===== RECHERCHE =====\n"
-         << "1. Rechercher par titre\n2. Rechercher par ID\n0. Retour\nVotre choix : ";
+         << "1. Titre, auteur ou genre\n2. Rechercher par ID\n0. Retour\nVotre choix : ";
     switch (lireEntier())
     {
         case 1:
         {
             string titre;
-            cout << "Entrez le titre : ";
+            cout << "Mot cle : ";
             getline(cin, titre);
             if (titre.empty())
             {
                 cout << "Titre vide.\n";
                 break;
             }
-            auto resultats = bibliotheque.rechercherParTitre(titre);
+            auto resultats = bibliotheque.rechercherParMotCle(titre);
             for (const Manga& m : resultats)
                 m.afficherInformations();
             if (resultats.empty())
@@ -138,81 +141,92 @@ void Application::consulterDetails()
         return;
     }
     manga->afficherFicheComplete();
-    audio.selectionner(manga->getId(), manga->getMedia());
     menuMedia(*manga);
 }
 
-// Etape 7 : ouverture des ressources dans un logiciel externe.
+// Les deux menus appellent les memes fonctions pour gerer les fichiers absents.
+static void ouvrirImage(const Manga& m)
+{
+    if (!MediaService::ouvrir(m.getMedia().couverture, TypeMedia::Image))
+    {
+        cout << "Apercu texte de remplacement : ";
+        m.afficherInformations();
+    }
+}
+
+static void ouvrirVideo(const Manga& m)
+{
+    const string& chemin = m.getMedia().bandeAnnonce;
+    if (chemin.empty() || !MediaService::ouvrir(chemin, TypeMedia::Video))
+        cout << "Bande-annonce indisponible pour ce titre. "
+             << "Pour tester le lecteur, choisissez 10 au menu principal.\n";
+}
+
 void Application::menuMedia(const Manga& manga)
 {
-    int choix;
-    do
+    piste.selectionner(manga.getId(), manga.getMedia());
+    while (true)
     {
-        cout << "\n===== MULTIMEDIA =====\n"
-             << "1. Ouvrir la couverture\n"
-             << "2. Lire la bande-annonce\n"
-             << "3. Gestion du son\n"
-             << "0. Retour au menu principal\nVotre choix : ";
-        choix = lireEntier();
-        switch (choix)
+        cout << "\n--- " << manga.getTitre() << " ---\n"
+             << "1. Ouvrir la couverture\n2. Lire la bande-annonce du TP"
+             << (manga.getMedia().bandeAnnonce.empty() ? " (non renseignee)" : "")
+             << "\n3. Audio du manga\n0. Retour au menu principal\nVotre choix : ";
+        switch (lireEntier())
         {
-            case 1:
-                MediaService::ouvrir(manga.getMedia().couverture, TypeMedia::Image);
-                break;
-            case 2:
-                MediaService::ouvrir(manga.getMedia().bandeAnnonce, TypeMedia::Video);
-                break;
-            case 3:
-                menuAudio(manga);
-                break;
-            case 0: break;
+            case 1: ouvrirImage(manga); break;
+            case 2: ouvrirVideo(manga); break;
+            case 3: menuAudio(piste); break;
+            case 0: return;
             default: cout << "Choix invalide.\n";
         }
-    } while (choix != 0);
+    }
 }
 
-// Etape 8 : controles audio lies au manga selectionne.
-void Application::menuAudio(const Manga& manga)
+// La galerie respecte le tri actuel. On parcourt le vecteur sans le copier.
+void Application::galerie()
 {
-    audio.selectionner(manga.getId(), manga.getMedia());
-    int choix;
-    do
+    const vector<Manga>& liste = bibliotheque.catalogue();
+    if (liste.empty()) { cout << "Catalogue vide.\n"; return; }
+    size_t i = 0;
+    while (true)
     {
-        cout << "\n===== GESTION DU SON =====\n";
-        audio.afficherEtat();
-        cout << "1. Lecture (Play)\n"
-             << "2. Pause\n"
-             << "3. Reprise (Resume)\n"
-             << "4. Arret (Stop)\n"
-             << "5. Activer / desactiver le son global\n"
-             << "6. Regler le volume global\n"
-             << "7. Regler le volume de la piste\n"
-             << "8. Activer / desactiver cette piste\n"
-             << "0. Retour au menu multimedia\nVotre choix : ";
-        choix = lireEntier();
-        switch (choix)
+        const Manga& m = liste[i];
+        cout << "\nGALERIE  [" << i+1 << "/" << liste.size() << "]  "
+             << m.getTitre() << "  (ID " << m.getId() << ")\n"
+             << "1. Couverture   2. Bande-annonce   3. Precedent   4. Suivant\n"
+             << "5. Fiche        6. Aller au numero   0. Retour\nVotre choix : ";
+        switch (lireEntier())
         {
-            case 1: audio.jouer(); break;
-            case 2: audio.pause(); break;
-            case 3: audio.reprendre(); break;
-            case 4: audio.arreter(); break;
-            case 5: audio.basculerSonGlobal(); break;
+            case 1: ouvrirImage(m); break;
+            case 2: ouvrirVideo(m); break;
+            case 3: i = (i == 0 ? liste.size()-1 : i-1); break;
+            case 4: i = (i+1) % liste.size(); break;
+            case 5: m.afficherFicheComplete(); break;
             case 6:
-                cout << "Volume global (0 a 100) : ";
-                audio.setVolumeGlobal(lireEntier());
+            {
+                cout << "Numero de 1 a " << liste.size() << " : ";
+                int n = lireEntier();
+                if (n >= 1 && n <= bibliotheque.nombreMangas()) i = n-1;
+                else cout << "Numero invalide.\n";
                 break;
-            case 7:
-                cout << "Volume piste (0 a 100) : ";
-                audio.setVolumePiste(lireEntier());
-                break;
-            case 8: audio.basculerPiste(); break;
-            case 0: break;
+            }
+            case 0: return;
             default: cout << "Choix invalide.\n";
         }
-    } while (choix != 0);
+    }
 }
 
-// Les operations de l'etape 5 restent en memoire. La sauvegarde viendra a l'etape 12.
+// Le titre fictif reste separe des 100 fiches du TP.
+void Application::demonstration()
+{
+    Bibliotheque demo;
+    if (!demo.charger("demo.json")) return;
+    Manga* exemple = demo.rechercherParId(101);
+    if (!exemple) { cout << "Demo absente.\n"; return; }
+    exemple->afficherFicheComplete();
+    menuMedia(*exemple);
+}
+
 void Application::ajouter()
 {
     cout << "\n===== AJOUT =====\nID : ";
@@ -345,9 +359,12 @@ void Application::traiterChoixUtilisateur(int choix)
         case 3: bibliotheque.afficherTop5(); break;
         case 4: menuTri(); break;
         case 5: consulterDetails(); break;
-        case 6: audio.arreter(); menuGestion(); break;
+        case 6: menuGestion(); break;
         case 7: filtrerScore(); break;
-        case 8: audio.arreter(); menuParametres(); break;
+        case 8: menuParametres(); break;
+        case 9: galerie(); break;
+        case 10: demonstration(); break;
+        case 11: menuAudio(ambiance); break;
         case 0: cout << "Au revoir !\n"; break;
         default: cout << "Choix invalide. Reessayez.\n";
     }
@@ -355,6 +372,10 @@ void Application::traiterChoixUtilisateur(int choix)
 
 int Application::executer(const string& nomFichier)
 {
+    Media fond;
+    fond.audio = "assets/audio/ambiance_lecture.mp3";
+    fond.volume = 35;
+    ambiance.selectionner(-2, fond);
     fichierActuel = nomFichier;
     if (!bibliotheque.charger(fichierActuel))
         return 1;
@@ -367,4 +388,39 @@ int Application::executer(const string& nomFichier)
         traiterChoixUtilisateur(choix);
     } while (choix != 0);
     return 0;
+}
+
+// Le volume global et la coupure generale s'appliquent aux deux lecteurs.
+void Application::menuAudio(AudioService& lecteur)
+{
+    while (true)
+    {
+        cout << (&lecteur == &ambiance ? "\n=== AMBIANCE ===" : "\n=== AUDIO DU MANGA ===");
+        lecteur.afficherEtat();
+        cout << "1. Lecture   2. Pause   3. Reprise   4. Arret\n"
+             << "5. Activer/desactiver le son global   6. Volume global\n"
+             << "7. Volume de ce lecteur   8. Activer/desactiver cette piste\n"
+             << "0. Retour\nVotre choix : ";
+        switch (lireEntier())
+        {
+            case 1: lecteur.jouer(); break;
+            case 2: lecteur.pause(); break;
+            case 3: lecteur.reprendre(); break;
+            case 4: lecteur.arreter(); break;
+            case 5: piste.basculerSonGlobal(); ambiance.basculerSonGlobal(); break;
+            case 6:
+            {
+                cout << "Volume general (0-100) : ";
+                int v = lireEntier();
+                if (piste.setVolumeGlobal(v)) ambiance.setVolumeGlobal(v);
+                break;
+            }
+            case 7:
+                cout << "Volume individuel (0-100) : ";
+                lecteur.setVolumePiste(lireEntier()); break;
+            case 8: lecteur.basculerPiste(); break;
+            case 0: return;
+            default: cout << "Choix invalide.\n";
+        }
+    }
 }

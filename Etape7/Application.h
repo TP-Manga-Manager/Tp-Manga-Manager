@@ -18,6 +18,8 @@ private:
     void filtrerScore();
     void consulterDetails();
     void menuMedia(const Manga& manga);
+    void galerie();
+    void demonstration();
     void ajouter();
     void modifier();
     void supprimer();

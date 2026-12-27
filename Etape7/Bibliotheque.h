@@ -18,7 +18,7 @@ public:
     void ajouterManga(const Manga& manga);
     bool supprimerManga(int id);
 
-    vector<Manga> rechercherParTitre(const string& titre) const;
+    vector<Manga> rechercherParMotCle(const string& titre) const;
     Manga* rechercherParId(int id);
 
     void trierParId();
@@ -31,5 +31,6 @@ public:
     void afficher() const;
     void afficherTop5() const;
     int nombreMangas() const;
+    const vector<Manga>& catalogue() const { return mangas; }
 };
 #endif

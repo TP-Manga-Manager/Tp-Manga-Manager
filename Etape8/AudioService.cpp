@@ -9,7 +9,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-// MCI fait partie de Windows. Le lecteur utilise un alias fixe.
+// Deux alias fixes permettent de piloter les deux lecteurs separement.
 // Les seuls chemins transmis ont ete valides par MediaService.
 static bool commandeMCI(const std::wstring& commande)
 {
@@ -35,8 +35,8 @@ void AudioService::fermer()
 #ifdef _WIN32
     if (ouverte)
     {
-        mciSendStringW(L"stop manga_audio", nullptr, 0, nullptr);
-        mciSendStringW(L"close manga_audio", nullptr, 0, nullptr);
+        mciSendStringW((L"stop " + alias).c_str(), nullptr, 0, nullptr);
+        mciSendStringW((L"close " + alias).c_str(), nullptr, 0, nullptr);
     }
 #endif
     ouverte = false;
@@ -50,7 +50,7 @@ void AudioService::actualiserEtat()
     if (ouverte)
     {
         wchar_t mode[64] = {};
-        MCIERROR erreur = mciSendStringW(L"status manga_audio mode", mode, 64, nullptr);
+        MCIERROR erreur = mciSendStringW((L"status " + alias + L" mode").c_str(), mode, 64, nullptr);
         if (erreur != 0)
         {
             cout << "Le lecteur n'est plus disponible.\n";
@@ -81,7 +81,7 @@ bool AudioService::appliquerVolume()
 #ifdef _WIN32
     // Echelle MCI : 0..1000. Les volumes de l'application sont 0..100.
     int effectif = sonGlobalActif && pisteActive ? volumeGlobal * volumePiste / 10 : 0;
-    return commandeMCI(L"setaudio manga_audio volume to " + to_wstring(effectif));
+    return commandeMCI(L"setaudio " + alias + L" volume to " + to_wstring(effectif));
 #else
     return false;
 #endif
@@ -111,13 +111,13 @@ void AudioService::jouer()
 #ifdef _WIN32
     // Le pilote MPEGVideo accepte les formats que le systeme sait decoder.
     // Un codec ou fichier illisible declenche une erreur explicite.
-    if (!commandeMCI(L"open \"" + fichier.wstring() + L"\" type mpegvideo alias manga_audio"))
+    if (!commandeMCI(L"open \"" + fichier.wstring() + L"\" type mpegvideo alias " + alias))
     {
         cout << "Piste illisible ou format non pris en charge par Windows.\n";
         return;
     }
     ouverte = true;
-    if (!appliquerVolume() || !commandeMCI(L"play manga_audio"))
+    if (!appliquerVolume() || !commandeMCI(L"play " + alias))
     {
         cout << "Impossible de demarrer la lecture audio.\n";
         fermer();
@@ -140,7 +140,7 @@ void AudioService::pause()
         return;
     }
 #ifdef _WIN32
-    if (commandeMCI(L"pause manga_audio"))
+    if (commandeMCI(L"pause " + alias))
     {
         enPause = true;
         cout << "Lecture en pause.\n";
@@ -162,7 +162,7 @@ void AudioService::reprendre()
         return;
     }
 #ifdef _WIN32
-    if (appliquerVolume() && commandeMCI(L"play manga_audio"))
+    if (appliquerVolume() && commandeMCI(L"play " + alias))
     {
         enPause = false;
         cout << "Lecture reprise.\n";
