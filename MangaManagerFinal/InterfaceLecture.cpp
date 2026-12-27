@@ -157,7 +157,7 @@ void InterfaceGraphique::espaceLecture() {
     int ouvrirId=-1;
     auto actualiserListe=[&]{
         liste->setRowCount(0);
-        auto catalogue=bibliotheque.rechercherParTitre("");
+        auto catalogue=bibliotheque.rechercherParMotCle("");
         auto ajouterLigne=[&](const Manga& m,const QString& raison) {
             int r=liste->rowCount(); liste->insertRow(r);
             cellule(liste,r,0,QString::number(m.getId()));

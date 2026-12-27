@@ -99,7 +99,7 @@ void InterfaceGraphique::enrichirCatalogue() {
     if(options.exec()!=QDialog::Accepted) return;
 
     bool offline=horsLigne->isChecked();
-    auto catalogue=bibliotheque.rechercherParTitre("");
+    auto catalogue=bibliotheque.rechercherParMotCle("");
     std::vector<int> ids;
     for(const auto& m:catalogue) if(tout->isChecked() || m.getId()==idSelection) ids.push_back(m.getId());
     if(ids.empty()) return;

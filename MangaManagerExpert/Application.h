@@ -10,6 +10,7 @@ class Application
 private:
     Bibliotheque bibliotheque;
     AudioService audio;
+    AudioService ambiance{true};
     InterfaceConsole interface;
     string fichierActuel;
 
@@ -22,7 +23,9 @@ private:
     void filtrerScore();
     void consulterDetails();
     void menuMedia(const Manga& manga);
-    void menuAudio(const Manga& manga);
+    void menuAudio(AudioService& lecteur);
+    void galerie();
+    void demonstration();
     void menuPersonnages(const Manga& manga);
     void rechercherPersonnage();
     void ajouter();

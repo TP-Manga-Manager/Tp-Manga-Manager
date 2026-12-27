@@ -8,9 +8,14 @@
 #include "Bibliotheque.h"
 
 class QAudioOutput;
+class QFrame;
+class QScrollArea;
+class QHBoxLayout;
 class QMediaPlayer;
 class QVideoWidget;
 class QTableWidget;
+class QListWidget;
+class QStackedWidget;
 class QLabel;
 class QLineEdit;
 class QComboBox;
@@ -29,6 +34,7 @@ public:
     explicit InterfaceGraphique(QWidget* parent = nullptr);
     bool ouvrirCatalogue(const QString& fichier, bool silencieux = false);
     void actualiser();
+    bool capturerDemonstration(const QString& dossier);
 protected:
     void resizeEvent(QResizeEvent* event) override;
 private:
@@ -47,10 +53,19 @@ private:
     QLabel *detailsPersonnage, *portrait = nullptr, *etatAudio, *etatVideo;
     QLineEdit* recherche;
     QComboBox* tri;
+    QComboBox* genre = nullptr;
+    QFrame* banniere = nullptr;
+    QLabel *heroTitre = nullptr, *heroMeta = nullptr, *heroResume = nullptr, *heroImage = nullptr;
+    QHBoxLayout* cartesPersonnages = nullptr;
+    QScrollArea* defilement = nullptr;
+    void actualiserBanniere(const Manga* manga);
+    void importerAffiches();
     QDoubleSpinBox* scoreMinimum;
     QCheckBox *filtre, *sonActif, *pisteActive;
     QSpinBox *volumeGlobal, *volumePiste;
     QTableWidget *table, *personnages;
+    QListWidget* galerie = nullptr;
+    QStackedWidget* vuesCatalogue = nullptr;
     QPushButton *precedent, *suivant, *modifier, *supprimer;
     QTabWidget* onglets;
     QPixmap imageCouverture, imagePortrait;

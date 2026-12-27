@@ -1,3 +1,5 @@
+> **V3 — refonte horizontale :** catalogue enrichi et médias synchronisés avec l’étape 12 ; voir [le bilan V3, les contrôles et l’import des affiches](../MangaManagerFinal/docs/REFONTE_V3.md). Les anciennes captures ci-dessous documentent les versions précédentes. La nouvelle interface Qt doit être validée par compilation.
+
 # Manga Manager — extensions avancées : jalon 1
 
 Cette version complète est indépendante d'ExtensionGraphique. Elle reprend
