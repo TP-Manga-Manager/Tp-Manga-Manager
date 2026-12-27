@@ -31,16 +31,17 @@ Les sources, les données et les captures des étapes 1 à 5 des premiers commit
 
 La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste soit dans l'ordre numérique sur GitHub, sans renommer les anciens dossiers.
 
-## Version V3 — nouvelle interface
+## Version V4 — interface illustrée
 
-La V3 remplace la présentation des extensions graphiques par une navigation horizontale, un bandeau de fiche, une galerie défilante, une rangée de personnages et une fiche détaillée séparée. Les **100 fiches enrichies** et leurs médias existants sont synchronisés avec l'étape 12 ; les étapes 1 à 12 sont conservées sans modification.
+La V4 privilégie un bandeau panoramique immersif, six cartes illustrées visibles sur une largeur de bureau, une navigation compacte avec recherche, une galerie horizontale et les fiches de personnages. Les 100 mangas utilisent de **nouvelles illustrations originales, distinctes et thématiques**. Les visuels ne sont pas des affiches promotionnelles officielles. Toutes les données et fonctionnalités de l'étape 12 sont conservées ; les étapes 1 à 12 restent inchangées.
 
-- [Bilan V3, provenance des médias et contrôles](MangaManagerFinal/docs/REFONTE_V3.md)
-- [Téléchargement de l'application portable V3 après compilation](MangaManager_Application/)
-- [Compilation, captures et vidéo V3 : GitHub Actions](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52179148641)
-- Les trois interfaces ont réussi la compilation et les tests Qt sous Linux ; la compilation Windows de la version finale a également réussi.
+- [Code source et téléchargement de l'application Windows](MangaManager_Application/)
+- [Documentation, provenance des illustrations et contrôles V4](MangaManagerFinal/docs/REFONTE_V4.md)
+- [Illustrations de distribution](IllustrationsV4/)
+- [Compilation, vérification et vidéo V4 sur GitHub Actions](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v4.yml)
+- [Démonstration V4 (produite par Qt)](Demonstration_MangaManager_V4.mp4)
 
-Les fichiers d'origine sont réutilisés, mais ce ne sont pas 100 affiches promotionnelles récentes vérifiées. Le bouton **Importer les affiches** accepte en une fois les images autorisées nommées par identifiant. Aucune image protégée n'est téléchargée ou redistribuée automatiquement.
+Si vous avez des affiches récentes et des portraits dont vous êtes autorisés à faire usage, importez-les localement sans modifier le code. Les ressources originales évitent une galerie vide et sont disponibles sans Internet.
 
 ## Exécuter la version finale (Windows)
 

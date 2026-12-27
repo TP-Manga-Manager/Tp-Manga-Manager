@@ -45,7 +45,7 @@ private:
     int idSelection = -1;
     int idAudio = -1;
     int page = 0;
-    int taillePage = 15;
+    int taillePage = 12;
     bool top5 = false;
     bool modePersonnages = false;
     bool chargement = false;

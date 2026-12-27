@@ -1,12 +1,9 @@
-# Manga Manager — application Windows V3
+# Manga Manager — application Windows V4
 
-La version portable V3 est construite depuis les sources de [MangaManagerFinal](../MangaManagerFinal/) par le workflow [Manga Manager V3](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v3.yml).
+La version V4 est compilée depuis les sources de [MangaManagerFinal](../MangaManagerFinal/) par le [workflow V4](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v4.yml).
 
-1. Ouvrir la dernière exécution **réussie** de ce workflow sur la branche V3.
-2. Télécharger l'artefact `MangaManager_Application_V3` (il contient un ZIP).
-3. Extraire entièrement `MangaManager_Application_V3.zip`.
-4. Double-cliquer sur `Lancer_ApplicationMangaManager_app.bat`.
+1. Ouvrir la dernière exécution réussie de ce workflow.
+2. Télécharger l'artefact `MangaManager_Application_V4`, puis extraire complètement `MangaManager_Application_V4.zip`.
+3. Double-cliquer sur `Lancer_ApplicationMangaManager_app.bat`.
 
-Le ZIP doit contenir les exécutables, les bibliothèques Qt, `assets/` et les 100 fiches `mangas.json`. L'ancien téléchargement v1.0 correspond à l'ancienne interface, pas à cette refonte. Tant que le workflow n'a pas réussi, la version portable V3 n'est pas validée.
-
-Si nécessaire, [compiler les sources](../MangaManagerFinal/README_FINAL.md) depuis MSYS2 UCRT64. 
+Les 100 nouvelles illustrations originales et les médias existants sont intégrés à l'archive. Les visuels sont thématiques, non officiels. Le téléchargement v1.0 et la V3 ne correspondent pas à la V4. L'archive n'est disponible qu'après la réussite du workflow.

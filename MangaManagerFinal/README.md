@@ -1,4 +1,4 @@
-> **V3 — refonte horizontale :** catalogue enrichi et médias synchronisés avec l’étape 12 ; voir [le bilan V3, les contrôles et l’import des affiches](../MangaManagerFinal/docs/REFONTE_V3.md). Les anciennes captures ci-dessous documentent les versions précédentes. Compilation Qt et tests Linux réussis ; voir [la démonstration V3 réelle](../Demonstration_MangaManager_V3.mp4).
+> **V4 :** véritable galerie illustrée, bandeau panoramique, 100 scènes originales, recherche dans la navigation et vidéo de démonstration actualisée. Consultez [la documentation V4](../MangaManagerFinal/docs/REFONTE_V4.md). Les visuels sont des illustrations thématiques originales, pas des affiches ou portraits officiels. Les captures et instructions ci-dessous décrivent aussi les jalons précédents.
 
 # Manga Manager — C++17 / Qt 6
 Lire **README_FINAL.md** pour l'installation, les tests et la soutenance.

@@ -1,0 +1,3 @@
+# Illustrations originales V4
+Les quatre planches contiennent chacune 25 scènes originales thématiques, créées pour ce projet. Les 100 cellules suivent l'ordre des IDs du catalogue de l'étape 12. Elles ne sont ni des affiches officielles d'anime, ni des reproductions de couvertures, ni des représentations officielles des personnages. Le bandeau d'aventure maritime et les six illustrations génériques de rôles sont également originaux.
+Le script `outils/preparer_illustrations_v4.py` découpe les planches et installe les ressources pour chaque version. Il ne doit pas être relancé sur une copie privée dont les couvertures ont déjà été remplacées par des fichiers autorisés : il reconstruirait les ressources de distribution. Les étapes 1 à 12 ne sont jamais modifiées.
