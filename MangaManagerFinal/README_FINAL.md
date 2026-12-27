@@ -1,4 +1,4 @@
-> **V3 — refonte horizontale :** catalogue enrichi et médias synchronisés avec l’étape 12 ; voir [le bilan V3, les contrôles et l’import des affiches](../MangaManagerFinal/docs/REFONTE_V3.md). Les anciennes captures ci-dessous documentent les versions précédentes. La nouvelle interface Qt doit être validée par compilation.
+> **V3 — refonte horizontale :** catalogue enrichi et médias synchronisés avec l’étape 12 ; voir [le bilan V3, les contrôles et l’import des affiches](../MangaManagerFinal/docs/REFONTE_V3.md). Les anciennes captures ci-dessous documentent les versions précédentes. Compilation Qt et tests Linux réussis ; voir [la démonstration V3 réelle](../Demonstration_MangaManager_V3.mp4).
 
 # Manga Manager — version finale à valider sur Windows
 

@@ -37,7 +37,8 @@ La V3 remplace la présentation des extensions graphiques par une navigation hor
 
 - [Bilan V3, provenance des médias et contrôles](MangaManagerFinal/docs/REFONTE_V3.md)
 - [Téléchargement de l'application portable V3 après compilation](MangaManager_Application/)
-- [Compilation, captures et vidéo V3 : GitHub Actions](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-v3.yml)
+- [Compilation, captures et vidéo V3 : GitHub Actions](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52179148641)
+- Les trois interfaces ont réussi la compilation et les tests Qt sous Linux ; la compilation Windows de la version finale a également réussi.
 
 Les fichiers d'origine sont réutilisés, mais ce ne sont pas 100 affiches promotionnelles récentes vérifiées. Le bouton **Importer les affiches** accepte en une fois les images autorisées nommées par identifiant. Aucune image protégée n'est téléchargée ou redistribuée automatiquement.
 
@@ -63,6 +64,7 @@ Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt :
 - [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
 - [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
 - [UML et flux console final](Etape_12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
+- **[Démonstration V3 réelle (28 secondes)](Demonstration_MangaManager_V3.mp4)** : galerie, recherche, Top 5 et fiches.
 - [Vidéo historique de démonstration V2](Demonstration_MangaManager_V2.mp4).
 - [Captures d'écran historiques](MangaManagerFinal/docs/Captures/).
 - [Bilan de vérification historique et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).

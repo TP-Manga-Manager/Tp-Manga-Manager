@@ -16,11 +16,14 @@ Les 100 chemins de couvertures ainsi que les clips du catalogue de l'étape 12 s
 
 ## Statut des tests
 
-- Compilation console C++17 de l'étape 12 et ses 12 scénarios de CRUD, sauvegarde et redémarrage : réussis.
+- Compilation console C++17 des étapes 1 à 12 : réussie ; les 12 dossiers sont identiques à la branche historique.
+- Les 12 scénarios de CRUD, sauvegarde et redémarrage : réussis.
 - 6 cas limites de la console : réussis.
-- Compilation et validation réelle du nouveau rendu Qt : voir le workflow GitHub Actions, non validées localement sans SDK Qt.
+- Trois compilations Qt sous Linux réussies : ExtensionGraphique, Expert et Final. Les 7 captures du programme et la vidéo de 28 secondes ont été générées et vérifiées.
+- Tests de profils et API/cache réussis.
+- Compilation Windows réussie dans [le workflow du projet](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52179148641).
 - Vérifier le rendu et la lecture audio/vidéo sur le PC Windows avant remise.
-- Les captures historiques et la vidéo V2 ne représentent pas la V3.
+- Les captures historiques et la vidéo V2 ne représentent pas la V3 ; voir [la vidéo générée par Qt](../../Demonstration_MangaManager_V3.mp4).
 
 ## Démonstration reproductible
 
