@@ -1,0 +1,73 @@
+name: Publication de Manga Manager Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publier-application-windows.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  portable:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      # Paquet Windows produit et teste par le workflow du 28 decembre.
+      # La comparaison des commits confirme que seuls les documents ont change.
+      - name: Recuperer le paquet Windows valide
+        uses: actions/download-artifact@v4
+        with:
+          name: MangaManager_Application
+          run-id: 52359516841
+          github-token: ${{ github.token }}
+          path: livraison
+      - name: Tester le ZIP extrait sans environnement de developpement
+        shell: pwsh
+        run: |
+          $zip = Get-Item livraison/MangaManager_Application.zip
+          Expand-Archive -LiteralPath $zip.FullName -DestinationPath verification
+          $root = (Resolve-Path verification).Path
+          foreach ($file in @('manga_graphique.exe','mangas.json','assets','Lancer_ApplicationMangaManager_app.bat')) {
+            if (!(Test-Path (Join-Path $root $file))) { throw "Fichier manquant : $file" }
+          }
+          $data = Get-Content (Join-Path $root 'mangas.json') -Raw | ConvertFrom-Json
+          if ($data.data.Count -ne 100) { throw "Catalogue incomplet" }
+          $oldPath = $env:PATH
+          try {
+            $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
+            $p = Start-Process -FilePath (Join-Path $root 'manga_graphique.exe') -ArgumentList '--smoke-test' -WorkingDirectory $root -PassThru
+            if (!$p.WaitForExit(60000)) {
+              $p.Kill()
+              throw "Le demarrage a depasse 60 secondes"
+            }
+            if ($p.ExitCode -ne 0) { throw "Echec du demarrage : $($p.ExitCode)" }
+          } finally {
+            $env:PATH = $oldPath
+          }
+          Get-FileHash -Algorithm SHA256 $zip.FullName
+      - name: Publier le paquet verifie
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          $tag = 'v1.1'
+          $zip = (Get-Item livraison/MangaManager_Application.zip).FullName
+          $notes = @'
+          Application Windows portable issue du code du 28 decembre 2026.
+          
+          1. Telecharger MangaManager_Application.zip ci-dessous.
+          2. Clic droit sur le ZIP, puis Extraire tout.
+          3. Ouvrir le dossier extrait et double-cliquer sur Lancer_ApplicationMangaManager_app.bat.
+          
+          Aucun VS Code, compilateur ni installation de Qt n'est necessaire.
+          Conserver les fichiers et le dossier assets ensemble.
+          Le demarrage du paquet extrait a ete verifie sur Windows par GitHub Actions.
+          '@
+          gh release view $tag --repo $env:GH_REPO 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            throw "La release $tag existe deja : conserver la version publiee."
+          }
+          gh release create $tag "$zip" --repo $env:GH_REPO --target $env:GITHUB_SHA --title "Manga Manager - Application Windows" --notes $notes --latest
+          if ($LASTEXITCODE -ne 0) { throw "Publication impossible" }
