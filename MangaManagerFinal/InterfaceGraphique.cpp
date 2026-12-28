@@ -104,23 +104,31 @@ protected:
         QPainterPath clip; clip.addRoundedRect(r,12,12); p.setClipPath(clip);
         p.fillRect(r,QColor("#10152b"));
         if(!visuel.isNull()) {
-            const int debut=large?0:qRound(width()*.33);
-            const QRect zone(debut,0,width()-debut,height());
-            if(large || visuel.width()>=visuel.height()) p.drawPixmap(zone,recadrer(visuel,zone.size()));
-            else {
-                const auto affiche=visuel.scaled(zone.size(),Qt::KeepAspectRatio,Qt::SmoothTransformation);
-                const QPoint position(zone.left()+(zone.width()-affiche.width())/2,zone.top()+(zone.height()-affiche.height())/2);
-                p.drawPixmap(position,affiche);
+            // L'affiche réelle donne les couleurs du fond. Aucun personnage de substitution.
+            if(large) {
+                p.drawPixmap(rect(),recadrer(visuel,size()));
+            } else {
+                const auto fond=recadrer(visuel,size());
+                const auto flou=fond.scaled(48,18,Qt::IgnoreAspectRatio,Qt::SmoothTransformation)
+                                    .scaled(size(),Qt::IgnoreAspectRatio,Qt::SmoothTransformation);
+                p.drawPixmap(rect(),flou);
+                p.fillRect(r,QColor(11,14,32,95));
+                const int debut=qRound(width()*.48);
+                const QRect zone(debut,0,width()-debut,height());
+                // Recadrage de la vraie affiche sur la partie droite, puis fondu vers le texte.
+                p.drawPixmap(zone,recadrer(visuel,zone.size()));
             }
         }
         QLinearGradient fade(0,0,width(),0);
-        fade.setColorAt(0,QColor(10,13,30,250));
-        fade.setColorAt(.28,QColor(11,14,32,225));
-        fade.setColorAt(.46,QColor(12,14,32,130));
-        fade.setColorAt(.67,QColor(12,14,32,18));
+        fade.setColorAt(0,QColor(10,13,30,252));
+        fade.setColorAt(.28,QColor(11,14,32,242));
+        fade.setColorAt(.45,QColor(12,14,32,220));
+        fade.setColorAt(.62,QColor(12,14,32,80));
+        fade.setColorAt(.82,QColor(12,14,32,5));
         fade.setColorAt(1,QColor(11,14,30,5)); p.fillRect(r,fade);
         QLinearGradient bas(0,0,0,height());
-        bas.setColorAt(0,QColor(11,13,30,0)); bas.setColorAt(.77,QColor(11,13,30,0));bas.setColorAt(1,QColor(11,13,30,80));p.fillRect(r,bas);
+        bas.setColorAt(0,QColor(11,13,30,15));bas.setColorAt(.78,QColor(11,13,30,0));bas.setColorAt(1,QColor(11,13,30,100));p.fillRect(r,bas);
+        p.fillRect(QRect(16,26,3,qMax(30,height()-52)),QColor("#a789ed"));
         p.setClipping(false); p.setPen(QPen(QColor("#444266"),1)); p.setBrush(Qt::NoBrush);p.drawRoundedRect(r,12,12);
     }
 private: QPixmap visuel; bool large=false;
@@ -134,24 +142,30 @@ public:
         p->save(); p->setRenderHint(QPainter::Antialiasing);
         const QRect r=opt.rect.adjusted(2,2,-3,-3);
         QPainterPath clip;clip.addRoundedRect(QRectF(r),10,10);p->setClipPath(clip);
-        p->fillRect(r,QColor("#22263c"));
+        p->fillRect(r,QColor("#181c30"));
+        const QRect visuel(r.left(),r.top(),r.width(),qMax(1,r.height()-53));
         const auto icon=qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
         auto image=icon.pixmap(QSize(480,480),QIcon::Normal,QIcon::Off);
         if(!image.isNull()) {
-            const QSize taille(r.width()-8,r.height()-8);
-            const auto affiche=image.scaled(taille,Qt::KeepAspectRatio,Qt::SmoothTransformation);
-            p->drawPixmap(r.left()+(r.width()-affiche.width())/2,r.top()+(r.height()-affiche.height())/2,affiche);
+            const auto fond=recadrer(image,visuel.size()).scaled(14,18,Qt::IgnoreAspectRatio,Qt::SmoothTransformation)
+                            .scaled(visuel.size(),Qt::IgnoreAspectRatio,Qt::SmoothTransformation);
+            p->drawPixmap(visuel,fond);
+            p->fillRect(visuel,QColor(10,14,29,135));
+            const auto affiche=image.scaled(visuel.size(),Qt::KeepAspectRatio,Qt::SmoothTransformation);
+            p->drawPixmap(visuel.left()+(visuel.width()-affiche.width())/2,
+                          visuel.top()+(visuel.height()-affiche.height())/2,affiche);
         } else {
-            auto font=opt.font;font.setPixelSize(13);p->setFont(font);p->setPen(QColor("#b4aacd"));
-            p->drawText(r.adjusted(10,10,-10,-66),Qt::AlignCenter|Qt::TextWordWrap,"Affiche non fournie");
+            QLinearGradient fond(visuel.topLeft(),visuel.bottomRight());
+            fond.setColorAt(0,QColor("#232641"));fond.setColorAt(1,QColor("#131729"));
+            p->fillRect(visuel,fond);
+            auto font=opt.font;font.setPixelSize(13);p->setFont(font);p->setPen(QColor("#c0b8d3"));
+            p->drawText(visuel.adjusted(12,10,-12,-10),Qt::AlignCenter|Qt::TextWordWrap,"Affiche à compléter");
         }
-        QLinearGradient ombre(r.topLeft(),r.bottomLeft());
-        ombre.setColorAt(0,QColor(5,7,16,0));ombre.setColorAt(.51,QColor(5,7,16,0));ombre.setColorAt(.82,QColor(5,7,16,180));ombre.setColorAt(1,QColor(5,7,16,248));p->fillRect(r,ombre);
-        QRect titre=r.adjusted(10,r.height()-63,-9,-23);
-        auto font=opt.font;font.setPixelSize(r.width()>170?16:14);font.setBold(true);p->setFont(font);p->setPen(Qt::white);
-        p->drawText(titre,Qt::AlignBottom|Qt::AlignLeft|Qt::TextWordWrap,index.data(Qt::UserRole+1).toString());
+        QRect titre=r.adjusted(9,r.height()-51,-8,-20);
+        auto font=opt.font;font.setPixelSize(r.width()>170?15:13);font.setBold(true);p->setFont(font);p->setPen(Qt::white);
+        p->drawText(titre,Qt::AlignVCenter|Qt::AlignLeft|Qt::TextWordWrap,index.data(Qt::UserRole+1).toString());
         font.setBold(false);font.setPixelSize(11);p->setFont(font);p->setPen(QColor("#d8c4ff"));
-        p->drawText(r.adjusted(10,r.height()-23,-9,-5),Qt::AlignVCenter|Qt::AlignLeft,index.data(Qt::UserRole+2).toString());
+        p->drawText(r.adjusted(9,r.height()-21,-9,-3),Qt::AlignVCenter|Qt::AlignLeft,index.data(Qt::UserRole+2).toString());
         p->setClipping(false);const bool choisi=opt.state&QStyle::State_Selected;
         p->setBrush(Qt::NoBrush);p->setPen(QPen(choisi?QColor("#c7a1ff"):QColor("#454967"),choisi?3:1));p->drawRoundedRect(QRectF(r),10,10);
         p->restore();
@@ -331,12 +345,12 @@ void InterfaceGraphique::construire() {
     galerie->setWordWrap(true);
     galerie->setIconSize(QSize(480,480));
     galerie->setItemDelegate(new GalerieDelegate(galerie));
-    galerie->setGridSize(QSize(198,207));
+    galerie->setGridSize(QSize(198,253));
     galerie->setFlow(QListView::LeftToRight);
     galerie->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
     galerie->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     galerie->setSpacing(2);
-    vuesCatalogue->setFixedHeight(218);
+    vuesCatalogue->setFixedHeight(270);
     galerie->setSelectionMode(QAbstractItemView::SingleSelection);
     vuesCatalogue->addWidget(galerie);
     listeLayout->addWidget(vuesCatalogue);
@@ -352,8 +366,6 @@ void InterfaceGraphique::construire() {
     suivant = bouton("Suivant", pagination);
     listeLayout->addLayout(pagination);
     racine->addWidget(liste);
-    auto* provenance=texte("Affiches locales · les sources de référence sont accessibles depuis chaque fiche");
-    provenance->setObjectName("artLabel");racine->addWidget(provenance);
     auto* titrePersonnages = texte("Personnages principaux");
     titrePersonnages->setObjectName("heading"); racine->addWidget(titrePersonnages);
     auto* defilementPersos = new QScrollArea;
@@ -699,7 +711,10 @@ void InterfaceGraphique::actualiser() {
     if(top5 && resultats.size()>5) resultats.erase(resultats.begin()+5,resultats.end());
     int total=int(resultats.size()), pages=std::max(1,(total+taillePage-1)/taillePage);
     page=qBound(0,page,pages-1);
-    compteur->setText(QString("%1 résultat(s) · %2 mangas").arg(total).arg(bibliotheque.nombreMangas()));
+    int avecAffiche=0;
+    for(const auto& manga:bibliotheque.catalogue())
+        if(!cheminMedia(manga.getMedia().couverture,TypeMedia::Image).isEmpty()) ++avecAffiche;
+    compteur->setText(QString("%1 résultat(s) · %2/%3 affiches").arg(total).arg(avecAffiche).arg(bibliotheque.nombreMangas()));
     indicateurPage->setText(QString("Page %1 / %2").arg(page+1).arg(pages));
     precedent->setEnabled(page>0); suivant->setEnabled(page+1<pages);
     const int debut=page*taillePage, fin=std::min(total,debut+taillePage);
@@ -804,8 +819,8 @@ void InterfaceGraphique::resizeEvent(QResizeEvent* event) {
     if(couverture && portrait) redimensionnerImages();
     if(galerie && vuesCatalogue && defilement) {
         const int largeur=qBound(130,(defilement->viewport()->width()-36)/6-2,240);
-        galerie->setGridSize(QSize(largeur,largeur+5));
-        vuesCatalogue->setFixedHeight(largeur+24);
+        galerie->setGridSize(QSize(largeur,qBound(190,largeur+46,298)));
+        vuesCatalogue->setFixedHeight(galerie->gridSize().height()+16);
         banniere->setFixedHeight(qBound(230,event->size().height()*34/100,330));
     }
 }
@@ -994,7 +1009,7 @@ void InterfaceGraphique::actualiserBanniere(const Manga* m) {
         if(!cheminPortrait.isEmpty()) portraitLocal.load(cheminPortrait);
         const bool portraitReel=!portraitLocal.isNull();
         if(!portraitLocal.isNull()) photo->setPixmap(recadrer(portraitLocal,photo->size()));
-        if(!portraitReel) photo->setText("Portrait\nnon fourni");
+        if(!portraitReel) photo->setText("Portrait\nà compléter");
         photo->setToolTip(portraitReel?"Portrait fourni":"Aucun portrait fourni");
         contenu->addWidget(photo);
         auto* colonne=new QVBoxLayout;
@@ -1083,7 +1098,7 @@ bool InterfaceGraphique::capturerDemonstration(const QString& dossier) {
     galerie->setCurrentRow(2);if(!hold(2))return false;
     if(!scroll(galerie->horizontalScrollBar(),galerie->horizontalScrollBar()->maximum())||!hold(1)||!scroll(galerie->horizontalScrollBar(),0))return false;
     recherche->setFocus();
-    for(const QChar c:QString("Noragami")){recherche->setText(recherche->text()+c);if(!hold(.3))return false;}
+    for(const QChar c:QString("Komi")){recherche->setText(recherche->text()+c);if(!hold(.3))return false;}
     if(resultats.empty()||!key(2)||!hold(2))return false;
     recherche->clear();top5=true;actualiser();if(resultats.size()!=5||!key(3)||!hold(2.5))return false;
     top5=false;modePersonnages=true;recherche->setText("Luffy");if(resultats.empty()||!key(4)||!hold(2))return false;
@@ -1095,3 +1110,4 @@ bool InterfaceGraphique::capturerDemonstration(const QString& dossier) {
     if(!scroll(defilement->verticalScrollBar(),0)||!hold(2))return false;
     return true;
 }
+

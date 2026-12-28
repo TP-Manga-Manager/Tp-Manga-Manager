@@ -1,4 +1,4 @@
-> **Interface actuelle :** galerie horizontale, recherche, sources des affiches et import local par identifiant. Les images non fournies restent signalées explicitement. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
+> **Interface actuelle :** bannière immersive, galerie horizontale, recherche et import local par identifiant. 68 visuels correspondant aux titres sont intégrés ; les 32 autres fiches signalent une affiche à compléter. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
 
 # Manga Manager — extension graphique (Qt 6)
 
@@ -136,3 +136,4 @@ dispositions mémorisées, galerie et statistiques) sont inclus dans cette versi
 - Application et InterfaceConsole : version console conservée.
 - docs/Diagramme_UML_graphique.png et docs/Schema_graphique.png : schémas
   de cette extension ; anciens documents conservés pour l'étape 12.
+

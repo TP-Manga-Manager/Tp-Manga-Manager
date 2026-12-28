@@ -9,7 +9,7 @@ jobs:
   verifier:
     runs-on: ubuntu-24.04
     outputs:
-      affiches: ${{ steps.images.outputs.complet }}
+      affiches: ${{ steps.images.outputs.nombre }}
     steps:
       - uses: actions/checkout@v4
       - name: Contrôler les 100 références et fichiers locaux
@@ -25,9 +25,16 @@ jobs:
               assert len(refs)==len(catalogue)==100
               assert set(refs)=={str(m['mal_id']) for m in catalogue}
               print(v,len(refs),'références',sum(bool(r['urls']) for r in refs.values()),'avec source')
-          images=all((Path('MangaManagerFinal/assets/images')/(str(m['mal_id'])+'.png')).is_file() for m in catalogue)
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('complet='+str(images).lower()+'\n')
-          print('Les 100 affiches sont fournies :',images)
+          from hashlib import sha256
+          ids={str(m['mal_id']) for m in catalogue}
+          fichiers=[]
+          for v in ['ExtensionGraphique','MangaManagerExpert','MangaManagerFinal']:
+              contenus={p.stem:sha256(p.read_bytes()).hexdigest() for p in (Path(v)/'assets/images').glob('*.png') if p.stem in ids}
+              fichiers.append(contenus)
+          assert fichiers[0]==fichiers[1]==fichiers[2], 'Affiches différentes entre les trois versions'
+          nombre=len(fichiers[0])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('nombre='+str(nombre)+'\n')
+          print(f'{nombre}/100 affiches présentes dans chacune des versions')
           PYCODE
   qt:
     needs: verifier
@@ -50,14 +57,14 @@ jobs:
           python3 tests/test_etape12.py ../build/manga_etape12
           xvfb-run -a -s "-screen 0 1440x1000x24" ../build/manga_graphique --smoke-test
       - name: Capturer la véritable application et produire la vidéo
-        if: matrix.version == 'MangaManagerFinal' && needs.verifier.outputs.affiches == 'true'
+        if: matrix.version == 'MangaManagerFinal'
         run: |
           cd "${{ matrix.version }}"
           xvfb-run -a -s "-screen 0 1440x1000x24" ../build/manga_graphique --demo-frames ../captures
           cd ..
           ffmpeg -hide_banner -loglevel error -y -framerate 10 -i captures/frame-%04d.jpg -vf "scale=1280:820:force_original_aspect_ratio=decrease,pad=1280:820:(ow-iw)/2:(oh-ih)/2:color=0x0d1121,fps=25,fade=t=in:st=0:d=0.5" -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -movflags +faststart Demonstration_MangaManager.mp4
       - uses: actions/upload-artifact@v4
-        if: matrix.version == 'MangaManagerFinal' && needs.verifier.outputs.affiches == 'true'
+        if: matrix.version == 'MangaManagerFinal'
         with:
           name: Demonstration-MangaManager
           path: |
@@ -66,7 +73,7 @@ jobs:
           if-no-files-found: error
   publier:
     needs: [qt, verifier]
-    if: needs.verifier.outputs.affiches == 'true' && github.ref == 'refs/heads/refonte-interface-v4'
+    if: github.ref == 'refs/heads/refonte-interface-v4'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -93,7 +100,6 @@ jobs:
           fi
   windows:
     needs: verifier
-    if: needs.verifier.outputs.affiches == 'true'
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
@@ -138,3 +144,4 @@ jobs:
           name: MangaManager_Application
           path: MangaManager_Application.zip
           if-no-files-found: error
+

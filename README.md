@@ -33,14 +33,14 @@ La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste 
 
 ## Interface graphique Manga Manager
 
-La galerie horizontale conserve la présentation bleu nuit et violet : grand bandeau, six cartes visibles, recherche, Top 5, personnages et favoris. Le bandeau affiche uniquement une affiche ou un panorama réellement fourni. Les anciennes illustrations fictives ont été retirées, tout comme les portraits de substitution.
+La galerie horizontale conserve la présentation bleu nuit et violet : grand bandeau, six cartes visibles, recherche, Top 5, personnages et favoris. La bannière immersive et les cartes affichent les véritables visuels fournis par l’équipe, en conservant les couleurs bleu nuit et violet. Les anciennes illustrations fictives et les visuels attribués au mauvais titre ont été écartés.
 
 - [Application Windows et instructions de téléchargement](MangaManager_Application/)
 - [Répertoire des affiches fourni par l'équipe](MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html) : 100 identifiants, 98 fiches avec au moins une référence (114 liens), deux fiches à vérifier.
 - [Guide pour importer les affiches](MangaManagerFinal/docs/GUIDE_AFFICHES.md)
 - [Compilation et démonstration](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-manager.yml)
 
-**Important :** le fichier HTML contient des liens vers des pages, pas les fichiers images. Le dépôt n'inclut pas les affiches promotionnelles non fournies. Cliquer sur **Source de l'affiche** pour ouvrir la page associée; importer ensuite en une seule fois les images autorisées par leur identifiant. Les étapes 1 à 12 sont inchangées.
+**État des visuels :** 68 affiches ou couvertures correspondant aux titres sur 100, récupérées des trois dossiers transmis et réaffectées quand nécessaire. Les 32 autres titres restent dans le catalogue et signalent « Affiche à compléter ». Certaines images transmises sont des couvertures papier : l’édition et la saison les plus récentes n’ont pas été vérifiées. Voir [le relevé des 100 visuels](MangaManagerFinal/docs/Etat_affiches.csv). Le bouton **Source de l'affiche** ouvre les références de l'équipe ; l'import local permet d'ajouter des fichiers autorisés en une fois. Les étapes 1 à 12 sont inchangées.
 
 ## Exécuter la version finale (Windows)
 
@@ -64,7 +64,7 @@ Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt :
 - [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
 - [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
 - [UML et flux console final](Etape_12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
-- Une seule vidéo : `Demonstration_MangaManager.mp4`, publiée par le workflow lorsque les 100 affiches locales sont fournies. Les anciennes vidéos sont conservées uniquement dans l’historique Git.
+- Une seule vidéo : `Demonstration_MangaManager.mp4`, produite par le workflow à partir de l’application réelle et des visuels disponibles. Les anciennes vidéos sont conservées uniquement dans l’historique Git.
 - [Captures d'écran historiques](MangaManagerFinal/docs/Captures/).
 - [Bilan de vérification historique et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
 
@@ -79,3 +79,4 @@ python tests/test_cas_limites.py build/manga_etape12.exe
 ```
 
 Les scénarios testent les copies temporaires des catalogues, notamment les données absentes, doublons, fichiers invalides et sauvegardes. La démonstration hors ligne utilise un cache fictif ; l'import Jikan en ligne dépend du réseau. Les exécutables, profils personnels, caches de travail et sauvegardes générées ne sont pas versionnés.
+
