@@ -4,7 +4,7 @@
 
 Extraire le ZIP entier. 
 
-Sous Windows, lancer **Lancer.bat** depuis le dossier extrait. Le script utilise g++ depuis MSYS2 UCRT64 dans C:\msys64 ou depuis le PATH. Il compile les quatre fichiers C++ et ouvre le menu. Le dépôt GitHub et les fichiers des autres étapes restent indépendants.
+Sous Windows, lancer **Lancer.bat** depuis le dossier extrait. Le script utilise g++ depuis MSYS2 UCRT64 dans C:\msys64 ou depuis le PATH. Il compile les quatre fichiers C++ et ouvre le menu. Ce dossier est autonome.
 
 Dans le terminal MSYS2 UCRT64 ouvert dans Etape6, la commande équivalente est
 
