@@ -108,10 +108,7 @@ protected:
                                     .scaled(size(),Qt::IgnoreAspectRatio,Qt::SmoothTransformation);
                 p.drawPixmap(rect(),flou);
                 p.fillRect(r,QColor(11,14,32,95));
-                const int debut=qRound(width()*.48);
-                const QRect zone(debut,0,width()-debut,height());
-                // Recadrage de la vraie affiche sur la partie droite, puis fondu vers le texte.
-                p.drawPixmap(zone,recadrer(visuel,zone.size()));
+
             }
         }
         QLinearGradient fade(0,0,width(),0);
@@ -123,6 +120,16 @@ protected:
         fade.setColorAt(1,QColor(11,14,30,5)); p.fillRect(r,fade);
         QLinearGradient bas(0,0,0,height());
         bas.setColorAt(0,QColor(11,13,30,15));bas.setColorAt(.78,QColor(11,13,30,0));bas.setColorAt(1,QColor(11,13,30,100));p.fillRect(r,bas);
+        if(!visuel.isNull() && !large) {
+            const int marge=16;
+            const int zoneLargeur=qMax(1,width()/2-2*marge);
+            const QPixmap livre=visuel.scaled(zoneLargeur,qMax(1,height()-2*marge),Qt::KeepAspectRatio,Qt::SmoothTransformation);
+            const QRect couverture(width()*3/4-livre.width()/2,(height()-livre.height())/2,livre.width(),livre.height());
+            p.fillRect(couverture.adjusted(-3,-3,3,3),QColor(8,11,23,190));
+            p.drawPixmap(couverture,livre);
+            p.setPen(QPen(QColor("#9d82d9"),1)); p.setBrush(Qt::NoBrush);
+            p.drawRect(couverture.adjusted(-1,-1,1,1));
+        }
         p.fillRect(QRect(16,26,3,qMax(30,height()-52)),QColor("#a789ed"));
         p.setClipping(false); p.setPen(QPen(QColor("#444266"),1)); p.setBrush(Qt::NoBrush);p.drawRoundedRect(r,12,12);
     }
@@ -154,7 +161,7 @@ public:
             fond.setColorAt(0,QColor("#232641"));fond.setColorAt(1,QColor("#131729"));
             p->fillRect(visuel,fond);
             auto font=opt.font;font.setPixelSize(13);p->setFont(font);p->setPen(QColor("#c0b8d3"));
-            p->drawText(visuel.adjusted(12,10,-12,-10),Qt::AlignCenter|Qt::TextWordWrap,"Affiche à compléter");
+            p->drawText(visuel.adjusted(12,10,-12,-10),Qt::AlignCenter|Qt::TextWordWrap,"Couverture à compléter");
         }
         QRect titre=r.adjusted(9,r.height()-51,-8,-20);
         auto font=opt.font;font.setPixelSize(r.width()>170?15:13);font.setBold(true);p->setFont(font);p->setPen(Qt::white);
@@ -282,7 +289,7 @@ void InterfaceGraphique::construire() {
     auto* heroActions = new QHBoxLayout;
     auto* bandeAnnonce = bouton("▶  Bande-annonce",heroActions); bandeAnnonce->setObjectName("primary");
     auto* ficheComplete = bouton("Fiche complète",heroActions);
-    sourceAffiche = bouton("Source de l’affiche ↗",heroActions);
+    sourceAffiche = bouton("Source de la couverture ↗",heroActions);
     sourceAffiche->setEnabled(false);
     connect(sourceAffiche,&QPushButton::clicked,this,[this]{
         const auto urls=sourcesAffiche(fichier,idSelection);
@@ -313,7 +320,7 @@ void InterfaceGraphique::construire() {
     auto* ajouter = bouton("+ Ajouter un manga", actions); ajouter->setObjectName("primary");
     modifier = bouton("Modifier", actions);
     supprimer = bouton("Supprimer", actions);
-    auto* importAffiches = bouton("Importer les affiches",actions);
+    auto* importAffiches = bouton("Importer les couvertures",actions);
     actions->addStretch();
     auto* modeGalerie = bouton("Galerie",actions);
     modeGalerie->setCheckable(true);
@@ -695,7 +702,7 @@ void InterfaceGraphique::actualiser() {
     int avecAffiche=0;
     for(const auto& manga:bibliotheque.catalogue())
         if(!cheminMedia(manga.getMedia().couverture,TypeMedia::Image).isEmpty()) ++avecAffiche;
-    compteur->setText(QString("%1 résultat(s) · %2/%3 affiches").arg(total).arg(avecAffiche).arg(bibliotheque.nombreMangas()));
+    compteur->setText(QString("%1 résultat(s) · %2/%3 couvertures").arg(total).arg(avecAffiche).arg(bibliotheque.nombreMangas()));
     indicateurPage->setText(QString("Page %1 / %2").arg(page+1).arg(pages));
     precedent->setEnabled(page>0); suivant->setEnabled(page+1<pages);
     const int debut=page*taillePage, fin=std::min(total,debut+taillePage);
@@ -972,10 +979,8 @@ void InterfaceGraphique::actualiserBanniere(const Manga* m) {
     QPixmap image;
     const auto chemin=cheminMedia(m->getMedia().couverture,TypeMedia::Image);
     if(!chemin.isEmpty()) image.load(chemin);
-    // Un bandeau panoramique fourni localement peut compléter une véritable affiche.
-    const QDir racine(QFileInfo(fichier).absolutePath());
-    QPixmap panorama(racine.filePath(QString("assets/banners/%1.jpg").arg(m->getId())));
-    static_cast<HeroFrame*>(banniere)->artwork(panorama.isNull()?image:panorama,!panorama.isNull());
+    // L'édition papier sert de visuel principal, sans affiche animée de substitution.
+    static_cast<HeroFrame*>(banniere)->artwork(image);
     int ligne=0;
     for(const auto& p:m->getPersonnages()) {
         auto* carte=new QFrame; carte->setObjectName("characterCard");
@@ -1009,7 +1014,7 @@ void InterfaceGraphique::actualiserBanniere(const Manga* m) {
 void InterfaceGraphique::importerAffiches() {
     if(fichier.isEmpty()) { QMessageBox::warning(this,"Affiches","Ouvrez d'abord un catalogue."); return; }
     if(!confirmer(this,"Importer les images que vous êtes autorisés à utiliser ?\nNommez-les par ID manga (ex. 13.png). Les fichiers non fournis restent inchangés.")) return;
-    const auto dossier=QFileDialog::getExistingDirectory(this,"Dossier des affiches autorisées");
+    const auto dossier=QFileDialog::getExistingDirectory(this,"Dossier des couvertures autorisées");
     if(dossier.isEmpty()) return;
     const QDir racine(QFileInfo(fichier).absolutePath());
     int ok=0, erreurs=0, absentes=0;
@@ -1039,7 +1044,7 @@ void InterfaceGraphique::importerAffiches() {
         ++ok;
     }
     actualiser();
-    QMessageBox::information(this,"Import des affiches",QString("Remplacées : %1\nInchangées : %2\nErreurs : %3\nLes images non fournies ou invalides n'ont pas été supprimées.").arg(ok).arg(absentes).arg(erreurs));
+    QMessageBox::information(this,"Import des couvertures",QString("Remplacées : %1\nInchangées : %2\nErreurs : %3\nLes images non fournies ou invalides n'ont pas été supprimées.").arg(ok).arg(absentes).arg(erreurs));
 }
 
 bool InterfaceGraphique::capturerDemonstration(const QString& dossier) {

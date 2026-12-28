@@ -1,4 +1,4 @@
-> **Interface actuelle :** bannière immersive, galerie horizontale, recherche et import local par identifiant. 69 visuels correspondant aux titres sont intégrés ; les 31 autres fiches signalent une affiche à compléter. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
+> **Interface actuelle :** bannière immersive, galerie horizontale, recherche et import local par identifiant. 69 couvertures imprimées fournies sont intégrées (68 mangas/manhwas et un roman illustré) ; les 31 autres fiches signalent une couverture à compléter. Voir [les références des couvertures papier](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
 
 # Manga Manager — extension graphique (Qt 6)
 

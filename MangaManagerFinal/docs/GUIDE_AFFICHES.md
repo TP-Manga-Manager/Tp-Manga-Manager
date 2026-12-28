@@ -1,19 +1,17 @@
-# Affiches et sources
+# Couvertures papier et références
 
-La table `assets/sources_affiches.json` utilise les 100 identifiants MAL du catalogue; elle provient du répertoire HTML de l'équipe. Il y a 114 liens pour 98 entrées et deux entrées sans lien. Les liens ne garantissent ni l'actualité d'une image ni sa licence : consultez la page source.
+Le catalogue contient les 100 entrées originales et leurs identifiants internes. Le choix de l’équipe est désormais de privilégier les couvertures imprimées, non les affiches d’animés.
 
-## État après contrôle des archives
+- **68 couvertures manga/manhwa** et **1 couverture du roman illustré Monogatari** proviennent des archives fournies. 21 visuels sont rétablis à partir du dossier de sauvegarde avant refonte ; les anciennes affiches d’animés ne remplacent plus les livres.
+- **31 couvertures restent non fournies**. Elles ne sont ni inventées ni remplacées par des œuvres différentes. Les visuels réintégrés n’ont pas tous une édition exacte certifiée.
+- [Répertoire HTML des 100 références papier](Liens_affiches_Manga_Manager.html) et [relevé CSV](Etat_affiches.csv). Les liens de recherche ne constituent pas des sources vérifiées ni des fichiers d’image.
 
-Les trois archives fournies contiennent 69 visuels pouvant être associés à leur titre. 31 affiches restent à compléter ; plusieurs autres fichiers ont été écartés car le titre représenté était différent ou le visuel était générique. Consultez [Etat_affiches.csv](Etat_affiches.csv), qui recense les 100 entrées. Cinq couvertures ont été remplacées par des visuels promotionnels retrouvés dans les fichiers transmis et identifiés par comparaison avec leurs références : Berserk, Grand Blue, March Comes in Like a Lion, Tokyo Revengers et Komi Can’t Communicate. La couverture manga de Noragami (tome 1) complète provisoirement une fiche auparavant sans image. Le fichier CSV distingue le type de visuel actuel, le type souhaité, l’état de vérification et les références de chaque titre. Les autres éditions et saisons restent à confirmer.
+## Import groupé
 
-## Importer en une fois
-1. Ouvrir Manga Manager, sélectionner un manga, cliquer sur **Source de l’affiche** pour accéder aux pages de référence.
-2. Rassembler les fichiers dont vous êtes autorisés à faire usage, par ID manga : par exemple `13.png` pour One Piece, `11.png` pour Naruto, `11592.png` pour Noragami et `656.png` pour Vagabond. JPG, JPEG, PNG et WebP sont acceptés.
-3. Cliquer **Importer les affiches**, choisir le dossier contenant les fichiers. Les images décodées sont converties en PNG et enregistrées dans `assets/images`. Les fichiers non fournis restent inchangés.
-4. Pour un bandeau large, fournir également `assets/banners/ID.jpg`. Les portraits locaux peuvent être choisis dans la fiche personnage.
+Dans l’application, choisir **Importer les couvertures** et sélectionner le dossier de fichiers autorisés nommés par identifiant (par exemple 13.jpg, 11.webp, 656.png). L’application lit PNG, JPG, JPEG et WebP selon les codecs Qt installés, puis écrit un PNG. Les titres sans nouveau fichier restent inchangés.
 
-Les couvertures et portraits absents sont indiqués comme non fournis. Les ressources fictives de la refonte précédente ne sont pas réutilisées.
+La galerie garde les proportions naturelles des couvertures ; la bannière affiche le livre entier sur un fond dérivé de ses couleurs. Les étapes 1 à 12 sont conservées.
 
-## Vidéo et distribution
-Le workflow compile les versions graphiques et vérifie les références. Il construit le paquet Windows avec les ressources et capture une vidéo unique, `Demonstration_MangaManager.mp4`. Les anciennes vidéos restent accessibles dans l'historique Git.
+## Démonstration
 
+La vidéo unique et le paquet Windows sont régénérés par le workflow à partir de l’application réelle.

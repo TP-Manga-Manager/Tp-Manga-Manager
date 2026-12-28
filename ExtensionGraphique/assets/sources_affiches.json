@@ -1,619 +1,631 @@
 {
-  "1": {
-    "type": "Anime",
-    "urls": [
-      "https://madhouse.co.jp/works/tv_monster/"
-    ]
-  },
   "2": {
-    "type": "Anime",
+    "type": "Manga / manhwa",
     "urls": [
-      "https://berserk-me.com/",
-      "https://www.crunchyroll.com/news/latest/2017/2/26/berserk-tv-anime-2nd-season-reveals-april-7-premiere-new-key-visual"
-    ]
-  },
-  "3": {
-    "type": "Manga",
-    "urls": [
-      "https://www.viz.com/manga-books/manga/naoki-urasawas-20th-century-boys-volume-1/product/577"
-    ]
-  },
-  "4": {
-    "type": "Anime",
-    "urls": [
-      "https://www.cdjapan.co.jp/product/SVWB-7121"
-    ]
-  },
-  "7": {
-    "type": "Anime",
-    "urls": [
-      "https://www.ntv.co.jp/ippo/"
-    ]
-  },
-  "10": {
-    "type": "Anime",
-    "urls": [
-      "https://www.ntv.co.jp/nana/"
-    ]
-  },
-  "11": {
-    "type": "Anime",
-    "urls": [
-      "https://naruto-official.com/news/01_1538"
-    ]
-  },
-  "12": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2025/12/21/bleach-thousand-year-blood-war-final-part-the-calamity-anime-july-2026-premiere-teaser-trailer-visual"
-    ]
-  },
-  "13": {
-    "type": "Anime",
-    "urls": [
-      "https://one-piece.com/news/77176/"
-    ]
-  },
-  "21": {
-    "type": "Anime",
-    "urls": [
-      "https://www.ntv.co.jp/deathnote/index.html"
-    ]
-  },
-  "25": {
-    "type": "Anime",
-    "urls": [
-      "https://www.aniplex.co.jp/lineup/hagarenfa/"
-    ]
-  },
-  "26": {
-    "type": "Anime",
-    "urls": [
-      "https://madhouse.co.jp/works/tv_hunter/"
-    ]
-  },
-  "28": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/id/news/latest/2025/12/20/gintama-yoshiwara-in-flames-anime-film-new-trailer-poster-theme-song-artist"
-    ]
-  },
-  "42": {
-    "type": "Anime",
-    "urls": [
-      "https://dragonball-super.com/en/updates/20260125.html",
-      "https://en.dragon-ball-official.com/news/01_2774.html"
-    ]
-  },
-  "44": {
-    "type": "Anime",
-    "urls": [
-      "https://rurounikenshin-anime.com/news/?id=66239"
-    ]
-  },
-  "51": {
-    "type": "Anime",
-    "urls": [
-      "https://gkids.com/films/the-first-slam-dunk/"
-    ]
-  },
-  "53": {
-    "type": "Anime",
-    "urls": [
-      "https://en.pierrot.jp/archive/1990/tv90_08.html"
-    ]
-  },
-  "60": {
-    "type": "Anime",
-    "urls": [
-      "https://www.ntv.co.jp/claymore/"
-    ]
-  },
-  "74": {
-    "type": "Anime",
-    "urls": [
-      "https://www.fairytail100yq.com/gallery/"
-    ]
-  },
-  "102": {
-    "type": "Anime",
-    "urls": [
-      "https://fruba.jp/special/gallery.php",
-      "https://www.tms-e.co.jp/global/alltitles/2020s/entry-25812.html"
-    ]
-  },
-  "104": {
-    "type": "Manga",
-    "urls": [
-      "https://yenpress.com/series/yotsuba"
-    ]
-  },
-  "142": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/hi/news/announcements/2026/7/2/akira-4k-imax-theaters-united-states-and-canada"
-    ]
-  },
-  "145": {
-    "type": "Anime",
-    "urls": [
-      "https://madhouse.co.jp/works/tv_beck/"
-    ]
-  },
-  "175": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://khreborn-anime.jp/news/%E3%80%8E%E5%AE%B6%E5%BA%AD%E6%95%99%E5%B8%AB%E3%83%92%E3%83%83%E3%83%88%E3%83%9E%E3%83%B3reborn%E3%80%8F%E6%96%B0%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E5%A7%8B%E5%8B%95%EF%BC%81/"
-    ]
-  },
-  "336": {
-    "type": "Anime",
-    "urls": [
-      "https://en.pierrot.jp/archive/1995/tv90_26.html"
-    ]
-  },
-  "401": {
-    "type": "Anime",
-    "urls": [
-      "https://www.vap.co.jp/kiseiju/intro/"
-    ]
-  },
-  "418": {
-    "type": "Anime",
-    "urls": [
-      "https://www.mushishi-anime.com/products/03.html"
-    ]
-  },
-  "442": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/pl/news/latest/2016/7/29/gantz-o-gets-gritty-in-new-key-visual-and-teaser-trailer"
-    ]
-  },
-  "481": {
-    "type": "Anime",
-    "urls": [
-      "https://www.sunrise-inc.co.jp/international/work/detail.php?cid=154"
-    ]
-  },
-  "642": {
-    "type": "Anime",
-    "urls": [
-      "https://vinlandsaga.jp/introduction/"
-    ]
-  },
-  "656": {
-    "type": "Manga",
-    "urls": [
-      "https://www.viz.com/manga-books/manga/vagabond-definitive-edition-volume-1-0/product/8139/hardcover"
-    ]
-  },
-  "657": {
-    "type": "Manga",
-    "urls": [
-      "https://www.viz.com/real"
-    ]
-  },
-  "664": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2014/11/6/new-key-visual-for-yona-of-the-dawn-features-short-haired-yona",
-      "https://www.crunchyroll.com/news/latest/2026/10/20/yona-of-the-dawn-anime-sequel-studio-confirmed"
-    ]
-  },
-  "908": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2023/3/24/soul-eater-reveals-new-visual-of-soul-and-maka-for-15th-anniversary-fair"
-    ]
-  },
-  "988": {
-    "type": "Anime",
-    "urls": [
-      "https://www.sunrise-inc.co.jp/international/work/detail.php?cid=282"
-    ]
-  },
-  "1155": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2016/6/1/new-dgray-man-hallow-anime-visual-spotted-with-premiere-date"
-    ]
-  },
-  "1224": {
-    "type": "Anime",
-    "urls": [
-      "https://www.justwatch.com/us/tv-show/march-comes-in-like-a-lion",
-      "https://www.crunchyroll.com/news/latest/2017/12/21/its-beginning-to-look-a-lot-like-winter-in-latest-march-comes-in-like-a-lion-anime-visual"
-    ]
-  },
-  "1303": {
-    "type": "Manga",
-    "urls": [
-      "https://www.viz.com/climber"
-    ]
-  },
-  "1474": {
-    "type": "Anime",
-    "urls": [
-      "https://tmsanime.com/news/tomorrows-joe-premiere-announced"
+      "https://www.google.com/search?q=Berserk+Kentaro+Miura+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
   "1706": {
-    "type": "Anime",
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.davidproduction.jp/en/news/detail/?id=5"
+      "https://www.google.com/search?q=JoJo+Part+7%3A+Steel+Ball+Run+Hirohiko+Araki+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "2921": {
-    "type": "Anime",
+  "656": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.tbs.co.jp/anime/maidsama/"
+      "https://www.viz.com/manga-books/manga/vagabond-definitive-edition-volume-1-0/product/8139/hardcover",
+      "https://www.google.com/search?q=Vagabond+Takehiko+Inoue+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "3649": {
-    "type": "Anime",
+  "13": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.crunchyroll.com/news/latest/2024/7/9/kimi-ni-todoke-season-3-trailer-theme-song-performer"
+      "https://www.google.com/search?q=One+Piece+Eiichiro+Oda+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "1": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Monster+Naoki+Urasawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "51": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Slam+Dunk+Takehiko+Inoue+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "642": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/vinland-saga/",
+      "https://www.google.com/search?q=Vinland+Saga+Makoto+Yukimura+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "25": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Fullmetal+Alchemist+Hiromu+Arakawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
   "4632": {
-    "type": "Manga",
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.viz.com/goodnight-punpun"
-    ]
-  },
-  "6444": {
-    "type": "Anime",
-    "urls": [
-      "https://www.manga-news.com/index.php/visuels/dvd/Bakuman/bakuman-anime-s3-visual-1"
-    ]
-  },
-  "9115": {
-    "type": "À vérifier",
-    "urls": []
-  },
-  "11592": {
-    "type": "Anime",
-    "urls": [
-      "https://noragami-anime.net/10th_anniv/",
-      "https://www.bones.co.jp/2024/07/11/347/"
-    ]
-  },
-  "14790": {
-    "type": "Anime",
-    "urls": [
-      "https://www.project-magi.com/sp/introduction/index.html"
-    ]
-  },
-  "14893": {
-    "type": "Anime",
-    "urls": [
-      "https://www.monogatari-series.com/oms/"
-    ]
-  },
-  "16765": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/hi/news/latest/2025/8/12/kingdom-season-6-anime-premieres-on-october-4"
-    ]
-  },
-  "23390": {
-    "type": "Anime",
-    "urls": [
-      "https://animetv-jp.net/mappa-unveils-second-key-visual-for-its-15th-anniversary-featuring-attack-on-titan-the-final-season/",
-      "https://shingeki.tv/news/archives/8519"
-    ]
-  },
-  "24294": {
-    "type": "Anime",
-    "urls": [
-      "https://aoha-anime.com/"
-    ]
-  },
-  "24692": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/5/28/baki-dou-the-invincible-samurai-anime-part-2-june-18-premiere-date-main-visual"
-    ]
-  },
-  "33327": {
-    "type": "Anime",
-    "urls": [
-      "https://tokyoghoul-anime10th.jp/"
-    ]
-  },
-  "35243": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/12/15/haikyu-vs-the-little-giant-anime-film-teaser-visual"
-    ]
-  },
-  "39883": {
-    "type": "Anime",
-    "urls": [
-      "https://www.fujitv.com/movie/assassinationclassroom/"
-    ]
-  },
-  "44347": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/10/10/one-punch-man-season-3-part-2-anime-january-2027-premiere-trailer-key-art"
-    ]
-  },
-  "44489": {
-    "type": "Anime",
-    "urls": [
-      "https://www.land-of-the-lustrous.com/news/index00820000.html"
-    ]
-  },
-  "55215": {
-    "type": "Anime",
-    "urls": [
-      "https://www.tms-e.co.jp/archives/pdf/release/2017/20171225_relife.pdf#page=1"
-    ]
-  },
-  "56805": {
-    "type": "Anime",
-    "urls": [
-      "https://www.kyotoanimation.co.jp/en/works/koe/"
+      "https://www.viz.com/goodnight-punpun",
+      "https://www.google.com/search?q=Oyasumi+Punpun+Inio+Asano+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
   "70345": {
-    "type": "Anime annoncé",
+    "type": "Manga / manhwa",
     "urls": [
-      "https://grandblue-anime.com/",
-      "https://animecorner.me/grand-blue-season-4/"
+      "https://www.google.com/search?q=Grand+Blue+Kenji+Inoue+et+Kimitake+Yoshioka+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "75989": {
-    "type": "Anime",
+  "16765": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.crunchyroll.com/news/latest/2025/12/12/my-hero-academia-anime-final-episode-visual"
+      "https://www.google.com/search?q=Kingdom+Yasuhisa+Hara+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "78523": {
-    "type": "Anime annoncé",
+  "3": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.crunchyroll.com/fr/news/latest/2026/7/5/delicious-in-dungeon-saison-2-visuel-octobre-2027",
-      "https://delicious-in-dungeon.com/en/"
+      "https://www.viz.com/manga-books/manga/naoki-urasawas-20th-century-boys-volume-1/product/577",
+      "https://www.google.com/search?q=20th+Century+Boys+Naoki+Urasawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "85135": {
-    "type": "Anime",
+  "336": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://miabyss.com/news_movie/article009.html"
+      "https://www.google.com/search?q=GTO%3A+Great+Teacher+Onizuka+Tohru+Fujisawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "86337": {
-    "type": "Anime annoncé",
+  "657": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/12/26/black-clover-final-season-production-announced"
+      "https://www.google.com/search?q=Real+Takehiko+Inoue+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "89357": {
-    "type": "Anime",
+  "1224": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.fujitv.com/animation/wotakoi-love-is-hard-for-otaku/"
+      "https://www.google.com/search?q=3-gatsu+no+Lion+Chica+Umino+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "90125": {
-    "type": "Anime",
+  "104": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://us.oricon-group.com/news/5071/"
+      "https://www.google.com/search?q=Yotsuba+to%21+Kiyohiko+Azuma+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "91154": {
-    "type": "Anime",
+  "1474": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/4/3/fire-force-anime-final-episode-commemorated-in-visual-special-opening-video"
+      "https://www.google.com/search?q=Ashita+no+Joe+Asao+Takamori+et+Tetsuya+Chiba+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
-  "91941": {
-    "type": "Anime",
+  "44489": {
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.crunchyroll.com/id/news/latest/2026/2/20/witch-hat-atelier-anime-april-6-premiere-new-trailer-visual"
-    ]
-  },
-  "96792": {
-    "type": "Anime",
-    "urls": [
-      "https://demonslayer-anime.com/news/?id=68226",
-      "https://demonslayer-anime.com/news/?id=68526"
-    ]
-  },
-  "98720": {
-    "type": "Manga",
-    "urls": [
-      "https://www.s-manga.net/items/contents.html?jdcn=08881121881121315501"
-    ]
-  },
-  "99007": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/fr/news/latest/2026/1/2/golden-kamui-saison-finale-visuel-cle"
-    ]
-  },
-  "100128": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2020/8/10/the-promised-neverland-anime-season-2-gets-new-key-visual-and-4th-anniversary-plans-unveiled"
-    ]
-  },
-  "100448": {
-    "type": "Anime",
-    "urls": [
-      "https://www.famitsu.com/article/202608/85304",
-      "https://www.crunchyroll.com/news/latest/2026/3/29/tokyo-revengers-war-of-the-three-titans-arc-anime-october-2026-release-date-trailer"
-    ]
-  },
-  "100664": {
-    "type": "Anime",
-    "urls": [
-      "https://www.justwatch.com/br/serie/komi-cant-communicate/temporada-2",
-      "https://komisan-official.com/"
-    ]
-  },
-  "103851": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2023/9/16/horimiya-the-missing-pieces-anime-shares-new-trailer-visual-ahead-of-finale"
-    ]
-  },
-  "103897": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/5/28/dr-stone-science-future-anime-third-cour-climax-visual"
-    ]
-  },
-  "104493": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2024/3/20/kengan-ashura-anime-season-2-part-2-august-2024-trailer-visual"
-    ]
-  },
-  "104565": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2025/7/5/beastars-final-season-part-2-2026-premiere"
-    ]
-  },
-  "106625": {
-    "type": "Anime",
-    "urls": [
-      "https://www.tms-e.co.jp/global/alltitles/2020s/entry-25938.html"
-    ]
-  },
-  "107237": {
-    "type": "À vérifier",
-    "urls": []
-  },
-  "108556": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2025/11/28/hells-paradise-season-2-release-date-main-visual"
-    ]
-  },
-  "110737": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/pl/news/latest/2026/11/11/mashle-magic-and-muscles-season-3-anime-release-date-trailer-key-visual-cast"
-    ]
-  },
-  "112268": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/fr/news/latest/2025/6/29/my-dress-up-darling-saison-2-trailer-principal-visuel-cle-2-nouveaux-personnages"
-    ]
-  },
-  "113138": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://jujutsukaisen.jp/en/news/20261219_01.php"
-    ]
-  },
-  "114745": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/fr/news/latest/2026/6/9/blue-lock-saison-3-neo-egoist-league-visuel-video-speciale",
-      "https://bluelock-anime-en.com/gallery/"
-    ]
-  },
-  "114793": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2021/8/6/blue-period-tv-anime-reveals-new-collaboration-visual-and-more-cast-members"
-    ]
-  },
-  "115710": {
-    "type": "Anime",
-    "urls": [
-      "https://www.coamix.co.jp/en/topics/ragnarok_250706"
-    ]
-  },
-  "116778": {
-    "type": "Anime",
-    "urls": [
-      "https://www.mappa.co.jp/15th/wp/wp-content/uploads/2026/06/%E3%80%9015th%E3%80%91KV%E2%91%A0%E3%83%AA%E3%83%AA%E3%83%BC%E3%82%B9-EN-F.pdf#page=1",
-      "https://www.mappa.co.jp/wp-content/uploads/2026/12/d97e0e0bdb3e6ee2b21d8a46fceca8bc.pdf#page=2"
-    ]
-  },
-  "117195": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/hi/news/latest/2025/3/5/wind-breaker-season-2-anime-april-3-release-date-trailer-key-visual",
-      "https://wb-anime.net/special/gallery/"
-    ]
-  },
-  "119161": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/fr/news/latest/2026/12/20/spy-x-family-saison-4-octobre-2027-film-2-hiver-2027-visuels",
-      "https://www.crunchyroll.com/id/news/guides/2025/10/4/spy-x-family-season-3-where-to-watch-trailers-cast-more"
-    ]
-  },
-  "121496": {
-    "type": "Anime",
-    "urls": [
-      "https://www.crunchyroll.com/fr/news/latest/2024/9/16/solo-leveling-saison-2-diffusion-janvier-2025"
-    ]
-  },
-  "124719": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://kaiju-no8.net/news/detail_261024_01.html",
-      "https://kaiju-no8.net/en/"
-    ]
-  },
-  "126287": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/3/27/frieren-beyond-journeys-end-season-3-anime-october-2027-premiere",
-      "https://frieren-anime.jp/"
-    ]
-  },
-  "126479": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://oricon-group.com/news/9208/"
-    ]
-  },
-  "127907": {
-    "type": "Anime",
-    "urls": [
-      "https://tmsanime.com/news/undead-unluck-key-visual-released",
-      "https://animecorner.me/undead-unluck-season-2-reveals-teaser-visual-confirms-2028-release-date/"
-    ]
-  },
-  "128595": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://times.abema.tv/en/articles/-/10290455?page=2",
-      "https://sakamotodays.jp/special/gallery/"
-    ]
-  },
-  "131586": {
-    "type": "Anime",
-    "urls": [
-      "https://www.gachiakuta-anime.com/en/gallery/"
-    ]
-  },
-  "135496": {
-    "type": "Anime annoncé",
-    "urls": [
-      "https://www.crunchyroll.com/news/latest/2026/12/20/dandadan-season-3-anime-july-2027-movie-2028-teaser-visuals"
+      "https://www.google.com/search?q=Houseki+no+Kuni+Haruko+Ichikawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
   "144267": {
-    "type": "Anime",
+    "type": "Manga / manhwa",
     "urls": [
-      "https://about.netflix.com/en/news/the-fragrant-flower-blooms-with-dignity-premieres-july-5"
+      "https://www.google.com/search?q=Kaoru+Hana+wa+Rin+to+Saku+Saka+Mikami+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "113138": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Jujutsu+Kaisen+Gege+Akutami+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "116778": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Chainsaw+Man+Tatsuki+Fujimoto+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "126287": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Sousou+no+Frieren+Kanehito+Yamada+et+Tsukasa+Abe+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "90125": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Kaguya-sama%3A+Love+is+War+Aka+Akasaka+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "23390": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Shingeki+no+Kyojin+Hajime+Isayama+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "21": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Death+Note+Tsugumi+Ohba+et+Takeshi+Obata+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "26": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Hunter+x+Hunter+Yoshihiro+Togashi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "44347": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=One+Punch-Man+ONE+et+Yusuke+Murata+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "33327": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Tokyo+Ghoul+Sui+Ishida+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "35243": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Haikyuu%21%21+Haruichi+Furudate+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "11": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Naruto+Masashi+Kishimoto+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "12": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Bleach+Tite+Kubo+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "42": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Dragon+Ball+Akira+Toriyama+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "75989": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Boku+no+Hero+Academia+Kohei+Horikoshi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "96792": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Kimetsu+no+Yaiba+Koyoharu+Gotouge+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "86337": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Black+Clover+Yuki+Tabata+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "100448": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Tokyo+Revengers+Ken+Wakui+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "100128": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=The+Promised+Neverland+Kaiu+Shirai+et+Posuka+Demizu+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "103897": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Dr.+Stone+Riichiro+Inagaki+et+Boichi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "119161": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Spy+x+Family+Tatsuya+Endo+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "126479": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://yenpress.com/titles/9781975363178-oshi-no-ko-vol-1",
+      "https://www.google.com/search?q=Oshi+no+Ko+Aka+Akasaka+et+Mengo+Yokoyari+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "135496": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Dandadan+Yukinobu+Tatsu+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "124719": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Kaiju+No.+8+Naoya+Matsumoto+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "114745": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Blue+Lock+Muneyuki+Kaneshiro+et+Yusuke+Nomura+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "121496": {
+    "type": "Manhwa (édition papier)",
+    "urls": [
+      "https://yenpress.com/titles/9781975319434-solo-leveling-vol-1-comic",
+      "https://www.google.com/search?q=Solo+Leveling+Chugong+et+DUBU+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "117195": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/wind-breaker/volume-1/",
+      "https://www.google.com/search?q=Wind+Breaker+Satoru+Nii+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "128595": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/sakamoto-days-volume-1/product/7027",
+      "https://www.google.com/search?q=Sakamoto+Days+Yuto+Suzuki+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "131586": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/gachiakuta/",
+      "https://www.google.com/search?q=Gachiakuta+Kei+Urana+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   },
   "162479": {
-    "type": "Anime annoncé",
+    "type": "Manga / manhwa",
     "urls": [
-      "https://www.cyberagent.co.jp/en/news/detail/id%3D33306",
-      "https://www.crunchyroll.com/news/latest/2026/12/19/kagurabachi-anime-april-3-2027-premiere-new-trailer-visual-cast"
+      "https://www.google.com/search?q=Kagurabachi+Takeru+Hokazono+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "7": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Hajime+no+Ippo+George+Morikawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "145": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Beck+Harold+Sakuishi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "10": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Nana+Ai+Yazawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "102": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Fruits+Basket+Natsuki+Takaya+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "142": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Akira+Katsuhiro+Otomo+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "401": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Kiseijuu+%28Parasyte%29+Hitoshi+Iwaaki+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "481": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Planetes+Makoto+Yukimura+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "664": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/yona-of-the-dawn-volume-1-0/product/4859",
+      "https://www.google.com/search?q=Akatsuki+no+Yona+Mizuho+Kusanagi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "24294": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Ao+Haru+Ride+Io+Sakisaka+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "2921": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Kaichou+wa+Maid-sama%21+Hiro+Fujiwara+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "3649": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/kimi-ni-todoke-from-me-to-you-volume-1-0/product/2112",
+      "https://www.google.com/search?q=Kimi+ni+Todoke+Karuho+Shiina+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "1303": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/climber-volume-1-0/product/8278/digital",
+      "https://www.google.com/search?q=The+Climber+%28Kokou+no+Hito%29+Shinichi+Sakamoto%2C+Yoshio+Nabeta+et+Hiroshi+Takano+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "9115": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.futabasha.co.jp/"
+    ]
+  },
+  "418": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Mushishi+Yuki+Urushibara+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "4": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Yokohama+Kaidashi+Kikou+Hitoshi+Ashinano+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "60": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/claymore-volume-1-0/product/757",
+      "https://www.google.com/search?q=Claymore+Norihiro+Yagi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "14893": {
+    "type": "Roman illustré (source imprimée)",
+    "urls": [
+      "https://www.google.com/search?q=Monogatari+Series+First+Season+NisiOisiN+Bakemonogatari+manga+tome+1+%C3%A9diteur"
+    ]
+  },
+  "28": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Gintama+Hideaki+Sorachi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "44": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/rurouni-kenshin",
+      "https://www.google.com/search?q=Rurouni+Kenshin+Nobuhiro+Watsuki+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "53": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Yu+Yu+Hakusho+Yoshihiro+Togashi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "988": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Inuyasha+Rumiko+Takahashi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "74": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/fairy-tail/volume-1/",
+      "https://www.google.com/search?q=Fairy+Tail+Hiro+Mashima+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "442": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://digital.darkhorse.com/books/d1a05815bfe64e8b8ffd6331ae13bf4f/gantz-omnibus-volume-1",
+      "https://www.google.com/search?q=Gantz+Hiroya+Oku+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "6444": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/bakuman-volume-1/product/2527",
+      "https://www.google.com/search?q=Bakuman.+Tsugumi+Ohba+et+Takeshi+Obata+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "11592": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Noragami+Adachitoka+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "55215": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=ReLIFE+Yayoiso+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "56805": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Koe+no+Katachi+Yoshitoki+Oima+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "98720": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Jumyou+wo+Kaitotte+Moratta+Sugaru+Miaki+et+Shoichi+Taguchi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "78523": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://yenpress.com/titles/9780316471855-delicious-in-dungeon-vol-1",
+      "https://www.google.com/search?q=Dungeon+Meshi+Ryoko+Kui+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "85135": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://sevenseasentertainment.com/books/made-in-abyss-vol-1/",
+      "https://www.google.com/search?q=Made+in+Abyss+Akihito+Tsukushi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "91941": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/witch-hat-atelier/volume-1/",
+      "https://www.google.com/search?q=Tongari+Boushi+no+Atelier+Kamome+Shirahama+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "104565": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Beastars+Paru+Itagaki+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "99007": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/golden-kamuy-volume-1/product/5169",
+      "https://www.google.com/search?q=Golden+Kamuy+Satoru+Noda+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "114793": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/blue-Period/volume-1/",
+      "https://www.google.com/search?q=Blue+Period+Tsubasa+Yamaguchi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "107237": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=20th+Century+Boys%3A+Uchuujin+Naoki+Urasawa+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "100664": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Komi-san+wa+Comyushou+desu+Tomohito+Oda+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "106625": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Ijiranaide+Nagatoro-san+Nanashi+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "112268": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Sono+Bisque+Doll+wa+Koi+wo+Suru+Shinichi+Fukuda+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "103851": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://yenpress.com/titles/9780316342032-horimiya-vol-1",
+      "https://www.google.com/search?q=Horimiya+HERO+et+Daisuke+Hagiwara+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "89357": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/wotakoi/volume-1/",
+      "https://www.google.com/search?q=Wotaku+ni+Koi+wa+Muzukashii+Fujita+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "908": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Soul+Eater+Atsushi+Ohkubo+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "91154": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://kodansha.us/series/fire-force/volume-1/",
+      "https://www.google.com/search?q=Fire+Force+%28Enen+no+Shouboutai%29+Atsushi+Ohkubo+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "110737": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/mashle-magic-and-muscles-volume-1/product/6744",
+      "https://www.google.com/search?q=Mashle+Hajime+Komoto+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "127907": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Undead+Unluck+Yoshifumi+Tozuka+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "108556": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/view/product/6210",
+      "https://www.google.com/search?q=Hell%27s+Paradise+%28Jigokuraku%29+Yuji+Kaku+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "115710": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/record-of-ragnarok-volume-1/product/6839",
+      "https://www.google.com/search?q=Record+of+Ragnarok+Shinya+Umemura%2C+Takumi+Fukui+et+Azychika+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "104493": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Kengan+Ashura+Yabako+Sandrovich+et+Daromeon+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "24692": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Baki+the+Grappler+Keisuke+Itagaki+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "1155": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.viz.com/manga-books/manga/dgray-man-volume-1/product/762",
+      "https://www.google.com/search?q=D.Gray-man+Katsura+Hoshino+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "175": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Katekyo+Hitman+Reborn%21+Akira+Amano+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "14790": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Magi%3A+The+Labyrinth+of+Magic+Shinobu+Ohtaka+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
+    ]
+  },
+  "39883": {
+    "type": "Manga / manhwa",
+    "urls": [
+      "https://www.google.com/search?q=Ansatsu+Kyoushitsu+Yusei+Matsui+manga+%C3%A9dition+papier+tome+1+%C3%A9diteur"
     ]
   }
 }

@@ -1,4 +1,4 @@
-> **Interface actuelle :** bannière immersive, galerie horizontale, recherche et import local par identifiant. 69 visuels correspondant aux titres sont intégrés ; les 31 autres fiches signalent une affiche à compléter. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
+> **Interface actuelle :** bannière immersive, galerie horizontale, recherche et import local par identifiant. 69 couvertures imprimées fournies sont intégrées (68 mangas/manhwas et un roman illustré) ; les 31 autres fiches signalent une couverture à compléter. Voir [les références des couvertures papier](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
 
 # Manga Manager — version finale à valider sur Windows
 
@@ -49,7 +49,7 @@ Voir [les résultats de la revue](docs/RESULTATS_TESTS.md) et la
 Ouvrir le projet avec le vrai catalogue. La galerie est la vue par défaut.
 Le bouton **Liste** revient au tableau; **Galerie** affiche les cartes.
 Cliquer sur différentes cartes : la fiche doit suivre la sélection.
-Une affiche manquante est signalée sans image de substitution. Une image locale autorisée peut
+Une couverture manquante est signalée sans image de substitution. Une image locale autorisée peut
 toujours être associée au manga (Modifier > Couverture, chemin relatif
 assets/images/...). Les valeurs inconnues restent explicites.
 Cliquer **Ambiance**, **Lecture / reprise**, fermer la petite fenêtre.
@@ -119,7 +119,7 @@ par JsonManager (transaction, .bak). Le cache n'est pas le catalogue.
 - Le catalogue réel de 100 mangas est inclus.
 - Garder les données personnelles de profils hors Git (le .gitignore exclut
   profils et fichiers de test de travail, caches et compilations).
-- Les anciennes vidéos ont été retirées de la liste actuelle; une seule démonstration sera publiée après intégration des affiches. Les tests Qt peuvent être reproduits sur Windows.
+- Les anciennes vidéos ont été retirées de la liste actuelle; une seule démonstration sera publiée à partir des couvertures disponibles. Les tests Qt peuvent être reproduits sur Windows.
 - Pour vérifier la version console :
     cmake --build build --target manga_etape12 -j2
     python tests/test_etape12.py build/manga_etape12.exe

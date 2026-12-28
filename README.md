@@ -33,14 +33,14 @@ La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste 
 
 ## Interface graphique Manga Manager
 
-La galerie horizontale conserve la présentation bleu nuit et violet : grand bandeau, six cartes visibles, recherche, Top 5, personnages et favoris. La bannière immersive et les cartes affichent les véritables visuels fournis par l’équipe, en conservant les couleurs bleu nuit et violet. Les anciennes illustrations fictives et les visuels attribués au mauvais titre ont été écartés.
+La galerie horizontale conserve la présentation bleu nuit et violet : grand bandeau, six cartes visibles, recherche, Top 5, personnages et favoris. La bannière affiche le livre entier, sur un fond issu des couleurs de la couverture ; les cartes conservent ses proportions naturelles, en conservant les couleurs bleu nuit et violet. Les anciennes illustrations fictives et les visuels attribués au mauvais titre ont été écartés.
 
 - [Application Windows et instructions de téléchargement](MangaManager_Application/)
-- [Répertoire des affiches fourni par l'équipe](MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html) : 100 identifiants, 98 fiches avec au moins une référence (114 liens), deux fiches à vérifier.
-- [Guide pour importer les affiches](MangaManagerFinal/docs/GUIDE_AFFICHES.md)
+- [Répertoire des couvertures papier](MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html) : 100 identifiants, liens d’éditeurs et recherches ciblées par titre et auteur.
+- [Guide pour importer les couvertures](MangaManagerFinal/docs/GUIDE_AFFICHES.md)
 - [Compilation et démonstration](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-manager.yml)
 
-**État des visuels :** 69 affiches ou couvertures correspondant aux titres sur 100, récupérées des trois dossiers transmis et réaffectées quand nécessaire. Les 31 autres titres restent dans le catalogue et signalent « Affiche à compléter ». Après comparaison avec leurs sources promotionnelles, cinq affiches animées fournies remplacent les couvertures de Berserk, Grand Blue, March Comes in Like a Lion, Tokyo Revengers et Komi Can’t Communicate. La couverture du tome 1 de Noragami, retrouvée sous un identifiant erroné, est utilisée provisoirement. Le relevé distingue 22 visuels animés, 46 couvertures manga/manhwa et un visuel dont le type reste à confirmer. Les couvertures papier des titres adaptés restent provisoires en attendant les visuels appropriés ; toutes les saisons les plus récentes ne sont pas confirmées. Voir [le relevé des 100 visuels](MangaManagerFinal/docs/Etat_affiches.csv). Le bouton **Source de l'affiche** ouvre les références de l'équipe ; l'import local permet d'ajouter des fichiers autorisés en une fois. Les étapes 1 à 12 sont inchangées.
+**État des couvertures papier :** 68 couvertures manga/manhwa et une couverture de roman illustré correspondant aux 100 titres, récupérées des fichiers fournis. Les 31 autres couvertures ne sont pas fournies et restent signalées « Couverture à compléter ». Les affiches d’animés ont été remplacées par les couvertures papier disponibles. Voir [le relevé des 100 titres](MangaManagerFinal/docs/Etat_affiches.csv). Le bouton **Source de la couverture** propose une référence imprimée ou une recherche ciblée ; **Importer les couvertures** ajoute les fichiers autorisés par identifiant. Les étapes 1 à 12 sont inchangées.
 
 ## Exécuter la version finale (Windows)
 
