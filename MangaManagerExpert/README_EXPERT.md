@@ -5,7 +5,7 @@
 Cette version complète est indépendante d'ExtensionGraphique. Elle reprend
 les fonctions de l'étape 12 et de l'interface Qt, ajoute des profils locaux,
 les favoris, la progression et les recommandations, ainsi qu'un thème sombre
-et clair. Ne pas écraser votre version validée.
+et clair.
 
 ## Installation Windows
 
@@ -103,5 +103,5 @@ cette nouvelle version graphique fonctionne.
 enrichissement du catalogue, musique de fond indépendante, finition du
 design et documentation de la soutenance. Les médias fictifs de la version
 précédente sont conservés. Les couvertures et pistes commerciales ne sont
-pas fournies. Aucune promesse de note.
+pas fournies.
 
