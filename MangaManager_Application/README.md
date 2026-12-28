@@ -1,9 +1,10 @@
-# Application Manga Manager — Windows
+# Manga Manager — application Windows
 
-[**Télécharger l'application actuelle**](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52359516841)
+Le code est dans [MangaManagerFinal](../MangaManagerFinal/). Le [workflow Manga Manager](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-manager.yml) compile et teste les versions. Le paquet Windows et la démonstration sont régénérés avec les 100 couvertures et les 100 vidéos locales après exécution du workflow.
 
-1. Une fois la compilation terminée, télécharger `MangaManager_Application` dans **Artifacts** (connexion GitHub nécessaire).
-2. Extraire entièrement le ZIP et, s'il contient une seconde archive, extraire celle-ci.
+1. Ouvrir une exécution réussie du workflow et télécharger `MangaManager_Application`.
+2. Extraire complètement `MangaManager_Application.zip`.
 3. Double-cliquer sur `Lancer_ApplicationMangaManager_app.bat`.
 
-Le paquet est construit à partir des sources actuelles, sans modification de l'application. Aucune compilation locale nécessaire.
+Les 100 titres, leurs couvertures et leurs fiches vidéo sont inclus dans les sources. Le ZIP portable est à générer par le workflow ; aucun nouvel exécutable n’est inclus dans cette archive source.
+
