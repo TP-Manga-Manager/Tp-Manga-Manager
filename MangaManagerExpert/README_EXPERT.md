@@ -101,7 +101,7 @@ cette nouvelle version graphique fonctionne.
 
 À faire au jalon suivant : import API publique et cache hors ligne,
 enrichissement du catalogue, musique de fond indépendante, finition du
-design et documentation de la soutenance. Les médias fictifs de la version
+design et documentation technique. Les médias fictifs de la version
 précédente sont conservés. Les couvertures et pistes commerciales ne sont
 pas fournies.
 
