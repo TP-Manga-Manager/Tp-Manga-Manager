@@ -1,3 +1,5 @@
+> **Interface actuelle :** galerie horizontale, recherche, sources des affiches et import local par identifiant. Les images non fournies restent signalées explicitement. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
+
 # Manga Manager — extensions avancées : jalon 1
 
 Cette version complète est indépendante d'ExtensionGraphique. Elle reprend

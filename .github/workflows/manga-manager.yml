@@ -1,0 +1,147 @@
+name: Manga Manager — compilation et démonstration
+on:
+  push:
+    branches: [refonte-interface-v4]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-24.04
+    outputs:
+      affiches: ${{ steps.images.outputs.nombre }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contrôler les 100 références et fichiers locaux
+        id: images
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import json, os
+          for v in ['ExtensionGraphique','MangaManagerExpert','MangaManagerFinal']:
+              racine=Path(v)
+              catalogue=json.loads((racine/'mangas.json').read_text())['data']
+              refs=json.loads((racine/'assets/sources_affiches.json').read_text())
+              assert len(refs)==len(catalogue)==100
+              assert set(refs)=={str(m['mal_id']) for m in catalogue}
+              print(v,len(refs),'références',sum(bool(r['urls']) for r in refs.values()),'avec source')
+          from hashlib import sha256
+          ids={str(m['mal_id']) for m in catalogue}
+          fichiers=[]
+          for v in ['ExtensionGraphique','MangaManagerExpert','MangaManagerFinal']:
+              contenus={p.stem:sha256(p.read_bytes()).hexdigest() for p in (Path(v)/'assets/images').glob('*.png') if p.stem in ids}
+              fichiers.append(contenus)
+          assert fichiers[0]==fichiers[1]==fichiers[2], 'Affiches différentes entre les trois versions'
+          nombre=len(fichiers[0])
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('nombre='+str(nombre)+'\n')
+          print(f'{nombre}/100 affiches présentes dans chacune des versions')
+          PYCODE
+  qt:
+    needs: verifier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [ExtensionGraphique, MangaManagerExpert, MangaManagerFinal]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Qt
+        run: sudo apt-get update && sudo apt-get install -y qt6-base-dev qt6-multimedia-dev cmake ninja-build xvfb libxcb-cursor0 ffmpeg
+      - name: Compiler et tester
+        run: |
+          cmake -S "${{ matrix.version }}" -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure
+          cd "${{ matrix.version }}"
+          python3 tests/test_etape12.py ../build/manga_etape12
+          xvfb-run -a -s "-screen 0 1440x1000x24" ../build/manga_graphique --smoke-test
+      - name: Capturer la véritable application et produire la vidéo
+        if: matrix.version == 'MangaManagerFinal'
+        run: |
+          cd "${{ matrix.version }}"
+          xvfb-run -a -s "-screen 0 1440x1000x24" ../build/manga_graphique --demo-frames ../captures
+          cd ..
+          ffmpeg -hide_banner -loglevel error -y -framerate 10 -i captures/frame-%04d.jpg -vf "scale=1280:820:force_original_aspect_ratio=decrease,pad=1280:820:(ow-iw)/2:(oh-ih)/2:color=0x0d1121,fps=25,fade=t=in:st=0:d=0.5" -c:v libx264 -crf 20 -preset fast -pix_fmt yuv420p -movflags +faststart Demonstration_MangaManager.mp4
+      - uses: actions/upload-artifact@v4
+        if: matrix.version == 'MangaManagerFinal'
+        with:
+          name: Demonstration-MangaManager
+          path: |
+            captures/vue-*.png
+            Demonstration_MangaManager.mp4
+          if-no-files-found: error
+  publier:
+    needs: [qt, verifier]
+    if: github.ref == 'refs/heads/refonte-interface-v4'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refonte-interface-v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Demonstration-MangaManager
+          path: demonstration
+      - name: Publier les captures et la vidéo unique
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "Branche modifiée : les artefacts restent disponibles."; exit 0; }
+          cp demonstration/Demonstration_MangaManager.mp4 .
+          mkdir -p MangaManagerFinal/docs/CapturesActuelles
+          cp demonstration/captures/vue-*.png MangaManagerFinal/docs/CapturesActuelles/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add MangaManagerFinal/docs/CapturesActuelles Demonstration_MangaManager.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "Publier la démonstration et les captures réelles [skip ci]"
+            git push origin HEAD:refonte-interface-v4
+          fi
+  windows:
+    needs: verifier
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-multimedia
+            mingw-w64-ucrt-x86_64-ntldd
+            zip
+      - name: Compiler et tester
+        shell: msys2 {0}
+        run: |
+          cmake -S MangaManagerFinal -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel 2
+          ctest --test-dir build --output-on-failure
+      - name: Préparer l'application portable
+        shell: msys2 {0}
+        run: |
+          mkdir -p portable
+          cp build/manga_graphique.exe build/manga_etape12.exe portable/
+          cp -r MangaManagerFinal/assets MangaManagerFinal/mangas.json portable/
+          cp MangaManager_Application/Lancer_ApplicationMangaManager_app.bat portable/
+          deploy="$(command -v windeployqt6 || command -v windeployqt)"
+          "$deploy" --release --compiler-runtime portable/manga_graphique.exe
+          for exe in $(find portable -type f \( -name '*.dll' -o -name '*.exe' \)); do
+            ntldd -R "$exe" | sed -n 's/.*=> \([^ ]*\) (0x.*/\1/p' | while IFS= read -r dep; do
+              p="$(cygpath -u "$dep")"
+              case "$p" in /ucrt64/bin/*|*/ucrt64/bin/*) cp -n "$p" portable/ ;; esac
+            done
+          done
+          (cd portable && PATH="/usr/bin:/c/Windows/System32:/c/Windows" ./manga_graphique.exe --smoke-test)
+          (cd portable && zip -qr ../MangaManager_Application.zip .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MangaManager_Application
+          path: MangaManager_Application.zip
+          if-no-files-found: error
+

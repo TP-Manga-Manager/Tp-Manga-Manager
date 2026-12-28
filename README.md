@@ -31,6 +31,17 @@ Les sources, les données et les captures des étapes 1 à 5 des premiers commit
 
 La numérotation des dossiers 10 à 12 utilise un séparateur pour que la liste soit dans l'ordre numérique sur GitHub, sans renommer les anciens dossiers.
 
+## Interface graphique Manga Manager
+
+La galerie horizontale conserve la présentation bleu nuit et violet : grand bandeau, six cartes visibles, recherche, Top 5, personnages et favoris. La bannière immersive et les cartes affichent les véritables visuels fournis par l’équipe, en conservant les couleurs bleu nuit et violet. Les anciennes illustrations fictives et les visuels attribués au mauvais titre ont été écartés.
+
+- [Application Windows et instructions de téléchargement](MangaManager_Application/)
+- [Répertoire des affiches fourni par l'équipe](MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html) : 100 identifiants, 98 fiches avec au moins une référence (114 liens), deux fiches à vérifier.
+- [Guide pour importer les affiches](MangaManagerFinal/docs/GUIDE_AFFICHES.md)
+- [Compilation et démonstration](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/workflows/manga-manager.yml)
+
+**État des visuels :** 68 affiches ou couvertures correspondant aux titres sur 100, récupérées des trois dossiers transmis et réaffectées quand nécessaire. Les 32 autres titres restent dans le catalogue et signalent « Affiche à compléter ». Après comparaison avec leurs sources promotionnelles, quatre affiches animées fournies remplacent les couvertures de Berserk, Grand Blue, March Comes in Like a Lion et Tokyo Revengers. Le relevé distingue 21 visuels animés, 46 couvertures manga/manhwa et un visuel dont le type reste à confirmer. Les couvertures papier des titres adaptés restent provisoires en attendant les visuels appropriés ; toutes les saisons les plus récentes ne sont pas confirmées. Voir [le relevé des 100 visuels](MangaManagerFinal/docs/Etat_affiches.csv). Le bouton **Source de l'affiche** ouvre les références de l'équipe ; l'import local permet d'ajouter des fichiers autorisés en une fois. Les étapes 1 à 12 sont inchangées.
+
 ## Exécuter la version finale (Windows)
 
 Prérequis : MSYS2 UCRT64, GCC compatible C++17, CMake ≥ 3.15, Ninja, Qt ≥ 6.2 avec Widgets, Multimedia, MultimediaWidgets et Network ; Python 3 pour les tests facultatifs. Utiliser le terminal UCRT64.
@@ -53,9 +64,9 @@ Pour exécuter la console : `./build/manga_etape12.exe`. Pour compiler sans Qt :
 - [Schéma du programme initial — image originale](Etape1/Schema_flux_Etape1.webp).
 - [Diagramme UML de l'étape 3](Etape3/Diagramme_UML.png) et [fichier éditable](Etape3/Diagramme_UML.drawio).
 - [UML et flux console final](Etape_12/docs/) ; [UML graphique](MangaManagerFinal/docs/Diagramme_UML_graphique.png) et [flux graphique](MangaManagerFinal/docs/Schema_graphique.png).
-- [Vidéo de démonstration V2](Demonstration_MangaManager_V2.mp4).
-- [Captures d'écran réelles](MangaManagerFinal/docs/Captures/).
-- [Bilan de vérification et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
+- Une seule vidéo : `Demonstration_MangaManager.mp4`, produite par le workflow à partir de l’application réelle et des visuels disponibles. Les anciennes vidéos sont conservées uniquement dans l’historique Git.
+- [Captures d'écran historiques](MangaManagerFinal/docs/Captures/).
+- [Bilan de vérification historique et versions](MangaManagerFinal/docs/RESULTATS_TESTS.md).
 
 ## Tests
 
@@ -68,3 +79,4 @@ python tests/test_cas_limites.py build/manga_etape12.exe
 ```
 
 Les scénarios testent les copies temporaires des catalogues, notamment les données absentes, doublons, fichiers invalides et sauvegardes. La démonstration hors ligne utilise un cache fictif ; l'import Jikan en ligne dépend du réseau. Les exécutables, profils personnels, caches de travail et sauvegardes générées ne sont pas versionnés.
+

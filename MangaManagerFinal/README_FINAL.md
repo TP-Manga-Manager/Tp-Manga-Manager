@@ -1,3 +1,5 @@
+> **Interface actuelle :** bannière immersive, galerie horizontale, recherche et import local par identifiant. 68 visuels correspondant aux titres sont intégrés ; les 32 autres fiches signalent une affiche à compléter. Voir [les références des affiches](../MangaManagerFinal/docs/Liens_affiches_Manga_Manager.html).
+
 # Manga Manager — version finale à valider sur Windows
 
 Application C++17 / Qt 6 avec catalogue JSON, version console et graphique.
@@ -40,15 +42,14 @@ pas une validation du service distant. Le rendu graphique Qt et le son Windows
 n'ont pas été recompilés dans l'environnement Linux de cette dernière revue.
 
 Voir [les résultats de la revue](docs/RESULTATS_TESTS.md) et la
-[vidéo V2](../Demonstration_MangaManager_V2.mp4).
+[instructions de démonstration](../README.md#documentation-et-démonstration).
 
 ### 1. Galerie et ambiance
 
 Ouvrir le projet avec le vrai catalogue. La galerie est la vue par défaut.
 Le bouton **Liste** revient au tableau; **Galerie** affiche les cartes.
 Cliquer sur différentes cartes : la fiche doit suivre la sélection.
-Les illustrations de remplacement sont des vignettes typographiques
-originales, pas des couvertures d'éditeurs. Une image locale autorisée peut
+Une affiche manquante est signalée sans image de substitution. Une image locale autorisée peut
 toujours être associée au manga (Modifier > Couverture, chemin relatif
 assets/images/...). Les valeurs inconnues restent explicites.
 Cliquer **Ambiance**, **Lecture / reprise**, fermer la petite fenêtre.
@@ -118,7 +119,7 @@ par JsonManager (transaction, .bak). Le cache n'est pas le catalogue.
 - Le catalogue réel de 100 mangas est inclus.
 - Garder les données personnelles de profils hors Git (le .gitignore exclut
   profils et fichiers de test de travail, caches et compilations).
-- La vidéo V2 et les trois captures réelles sont incluses. Les tests Qt peuvent être reproduits sur Windows.
+- Les anciennes vidéos ont été retirées de la liste actuelle; une seule démonstration sera publiée après intégration des affiches. Les tests Qt peuvent être reproduits sur Windows.
 - Pour vérifier la version console :
     cmake --build build --target manga_etape12 -j2
     python tests/test_etape12.py build/manga_etape12.exe
@@ -159,3 +160,4 @@ par JsonManager (transaction, .bak). Le cache n'est pas le catalogue.
 - Vignettes graphiques : formes géométriques et texte générés dans Qt.
 - Aucun fichier commercial téléchargé. Ajouter uniquement vos ressources
   personnelles ou autorisées.
+

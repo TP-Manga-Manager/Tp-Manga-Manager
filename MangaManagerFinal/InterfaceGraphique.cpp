@@ -1,9 +1,22 @@
 #include "InterfaceGraphique.h"
 #include "MediaService.h"
 #include <QtWidgets>
+#include <QImageReader>
+#include <QDesktopServices>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QFile>
+#include <QSaveFile>
+#include <QSet>
+#include <QStandardPaths>
+#include <QTimer>
 #include <QGuiApplication>
 #include <QScreen>
 #include <QPainter>
+#include <QPainterPath>
+#include <QThread>
+#include <QElapsedTimer>
 #include <QLinearGradient>
 #include <QAudioOutput>
 #include <QMediaPlayer>
@@ -62,28 +75,105 @@ QString cheminMedia(const std::string& chemin, TypeMedia type) {
     if (!MediaService::verifier(chemin, type, resultat)) return {};
     return q(resultat.u8string());
 }
-// Couverture de remplacement typographique, originale et clairement identifiée.
-QPixmap vignetteOriginale(const Manga& m) {
-    QPixmap image(440,260); image.fill(Qt::transparent);
-    QPainter p(&image); p.setRenderHint(QPainter::Antialiasing);
-    int teinte=(m.getId()%360+360)%360;
-    QLinearGradient fond(0,0,440,260);
-    fond.setColorAt(0,QColor::fromHsv(teinte,125,54));
-    fond.setColorAt(1,QColor::fromHsv((teinte+40)%360,180,115));
-    p.setPen(Qt::NoPen); p.setBrush(fond); p.drawRoundedRect(image.rect(),16,16);
-    p.setPen(QPen(QColor(255,255,255,32),2));
-    for(int i=0;i<6;++i) { p.drawEllipse(QPointF(400,40),40+i*28,40+i*28); }
-    p.setPen(QColor("#E0F2FE"));
-    p.setFont(QFont("Segoe UI",11,QFont::DemiBold));
-    p.drawText(QRect(22,17,395,25),Qt::AlignLeft,"MANGA MANAGER  •  FICHE");
-    p.setPen(Qt::white); p.setFont(QFont("Segoe UI",23,QFont::Bold));
-    p.drawText(QRect(22,49,394,155),Qt::AlignLeft|Qt::AlignVCenter|Qt::TextWordWrap,q(m.getTitre()));
-    p.setPen(QColor("#DDEAF3")); p.setFont(QFont("Segoe UI",10));
-    p.drawText(QRect(22,222,400,25),Qt::AlignLeft,"Vignette originale · couverture officielle absente");
-    return image;
+// Sources fournies par le répertoire HTML de l'équipe; aucune image inventée.
+QStringList sourcesAffiche(const QString& catalogue,int id) {
+    QFile f(QDir(QFileInfo(catalogue).absolutePath()).filePath("assets/sources_affiches.json"));
+    if(!f.open(QIODevice::ReadOnly)) return {};
+    const auto objet=QJsonDocument::fromJson(f.readAll()).object();
+    QStringList urls;
+    for(const auto& source:objet.value(QString::number(id)).toObject().value("urls").toArray()) {
+        const QUrl url(source.toString());
+        if(url.isValid() && url.scheme()=="https" && !url.host().isEmpty()) urls<<url.toString();
+    }
+    return urls;
 }
+
+QPixmap recadrer(const QPixmap& image, const QSize& taille) {
+    if(image.isNull()||taille.width()<1||taille.height()<1) return {};
+    auto p=image.scaled(taille,Qt::KeepAspectRatioByExpanding,Qt::SmoothTransformation);
+    return p.copy((p.width()-taille.width())/2,(p.height()-taille.height())/2,taille.width(),taille.height());
+}
+class HeroFrame final : public QFrame {
+public:
+    using QFrame::QFrame;
+    void artwork(const QPixmap& image, bool panorama=false) { visuel=image; large=panorama; update(); }
+protected:
+    void paintEvent(QPaintEvent*) override {
+        QPainter p(this); p.setRenderHint(QPainter::Antialiasing);
+        const QRectF r=rect().adjusted(1,1,-1,-1);
+        QPainterPath clip; clip.addRoundedRect(r,12,12); p.setClipPath(clip);
+        p.fillRect(r,QColor("#10152b"));
+        if(!visuel.isNull()) {
+            // L'affiche réelle donne les couleurs du fond. Aucun personnage de substitution.
+            if(large) {
+                p.drawPixmap(rect(),recadrer(visuel,size()));
+            } else {
+                const auto fond=recadrer(visuel,size());
+                const auto flou=fond.scaled(48,18,Qt::IgnoreAspectRatio,Qt::SmoothTransformation)
+                                    .scaled(size(),Qt::IgnoreAspectRatio,Qt::SmoothTransformation);
+                p.drawPixmap(rect(),flou);
+                p.fillRect(r,QColor(11,14,32,95));
+                const int debut=qRound(width()*.48);
+                const QRect zone(debut,0,width()-debut,height());
+                // Recadrage de la vraie affiche sur la partie droite, puis fondu vers le texte.
+                p.drawPixmap(zone,recadrer(visuel,zone.size()));
+            }
+        }
+        QLinearGradient fade(0,0,width(),0);
+        fade.setColorAt(0,QColor(10,13,30,252));
+        fade.setColorAt(.28,QColor(11,14,32,242));
+        fade.setColorAt(.45,QColor(12,14,32,220));
+        fade.setColorAt(.62,QColor(12,14,32,80));
+        fade.setColorAt(.82,QColor(12,14,32,5));
+        fade.setColorAt(1,QColor(11,14,30,5)); p.fillRect(r,fade);
+        QLinearGradient bas(0,0,0,height());
+        bas.setColorAt(0,QColor(11,13,30,15));bas.setColorAt(.78,QColor(11,13,30,0));bas.setColorAt(1,QColor(11,13,30,100));p.fillRect(r,bas);
+        p.fillRect(QRect(16,26,3,qMax(30,height()-52)),QColor("#a789ed"));
+        p.setClipping(false); p.setPen(QPen(QColor("#444266"),1)); p.setBrush(Qt::NoBrush);p.drawRoundedRect(r,12,12);
+    }
+private: QPixmap visuel; bool large=false;
+};
+
+class GalerieDelegate final : public QStyledItemDelegate {
+public:
+    explicit GalerieDelegate(QListWidget* parent) : QStyledItemDelegate(parent), liste(parent) {}
+    QSize sizeHint(const QStyleOptionViewItem&,const QModelIndex&) const override {return liste->gridSize()-QSize(8,8);}
+    void paint(QPainter* p,const QStyleOptionViewItem& opt,const QModelIndex& index) const override {
+        p->save(); p->setRenderHint(QPainter::Antialiasing);
+        const QRect r=opt.rect.adjusted(2,2,-3,-3);
+        QPainterPath clip;clip.addRoundedRect(QRectF(r),10,10);p->setClipPath(clip);
+        p->fillRect(r,QColor("#181c30"));
+        const QRect visuel(r.left(),r.top(),r.width(),qMax(1,r.height()-53));
+        const auto icon=qvariant_cast<QIcon>(index.data(Qt::DecorationRole));
+        auto image=icon.pixmap(QSize(480,480),QIcon::Normal,QIcon::Off);
+        if(!image.isNull()) {
+            const auto fond=recadrer(image,visuel.size()).scaled(14,18,Qt::IgnoreAspectRatio,Qt::SmoothTransformation)
+                            .scaled(visuel.size(),Qt::IgnoreAspectRatio,Qt::SmoothTransformation);
+            p->drawPixmap(visuel,fond);
+            p->fillRect(visuel,QColor(10,14,29,135));
+            const auto affiche=image.scaled(visuel.size(),Qt::KeepAspectRatio,Qt::SmoothTransformation);
+            p->drawPixmap(visuel.left()+(visuel.width()-affiche.width())/2,
+                          visuel.top()+(visuel.height()-affiche.height())/2,affiche);
+        } else {
+            QLinearGradient fond(visuel.topLeft(),visuel.bottomRight());
+            fond.setColorAt(0,QColor("#232641"));fond.setColorAt(1,QColor("#131729"));
+            p->fillRect(visuel,fond);
+            auto font=opt.font;font.setPixelSize(13);p->setFont(font);p->setPen(QColor("#c0b8d3"));
+            p->drawText(visuel.adjusted(12,10,-12,-10),Qt::AlignCenter|Qt::TextWordWrap,"Affiche à compléter");
+        }
+        QRect titre=r.adjusted(9,r.height()-51,-8,-20);
+        auto font=opt.font;font.setPixelSize(r.width()>170?15:13);font.setBold(true);p->setFont(font);p->setPen(Qt::white);
+        p->drawText(titre,Qt::AlignVCenter|Qt::AlignLeft|Qt::TextWordWrap,index.data(Qt::UserRole+1).toString());
+        font.setBold(false);font.setPixelSize(11);p->setFont(font);p->setPen(QColor("#d8c4ff"));
+        p->drawText(r.adjusted(9,r.height()-21,-9,-3),Qt::AlignVCenter|Qt::AlignLeft,index.data(Qt::UserRole+2).toString());
+        p->setClipping(false);const bool choisi=opt.state&QStyle::State_Selected;
+        p->setBrush(Qt::NoBrush);p->setPen(QPen(choisi?QColor("#c7a1ff"):QColor("#454967"),choisi?3:1));p->drawRoundedRect(QRectF(r),10,10);
+        p->restore();
+    }
+private: QListWidget* liste;
+};
 QSettings preferences() {
-    return QSettings("interface_graphique.ini", QSettings::IniFormat);
+    return QSettings(QSettings::IniFormat, QSettings::UserScope, "TP Manga Manager", "Manga Manager V4");
 }
 bool confirmer(QWidget* w, const QString& t) {
     return QMessageBox::question(w, "Confirmer", t, QMessageBox::Yes | QMessageBox::No, QMessageBox::No) == QMessageBox::Yes;
@@ -93,8 +183,8 @@ bool confirmer(QWidget* w, const QString& t) {
 InterfaceGraphique::InterfaceGraphique(QWidget* parent) : QMainWindow(parent) {
     construire();
     const QRect disponible = QGuiApplication::primaryScreen()->availableGeometry();
-    resize(qMin(1240, disponible.width()-30), qMin(765, disponible.height()-50));
-    setMinimumSize(760, 490);
+    resize(qMin(1360, disponible.width()-30), qMin(850, disponible.height()-50));
+    setMinimumSize(840, 530);
     setWindowTitle("Manga Manager • Catalogue");
 }
 
@@ -105,13 +195,15 @@ void InterfaceGraphique::construire() {
     navigation->setMovable(false);
     navigation->setToolButtonStyle(Qt::ToolButtonTextOnly);
     navigation->setAllowedAreas(Qt::AllToolBarAreas);
-    addToolBar(Qt::LeftToolBarArea, navigation);
-    auto* catalogue = navigation->addAction("Catalogue");
-    auto* classement = navigation->addAction("Top 5");
-    auto* recherchePerso = navigation->addAction("Personnages");
+    addToolBar(Qt::TopToolBarArea, navigation);
+    auto* logo = new QLabel("Manga Manager"); logo->setObjectName("brand");
+    navigation->addWidget(logo); navigation->addSeparator();
+    auto* catalogue = navigation->addAction("Catalogue"); catalogue->setObjectName("navCatalogue");
+    auto* classement = navigation->addAction("Top 5"); classement->setObjectName("navTop5");
+    auto* recherchePerso = navigation->addAction("Personnages"); recherchePerso->setObjectName("navPersonnages");
     navigation->addSeparator();
     auto* stats = navigation->addAction("Statistiques");
-    auto* espace = navigation->addAction("Mon espace");
+    auto* espace = navigation->addAction("Favoris / espace");
     auto* importer = navigation->addAction("Enrichir les fiches");
     auto* ouvrir = navigation->addAction("Ouvrir JSON");
     auto* disposition = navigation->addAction("Disposition");
@@ -120,20 +212,39 @@ void InterfaceGraphique::construire() {
     pleinEcran->setShortcut(QKeySequence(Qt::Key_F11));
     auto* quitter = navigation->addAction("Quitter");
     quitter->setShortcut(QKeySequence("Ctrl+Q"));
+    auto* choixNavigation = new QActionGroup(navigation);
+    choixNavigation->setExclusive(true);
+    for(auto* action : {catalogue,classement,recherchePerso}) {
+        action->setCheckable(true); choixNavigation->addAction(action);
+    }
+    catalogue->setChecked(true);
+    auto* menuOutils=new QMenu(navigation);
+    navigation->removeAction(stats); menuOutils->addAction(stats);
+    navigation->removeAction(importer); menuOutils->addAction(importer);
+    navigation->removeAction(ouvrir); menuOutils->addAction(ouvrir);
+    navigation->removeAction(disposition); menuOutils->addAction(disposition);
+    navigation->removeAction(pleinEcran); menuOutils->addAction(pleinEcran); this->addAction(pleinEcran);
+    navigation->removeAction(quitter); menuOutils->addAction(quitter); this->addAction(quitter);
+    auto* outil=new QToolButton(navigation); outil->setText("Outils ▾");
+    outil->setPopupMode(QToolButton::InstantPopup); outil->setMenu(menuOutils);
+    navigation->addWidget(outil);
+    auto* espaceNav=new QWidget; espaceNav->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Preferred);navigation->addWidget(espaceNav);
+
 
     auto* central = new QWidget;
-    setCentralWidget(central);
+    defilement = new QScrollArea;
+    defilement->setWidgetResizable(true);
+    defilement->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    defilement->setWidget(central);
+    setCentralWidget(defilement);
     auto* racine = new QVBoxLayout(central);
-    racine->setContentsMargins(24,18,24,18);
-    racine->setSpacing(12);
-    auto* marque = new QLabel("MANGA MANAGER");
-    marque->setObjectName("brand");
-    racine->addWidget(marque);
+    racine->setContentsMargins(16,6,16,14);
+    racine->setSpacing(6);
     auto* haut = new QHBoxLayout;
-    titrePage = texte("Catalogue"); titrePage->setObjectName("heading");
+    titrePage = texte("Parcourir les mangas"); titrePage->setObjectName("secondary");
     compteur = texte(); compteur->setObjectName("secondary");
-    haut->addWidget(titrePage); haut->addStretch(); haut->addWidget(compteur);
-    racine->addLayout(haut);
+    haut->addStretch(); haut->addWidget(compteur);
+
     etiquetteProfil = texte("Profil : Lecteur");
     etiquetteProfil->setObjectName("secondary");
     haut->addWidget(etiquetteProfil);
@@ -150,27 +261,73 @@ void InterfaceGraphique::construire() {
     recherche = new QLineEdit;
     recherche->setPlaceholderText("Rechercher un titre ou un ID...");
     recherche->setClearButtonEnabled(true);
-    filtres->addWidget(recherche, 3);
+    recherche->setMinimumWidth(210); recherche->setMaximumWidth(350);
+    recherche->setPlaceholderText("Rechercher un manga, un personnage…");
+    navigation->addWidget(recherche);
     tri = new QComboBox;
-    tri->addItems({"Titre A–Z", "Score décroissant", "Chapitres décroissants", "Identifiant", "Score puis titre"});
+    tri->addItems({"Titre A–Z", "Score décroissant", "Chapitres décroissants", "Identifiant", "Score puis titre", "Sélection"});
+    tri->setCurrentIndex(5);
     filtres->addWidget(tri, 1);
+    genre = new QComboBox;
+    genre->addItem("Tous les genres");
+    filtres->addWidget(genre,1);
     filtre = new QCheckBox("Score min.");
     scoreMinimum = new QDoubleSpinBox; scoreMinimum->setRange(0,10); scoreMinimum->setDecimals(2);
     scoreMinimum->setValue(8); scoreMinimum->setEnabled(false);
     filtres->addWidget(filtre); filtres->addWidget(scoreMinimum);
-    racine->addLayout(filtres);
 
+    banniere = new HeroFrame; banniere->setObjectName("hero");
+    auto* heroLayout = new QHBoxLayout(banniere);
+    heroLayout->setContentsMargins(26,20,24,18); heroLayout->setSpacing(8);
+    auto* introduction = new QVBoxLayout;
+    introduction->setSpacing(8);
+    heroTitre = texte("Découvrez votre catalogue"); heroTitre->setObjectName("heroTitle");
+    heroMeta = texte(); heroMeta->setObjectName("heroMeta");
+    heroResume = texte(); heroResume->setObjectName("heroDescription");
+    heroResume->setMaximumHeight(100);
+    heroResume->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    introduction->addWidget(heroTitre); introduction->addWidget(heroMeta);
+    introduction->addWidget(heroResume); introduction->addStretch();
+    auto* heroActions = new QHBoxLayout;
+    auto* bandeAnnonce = bouton("▶  Bande-annonce",heroActions); bandeAnnonce->setObjectName("primary");
+    auto* ficheComplete = bouton("Fiche complète",heroActions);
+    sourceAffiche = bouton("Source de l’affiche ↗",heroActions);
+    sourceAffiche->setEnabled(false);
+    connect(sourceAffiche,&QPushButton::clicked,this,[this]{
+        const auto urls=sourcesAffiche(fichier,idSelection);
+        if(urls.isEmpty()) return;
+        if(urls.size()==1) { QDesktopServices::openUrl(QUrl(urls.first())); return; }
+        QMenu menu(this);
+        for(const auto& adresse:urls) {
+            auto* action=menu.addAction(QUrl(adresse).host());
+            connect(action,&QAction::triggered,this,[adresse]{QDesktopServices::openUrl(QUrl(adresse));});
+        }
+        menu.exec(sourceAffiche->mapToGlobal(QPoint(0,sourceAffiche->height())));
+    });
+    heroActions->addStretch(); introduction->addLayout(heroActions);
+    heroLayout->addLayout(introduction,6);
+    heroLayout->addStretch(6);
+    banniere->setFixedHeight(277);
+    racine->addWidget(banniere);
+
+
+
+    auto* sectionCatalogue = titrePage; sectionCatalogue->setText("Catalogue");
+    sectionCatalogue->setObjectName("heading");
+    auto* ligneCatalogue=new QHBoxLayout;
+    ligneCatalogue->addWidget(sectionCatalogue);ligneCatalogue->addStretch();
+    ligneCatalogue->addLayout(filtres);
+    racine->addLayout(ligneCatalogue);
     auto* actions = new QHBoxLayout;
     auto* ajouter = bouton("+ Ajouter un manga", actions); ajouter->setObjectName("primary");
     modifier = bouton("Modifier", actions);
     supprimer = bouton("Supprimer", actions);
+    auto* importAffiches = bouton("Importer les affiches",actions);
     actions->addStretch();
     auto* modeGalerie = bouton("Galerie",actions);
     modeGalerie->setCheckable(true);
-    racine->addLayout(actions);
 
-    auto* division = new QSplitter(Qt::Horizontal);
-    division->setChildrenCollapsible(false);
+
     auto* liste = new QWidget;
     auto* listeLayout = new QVBoxLayout(liste); listeLayout->setContentsMargins(0,0,0,0);
     table = new QTableWidget;
@@ -184,26 +341,45 @@ void InterfaceGraphique::construire() {
     galerie->setViewMode(QListView::IconMode);
     galerie->setResizeMode(QListView::Adjust);
     galerie->setMovement(QListView::Static);
-    galerie->setWrapping(true);
+    galerie->setWrapping(false);
     galerie->setWordWrap(true);
-    galerie->setIconSize(QSize(150,100));
-    galerie->setGridSize(QSize(165,145));
-    galerie->setSpacing(4);
+    galerie->setIconSize(QSize(480,480));
+    galerie->setItemDelegate(new GalerieDelegate(galerie));
+    galerie->setGridSize(QSize(198,253));
+    galerie->setFlow(QListView::LeftToRight);
+    galerie->setHorizontalScrollMode(QAbstractItemView::ScrollPerPixel);
+    galerie->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    galerie->setSpacing(2);
+    vuesCatalogue->setFixedHeight(270);
     galerie->setSelectionMode(QAbstractItemView::SingleSelection);
     vuesCatalogue->addWidget(galerie);
     listeLayout->addWidget(vuesCatalogue);
     connect(modeGalerie,&QPushButton::toggled,this,[this,modeGalerie](bool actif){
         vuesCatalogue->setCurrentIndex(actif?1:0);
         modeGalerie->setText(actif?"Liste":"Galerie");
-        auto pref=preferences(); pref.setValue("galerie",actif);
+        auto pref=preferences(); pref.setValue("galerieV4",actif);
     });
-    modeGalerie->setChecked(preferences().value("galerie",true).toBool());
+    modeGalerie->setChecked(preferences().value("galerieV4",true).toBool());
     auto* pagination = new QHBoxLayout;
     precedent = bouton("Précédent", pagination);
     indicateurPage = texte(); pagination->addWidget(indicateurPage,1,Qt::AlignCenter);
     suivant = bouton("Suivant", pagination);
     listeLayout->addLayout(pagination);
-    division->addWidget(liste);
+    racine->addWidget(liste);
+    auto* titrePersonnages = texte("Personnages principaux");
+    titrePersonnages->setObjectName("heading"); racine->addWidget(titrePersonnages);
+    auto* defilementPersos = new QScrollArea;
+    defilementPersos->setWidgetResizable(true);
+    defilementPersos->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    defilementPersos->setFixedHeight(120);
+    auto* cadrePersos = new QWidget;
+    cartesPersonnages = new QHBoxLayout(cadrePersos);
+    cartesPersonnages->setContentsMargins(0,2,0,2); cartesPersonnages->setSpacing(10);
+    defilementPersos->setWidget(cadrePersos);
+    racine->addWidget(defilementPersos);
+    racine->addLayout(actions);
+    racine->addLayout(haut);
+
 
     auto* fiche = new QWidget; fiche->setObjectName("detail");
     auto* ficheLayout = new QVBoxLayout(fiche);
@@ -281,9 +457,16 @@ void InterfaceGraphique::construire() {
     mediaScroll->setWidgetResizable(true);
     mediaScroll->setWidget(media);
     onglets->addTab(mediaScroll,"Médias");
-    division->addWidget(fiche);
-    division->setStretchFactor(0, 3); division->setStretchFactor(1, 2);
-    racine->addWidget(division,1);
+    fiche->setMinimumHeight(410);
+    racine->addWidget(fiche);
+    racine->addStretch();
+    connect(ficheComplete,&QPushButton::clicked,this,[this]{
+        onglets->setCurrentIndex(0); defilement->ensureWidgetVisible(onglets);
+    });
+    connect(bandeAnnonce,&QPushButton::clicked,this,[this]{
+        onglets->setCurrentIndex(2); defilement->ensureWidgetVisible(onglets); jouerVideo();
+    });
+    connect(importAffiches,&QPushButton::clicked,this,&InterfaceGraphique::importerAffiches);
 
     sortieAudio = new QAudioOutput(this); sortieVideo = new QAudioOutput(this);
     lecteurAudio = new QMediaPlayer(this); lecteurVideo = new QMediaPlayer(this);
@@ -312,7 +495,7 @@ void InterfaceGraphique::construire() {
     });
     connect(disposition,&QAction::triggered,this,[this]{
         QStringList positions={"Haut","Bas","Gauche","Droite"};
-        int index=preferences().value("position",2).toInt();
+        int index=preferences().value("positionV4",0).toInt();
         bool ok=false;
         auto valeur=QInputDialog::getItem(this,"Disposition","Position du menu",positions,qBound(0,index,3),false,&ok);
         if(ok) changerDisposition(positions.indexOf(valeur));
@@ -323,6 +506,7 @@ void InterfaceGraphique::construire() {
     connect(quitter,&QAction::triggered,this,[this]{ if(confirmer(this,"Quitter Manga Manager ?")) close(); });
     connect(recherche,&QLineEdit::textChanged,this,[this]{ page=0; actualiser(); });
     connect(tri,&QComboBox::currentIndexChanged,this,[this]{ page=0; actualiser(); });
+    connect(genre,&QComboBox::currentIndexChanged,this,[this]{ page=0; actualiser(); });
     connect(filtre,&QCheckBox::toggled,this,[this](bool actif){ scoreMinimum->setEnabled(actif); page=0; actualiser(); });
     connect(scoreMinimum,&QDoubleSpinBox::valueChanged,this,[this]{ page=0; actualiser(); });
     connect(precedent,&QPushButton::clicked,this,[this]{ if(page>0) {--page; actualiser();} });
@@ -365,7 +549,7 @@ void InterfaceGraphique::construire() {
     auto prefs=preferences();
     sonActif->setChecked(prefs.value("sonGlobal",true).toBool());
     volumeGlobal->setValue(prefs.value("volumeGlobal",70).toInt());
-    changerDisposition(qBound(0,prefs.value("position",2).toInt(),3));
+    changerDisposition(qBound(0,prefs.value("positionV4",0).toInt(),3));
     statusBar()->showMessage("Ouvrez un catalogue JSON.");
     appliquerTheme(theme->isChecked());
 }
@@ -374,37 +558,43 @@ void InterfaceGraphique::appliquerTheme(bool sombre) {
     pref.setValue("themeSombre",sombre);
     if(sombre) {
         setStyleSheet(R"(
-            QWidget { background:#111827; color:#e5edf7; font-size:13px; }
-            QMainWindow { background:#111827; }
-            QToolBar { background:#0b1220; border:0; padding:7px; spacing:3px; }
-            QToolButton { background:transparent; color:#dbeafe; border:none; padding:10px 12px; text-align:left; }
-            QToolButton:hover, QToolButton:checked { background:#263950; border-radius:6px; }
-            QLabel#brand { color:#67e8c9; font-size:12px; font-weight:bold; letter-spacing:2px; }
-            QLabel#heading { font-size:28px; font-weight:bold; color:#f2f7ff; }
-            QLabel#ficheTitre { font-size:20px; font-weight:bold; padding:4px; color:#f2f7ff; }
-            QLabel#secondary { color:#a9bcd0; }
-            QWidget#detail { background:#182538; border:1px solid #33465f; border-radius:8px; }
-            QLabel#cover { background:#0b1422; border:1px solid #31445b; color:#aec2db; border-radius:8px; }
-            QLineEdit, QSpinBox, QDoubleSpinBox, QComboBox, QTextEdit, QAbstractItemView { background:#1d2b40; color:#edf5ff; border:1px solid #415672; border-radius:5px; padding:6px; }
-            QComboBox QAbstractItemView { selection-background-color:#23685e; selection-color:white; }
-            QPushButton { background:#25374e; color:#eaf3ff; border:1px solid #435b77; border-radius:6px; padding:7px 10px; }
-            QPushButton:hover, QPushButton:checked { background:#245d57; border-color:#5ce0bf; }
-            QPushButton:disabled { color:#77889b; background:#172334; border-color:#314156; }
-            QPushButton#primary { background:#42d9b4; color:#092b28; border-color:#42d9b4; font-weight:bold; }
-            QTableWidget { background:#182538; alternate-background-color:#1c2c40; border:1px solid #33465f; gridline-color:#30425a; selection-background-color:#23685e; selection-color:#ffffff; }
-            QListWidget { background:#111827; border:0; }
-            QListWidget::item { background:#1c2c40; color:#eaf3ff; border:1px solid #354861; border-radius:8px; padding:4px; }
-            QListWidget::item:selected { background:#245d57; border-color:#67e8c9; color:white; }
-            QHeaderView::section { background:#24364d; color:#dceafa; border:0; padding:7px; font-weight:bold; }
-            QTabBar::tab { padding:7px 10px; background:#24364d; color:#c1d4e8; }
-            QTabBar::tab:selected { background:#182538; color:#67e8c9; font-weight:bold; }
-            QTabWidget::pane { border:1px solid #33465f; }
-            QScrollArea { border:1px solid #33465f; }
-            QCheckBox { spacing:6px; }
-            QScrollBar:vertical { background:#172334; width:12px; }
-            QScrollBar::handle:vertical { background:#506580; min-height:24px; border-radius:5px; }
-            QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height:0; }
-        )");
+        QWidget { background:#0d1121; color:#f2efff; font-size:13px; }
+        QMainWindow, QScrollArea { background:#0d1121; border:0; }
+        QToolBar { background:#121428; border:0; padding:6px; spacing:6px; }
+        QToolButton { background:transparent; color:#d8d6e8; border:0; border-radius:6px; padding:10px 11px; }
+        QToolButton:hover, QToolButton:checked { background:#7448be; color:white; }
+        QLabel { background:transparent; }
+        QLabel#brand { color:#c9a2ff; font-weight:800; font-size:20px; padding:6px 10px; }
+        QLabel#heading { font-size:19px; font-weight:700; }
+        QLabel#secondary { color:#afaec5; }
+        QLabel#ficheTitre { font-size:20px; font-weight:700; }
+        QFrame#hero { background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #1a1735,stop:0.65 #30245a,stop:1 #171a31); border:1px solid #4b3968; border-radius:14px; }
+        QLabel#heroTitle { font-size:42px; font-weight:800; color:white; }
+        QLabel#heroMeta { color:#d0b7ff; font-weight:600; font-size:15px; }
+        QLabel#heroDescription { color:#f2edf9; font-size:15px; }
+        QLabel#artLabel { color:#b4aacd; font-size:10px; }
+        QPushButton#characterName { background:transparent; border:0; text-align:left; padding:2px; font-size:16px; font-weight:700; color:#f3eaff; }
+        QFrame#characterCard { background:#191d33; border:1px solid #353653; border-radius:9px; }
+        QPushButton { background:#22243c; border:1px solid #343751; color:#f1eaff; padding:8px 12px; border-radius:7px; }
+        QPushButton:hover { background:#3b315d; border-color:#ab7cff; }
+        QPushButton:disabled { color:#6f7088; background:#171929; }
+        QPushButton#primary { background:#8956d5; border:1px solid #b38aef; color:white; font-weight:700; }
+        QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox { background:#181b30; color:#f1eaff; border:1px solid #393852; padding:7px; border-radius:7px; }
+        QLineEdit:focus, QComboBox:focus { border-color:#b88bff; }
+        QTableWidget { background:#15182a; alternate-background-color:#1d2137; border:1px solid #393852; gridline-color:#292d45; selection-background-color:#6241a5; }
+        QHeaderView::section { background:#22243c; color:#e9e2fa; border:0; padding:7px; }
+        QListWidget { background:transparent; border:0; outline:0; }
+        QListWidget::item { background:#191d33; color:#f4efff; border:1px solid #343653; border-radius:8px; padding:3px; }
+        QListWidget::item:selected { background:transparent; border:0; color:white; }
+        QListWidget::item:hover { border-color:#ac83e5; }
+        QTabWidget::pane { border:1px solid #343653; border-radius:7px; }
+        QTabBar::tab { background:#1d2136; color:#d8d4e9; padding:9px 17px; }
+        QTabBar::tab:selected { background:#7242be; color:white; }
+        QScrollBar:vertical, QScrollBar:horizontal { background:#15182b; border:0; width:9px; height:9px; }
+        QScrollBar::handle { background:#63518b; border-radius:4px; min-height:25px; min-width:25px; }
+        QScrollBar::add-line, QScrollBar::sub-line { width:0; height:0; }
+        QStatusBar { color:#abaac0; background:#121526; }
+    )");
         return;
     }
     setStyleSheet(R"(
@@ -413,7 +603,12 @@ void InterfaceGraphique::appliquerTheme(bool sombre) {
         QToolBar { background:#17283e; border:0; padding:7px; spacing:3px; }
         QToolButton { background:transparent; color:#eaf1fa; border:none; padding:9px 12px; text-align:left; }
         QToolButton:hover, QToolButton:checked { background:#304a65; border-radius:5px; }
-        QLabel#brand { color:#23867d; font-size:13px; font-weight:bold; letter-spacing:2px; }
+        QLabel#brand { color:#d8bbff; font-size:20px; font-weight:bold; padding:6px 10px; }
+        QFrame#hero { background:#e9dff9; border:1px solid #c8b4e6; border-radius:14px; }
+        QLabel#heroTitle { color:white; font-size:42px; font-weight:bold; }
+        QLabel#heroMeta { color:#e4cfff; font-weight:bold; }
+        QLabel#heroDescription { color:#f2edf9; }
+        QFrame#characterCard { background:white; border:1px solid #d8cbe9; border-radius:9px; }
         QLabel#heading { font-size:30px; font-weight:bold; }
         QLabel#ficheTitre { font-size:20px; font-weight:bold; padding:5px; }
         QLabel#secondary { color:#547088; }
@@ -443,7 +638,15 @@ bool InterfaceGraphique::ouvrirCatalogue(const QString& nom, bool silencieux) {
     }
     arreterMedias();
     bibliotheque=std::move(nouvelle);
-    fichier=QFileInfo(nom).absoluteFilePath(); idSelection=-1; page=0;
+    fichier=QFileInfo(nom).absoluteFilePath(); idSelection=13; page=0;
+    QDir::setCurrent(QFileInfo(fichier).absolutePath());
+    { QSignalBlocker bloqueGenre(genre);
+      genre->clear(); genre->addItem("Tous les genres");
+      QSet<QString> genres;
+      for(const auto& manga:bibliotheque.catalogue())
+          for(const auto& g:manga.getGenres()) genres.insert(q(g));
+      QStringList tries=genres.values(); tries.sort(Qt::CaseInsensitive); genre->addItems(tries);
+    }
     top5=false; modePersonnages=false;
     chargerProfils();
     recherche->clear(); actualiser();
@@ -454,12 +657,27 @@ bool InterfaceGraphique::ouvrirCatalogue(const QString& nom, bool silencieux) {
 void InterfaceGraphique::actualiser() {
     if(chargement) return;
     chargement=true;
+    if(auto* action=navigation->findChild<QAction*>(modePersonnages?"navPersonnages":top5?"navTop5":"navCatalogue")) action->setChecked(true);
+    const auto genreChoisi=genre->currentText();
+    { QSignalBlocker bloqueGenre(genre);
+      QSet<QString> genres;
+      for(const auto& manga:bibliotheque.catalogue())
+          for(const auto& g:manga.getGenres()) genres.insert(q(g));
+      QStringList tries=genres.values(); tries.sort(Qt::CaseInsensitive);
+      genre->clear(); genre->addItem("Tous les genres"); genre->addItems(tries);
+      genre->setCurrentIndex(qMax(0,genre->findText(genreChoisi)));
+    }
     titrePage->setText(modePersonnages?"Recherche de personnages":top5?"Top 5 mangas":"Catalogue");
     recherche->setPlaceholderText(modePersonnages?"Rechercher un personnage...":"Rechercher un titre ou un ID...");
     const QString mot=recherche->text().trimmed();
-    resultats=bibliotheque.rechercherParTitre("");
+    resultats=bibliotheque.catalogue();
     // Rechercher les titres et personnages sans discrimination de casse.
     resultats.erase(std::remove_if(resultats.begin(),resultats.end(),[&](const Manga& m){
+        if(genre->currentIndex()>0) {
+            bool correspond=false;
+            for(const auto& g:m.getGenres()) if(q(g)==genre->currentText()) correspond=true;
+            if(!correspond) return true;
+        }
         if(filtre->isChecked() && (!m.getScore() || *m.getScore()<scoreMinimum->value())) return true;
         if(top5 && !m.getScore()) return true;
         if(mot.isEmpty()) return false;
@@ -469,11 +687,22 @@ void InterfaceGraphique::actualiser() {
         }
         bool idNumerique=false; int ident=mot.toInt(&idNumerique);
         if(idNumerique) return m.getId()!=ident && !q(m.getTitre()).contains(mot,Qt::CaseInsensitive);
-        return !q(m.getTitre()).contains(mot,Qt::CaseInsensitive) && !q(m.getTitreOriginal()).contains(mot,Qt::CaseInsensitive);
+        if(q(m.getTitre()).contains(mot,Qt::CaseInsensitive) || q(m.getTitreOriginal()).contains(mot,Qt::CaseInsensitive) || q(m.getAuteur()).contains(mot,Qt::CaseInsensitive)) return false;
+        for(const auto& g:m.getGenres()) if(q(g).contains(mot,Qt::CaseInsensitive)) return false;
+        for(const auto& t:m.getTitresAlternatifs()) if(q(t).contains(mot,Qt::CaseInsensitive)) return false;
+        return true;
     }),resultats.end());
     auto cmpTitre=[](const Manga& a,const Manga& b){ int c=QString::compare(q(a.getTitre()),q(b.getTitre()),Qt::CaseInsensitive); return c==0?a.getId()<b.getId():c<0; };
     std::sort(resultats.begin(),resultats.end(),[&](const Manga& a,const Manga& b){
         int choix=top5?4:tri->currentIndex();
+        if(choix==5) {
+            // Sélection de la page d'accueil, puis tous les autres titres par score.
+            const std::vector<int> ordre={13,11,12,25,21,42};
+            auto rang=[&](int id){auto it=std::find(ordre.begin(),ordre.end(),id);return int(it-ordre.begin());};
+            int x=rang(a.getId()),y=rang(b.getId());
+            if(x!=y) return x<y;
+            if(a.getScore()!=b.getScore()) return a.getScore().value_or(-1)>b.getScore().value_or(-1);
+        }
         if(choix==3) return a.getId()<b.getId();
         if(choix==1 || choix==4) { if(a.getScore()!=b.getScore()) return a.getScore().value_or(-1)>b.getScore().value_or(-1); }
         if(choix==2 && a.getChapitres()!=b.getChapitres()) return a.getChapitres().value_or(-1)>b.getChapitres().value_or(-1);
@@ -482,7 +711,10 @@ void InterfaceGraphique::actualiser() {
     if(top5 && resultats.size()>5) resultats.erase(resultats.begin()+5,resultats.end());
     int total=int(resultats.size()), pages=std::max(1,(total+taillePage-1)/taillePage);
     page=qBound(0,page,pages-1);
-    compteur->setText(QString("%1 résultat(s) · %2 mangas").arg(total).arg(bibliotheque.nombreMangas()));
+    int avecAffiche=0;
+    for(const auto& manga:bibliotheque.catalogue())
+        if(!cheminMedia(manga.getMedia().couverture,TypeMedia::Image).isEmpty()) ++avecAffiche;
+    compteur->setText(QString("%1 résultat(s) · %2/%3 affiches").arg(total).arg(avecAffiche).arg(bibliotheque.nombreMangas()));
     indicateurPage->setText(QString("Page %1 / %2").arg(page+1).arg(pages));
     precedent->setEnabled(page>0); suivant->setEnabled(page+1<pages);
     const int debut=page*taillePage, fin=std::min(total,debut+taillePage);
@@ -503,8 +735,10 @@ void InterfaceGraphique::actualiser() {
             auto chemin=cheminMedia(m.getMedia().couverture,TypeMedia::Image);
             if(!chemin.isEmpty()) miniature.load(chemin);
         }
-        if(miniature.isNull()) miniature=vignetteOriginale(m);
+        
         auto* carte=new QListWidgetItem(QIcon(miniature),titre+"\n"+nombre(m.getScore())+" / 10",galerie);
+        carte->setData(Qt::UserRole+1,titre);
+        carte->setData(Qt::UserRole+2,nombre(m.getScore())+" / 10");
         carte->setTextAlignment(Qt::AlignHCenter);
         carte->setToolTip(titre);
         if(m.getId()==idSelection) aSelectionner=r;
@@ -524,6 +758,7 @@ void InterfaceGraphique::afficherFiche(int id) {
     QSignalBlocker bloquer(personnages);
     personnages->clearContents(); personnages->setRowCount(0);
     imageCouverture=QPixmap(); imagePortrait=QPixmap();
+    actualiserBanniere(m);
     if(!m) { titreFiche->setText("Aucun manga sélectionné"); resume->clear(); detailsPersonnage->clear(); redimensionnerImages(); return; }
     titreFiche->setText(q(m->getTitre()));
     QStringList lignes;
@@ -573,15 +808,22 @@ void InterfaceGraphique::afficherPersonnage() {
 }
 void InterfaceGraphique::redimensionnerImages() {
     if(imageCouverture.isNull()) {
-        const auto* m=bibliotheque.rechercherParId(idSelection);
-        if(!m) { couverture->setPixmap(QPixmap()); couverture->setText("Couverture non disponible"); }
-        else couverture->setPixmap(vignetteOriginale(*m).scaled(qMax(60,couverture->width()-10),qMax(100,couverture->height()-6),Qt::KeepAspectRatio,Qt::SmoothTransformation));
+        couverture->setPixmap(QPixmap()); couverture->setText("Affiche non fournie");
     }
     else couverture->setPixmap(imageCouverture.scaled(qMax(60,couverture->width()-10),qMax(100,couverture->height()-6),Qt::KeepAspectRatio,Qt::SmoothTransformation));
     if(imagePortrait.isNull()) { portrait->setPixmap(QPixmap()); portrait->setText("Sans portrait"); }
     else portrait->setPixmap(imagePortrait.scaled(86,110,Qt::KeepAspectRatio,Qt::SmoothTransformation));
 }
-void InterfaceGraphique::resizeEvent(QResizeEvent* event) { QMainWindow::resizeEvent(event); if(couverture && portrait) redimensionnerImages(); }
+void InterfaceGraphique::resizeEvent(QResizeEvent* event) {
+    QMainWindow::resizeEvent(event);
+    if(couverture && portrait) redimensionnerImages();
+    if(galerie && vuesCatalogue && defilement) {
+        const int largeur=qBound(130,(defilement->viewport()->width()-36)/6-2,240);
+        galerie->setGridSize(QSize(largeur,qBound(190,largeur+46,298)));
+        vuesCatalogue->setFixedHeight(galerie->gridSize().height()+16);
+        banniere->setFixedHeight(qBound(230,event->size().height()*34/100,330));
+    }
+}
 void InterfaceGraphique::arreterMedias() {
     lecteurAudio->stop(); lecteurVideo->stop(); lecteurAudio->setSource(QUrl()); lecteurVideo->setSource(QUrl()); idAudio=-1;
 }
@@ -712,14 +954,14 @@ void InterfaceGraphique::supprimerPersonnage() {
 void InterfaceGraphique::changerDisposition(int index) {
     const Qt::ToolBarArea zones[]={Qt::TopToolBarArea,Qt::BottomToolBarArea,Qt::LeftToolBarArea,Qt::RightToolBarArea};
     if(index<0 || index>3) return;
-    addToolBar(zones[index],navigation); auto pref=preferences(); pref.setValue("position",index);
+    addToolBar(zones[index],navigation); auto pref=preferences(); pref.setValue("positionV4",index);
 }
 void InterfaceGraphique::basculerPleinEcran() {
     if(isFullScreen()) showNormal(); else showFullScreen();
     pleinEcran->setChecked(isFullScreen());
 }
 void InterfaceGraphique::statistiques() {
-    auto mangas=bibliotheque.rechercherParTitre("");
+    auto mangas=bibliotheque.rechercherParMotCle("");
     double somme=0; int notes=0, nbPers=0; std::map<std::string,int> genres;
     for(const auto& m:mangas) { if(m.getScore()) { somme+=*m.getScore(); ++notes; } nbPers+=int(m.getPersonnages().size()); for(const auto& g:m.getGenres()) ++genres[g]; }
     std::vector<std::pair<std::string,int>> classement(genres.begin(),genres.end());
@@ -729,3 +971,143 @@ void InterfaceGraphique::statistiques() {
     if(classement.empty()) contenu+="Aucun genre renseigné.";
     QMessageBox::information(this,"Statistiques du catalogue",contenu);
 }
+
+// La bannière et la rangée de personnages reflètent la fiche réellement sélectionnée.
+void InterfaceGraphique::actualiserBanniere(const Manga* m) {
+    while(auto* element=cartesPersonnages->takeAt(0)) {
+        if(element->widget()) { element->widget()->hide(); element->widget()->deleteLater(); }
+        delete element;
+    }
+    static_cast<HeroFrame*>(banniere)->artwork(QPixmap());
+    sourceAffiche->setEnabled(m && !sourcesAffiche(fichier,m->getId()).isEmpty());
+    if(!m) {
+        heroTitre->setText("Aucun résultat"); heroMeta->clear();
+        heroResume->setText("Modifiez la recherche ou les filtres.");
+        cartesPersonnages->addWidget(texte("Aucun personnage à afficher."));
+        return;
+    }
+    heroTitre->setText(q(m->getTitre()));
+    heroMeta->setText((m->getTitreOriginal().empty()?QString():q(m->getTitreOriginal())+"  ·  ")+connu(m->getAuteur())+"  ·  "+joindre(m->getGenres())+"  ·  "+nombre(m->getScore())+" / 10");
+    const auto synopsis=connu(m->getSynopsis());
+    heroResume->setText(synopsis.size()>260?synopsis.left(257)+"…":synopsis);
+    heroResume->setToolTip(synopsis);
+    QPixmap image;
+    const auto chemin=cheminMedia(m->getMedia().couverture,TypeMedia::Image);
+    if(!chemin.isEmpty()) image.load(chemin);
+    // Un bandeau panoramique fourni localement peut compléter une véritable affiche.
+    const QDir racine(QFileInfo(fichier).absolutePath());
+    QPixmap panorama(racine.filePath(QString("assets/banners/%1.jpg").arg(m->getId())));
+    static_cast<HeroFrame*>(banniere)->artwork(panorama.isNull()?image:panorama,!panorama.isNull());
+    int ligne=0;
+    for(const auto& p:m->getPersonnages()) {
+        auto* carte=new QFrame; carte->setObjectName("characterCard");
+        carte->setMinimumWidth(310); carte->setMaximumWidth(415);
+        auto* contenu=new QHBoxLayout(carte);
+        auto* photo=texte(); photo->setAlignment(Qt::AlignCenter); photo->setFixedSize(106,90);
+        QPixmap portraitLocal;
+        const auto cheminPortrait=cheminMedia(p.getImage(),TypeMedia::Image);
+        if(!cheminPortrait.isEmpty()) portraitLocal.load(cheminPortrait);
+        const bool portraitReel=!portraitLocal.isNull();
+        if(!portraitLocal.isNull()) photo->setPixmap(recadrer(portraitLocal,photo->size()));
+        if(!portraitReel) photo->setText("Portrait\nà compléter");
+        photo->setToolTip(portraitReel?"Portrait fourni":"Aucun portrait fourni");
+        contenu->addWidget(photo);
+        auto* colonne=new QVBoxLayout;
+        auto* nom=bouton(q(p.getNom()),colonne);nom->setObjectName("characterName");
+        colonne->addWidget(texte(connu(p.getRole())));
+        contenu->addLayout(colonne,1);
+        const int index=ligne++;
+        connect(nom,&QPushButton::clicked,this,[this,index]{
+            onglets->setCurrentIndex(1); personnages->selectRow(index);
+            defilement->ensureWidgetVisible(onglets);
+        });
+        cartesPersonnages->addWidget(carte);
+    }
+    if(ligne==0) cartesPersonnages->addWidget(texte("Aucun personnage renseigné pour ce manga."));
+    cartesPersonnages->addStretch();
+}
+
+// Import local par identifiant, sans téléchargement ni écrasement en cas d'erreur.
+void InterfaceGraphique::importerAffiches() {
+    if(fichier.isEmpty()) { QMessageBox::warning(this,"Affiches","Ouvrez d'abord un catalogue."); return; }
+    if(!confirmer(this,"Importer les images que vous êtes autorisés à utiliser ?\nNommez-les par ID manga (ex. 13.png). Les fichiers non fournis restent inchangés.")) return;
+    const auto dossier=QFileDialog::getExistingDirectory(this,"Dossier des affiches autorisées");
+    if(dossier.isEmpty()) return;
+    const QDir racine(QFileInfo(fichier).absolutePath());
+    int ok=0, erreurs=0, absentes=0;
+    for(const auto& m:bibliotheque.catalogue()) {
+        const auto relatif=q(m.getMedia().couverture);
+        if(relatif!=QString("assets/images/%1.png").arg(m.getId())) { ++absentes; continue; }
+        QString source;
+        for(const auto& ext:QStringList{"png","jpg","jpeg","webp"}) {
+            auto candidate=QDir(dossier).filePath(QString::number(m.getId())+"."+ext);
+            if(QFileInfo::exists(candidate)) {source=candidate; break;}
+        }
+        if(source.isEmpty()) { ++absentes; continue; }
+        QImageReader lecteur(source); lecteur.setAutoTransform(true);
+        // Limite raisonnable contre les images accidentellement gigantesques.
+        const auto dimensions=lecteur.size();
+        if(!dimensions.isValid() || dimensions.width()>12000 || dimensions.height()>12000) { ++erreurs; continue; }
+        QImage image=lecteur.read();
+        if(image.isNull()) { ++erreurs; continue; }
+        if(image.width()>1600 || image.height()>2400) image=image.scaled(1600,2400,Qt::KeepAspectRatio,Qt::SmoothTransformation);
+        const auto destination=racine.filePath(relatif);
+        if(QFileInfo(source).canonicalFilePath()==QFileInfo(destination).canonicalFilePath()) { ++absentes; continue; }
+        if(!QDir().mkpath(QFileInfo(destination).absolutePath())) { ++erreurs; continue; }
+        const auto parent=QFileInfo(destination).absolutePath();
+        if(QDir(parent).canonicalPath()!=QDir(parent).absolutePath() || QFileInfo(destination).isSymLink()) { ++erreurs; continue; }
+        QSaveFile sortie(destination);
+        if(!sortie.open(QIODevice::WriteOnly) || !image.save(&sortie,"PNG") || !sortie.commit()) { ++erreurs; continue; }
+        ++ok;
+    }
+    actualiser();
+    QMessageBox::information(this,"Import des affiches",QString("Remplacées : %1\nInchangées : %2\nErreurs : %3\nLes images non fournies ou invalides n'ont pas été supprimées.").arg(ok).arg(absentes).arg(erreurs));
+}
+
+bool InterfaceGraphique::capturerDemonstration(const QString& dossier) {
+    QDir().mkpath(dossier);
+    if(bibliotheque.nombreMangas()!=100) return false;
+    resize(1280,820); changerDisposition(0); vuesCatalogue->setCurrentIndex(1);
+    int n=0; const int fps=10;
+    auto frame=[&]{
+        QApplication::processEvents();
+        QCoreApplication::sendPostedEvents(nullptr,QEvent::DeferredDelete);
+        QApplication::processEvents();
+        return grab().save(QDir(dossier).filePath(QString("frame-%1.jpg").arg(++n,4,10,QChar('0'))),"JPG",92);
+    };
+    auto hold=[&](double secondes){
+        for(int i=0;i<int(secondes*fps);++i) if(!frame())return false;
+        return true;
+    };
+    auto key=[&](int index){
+        QApplication::processEvents();
+        QCoreApplication::sendPostedEvents(nullptr,QEvent::DeferredDelete);
+        QApplication::processEvents();
+        return grab().save(QDir(dossier).filePath(QString("vue-%1.png").arg(index,2,10,QChar('0'))));
+    };
+    auto scroll=[&](QScrollBar* bar,int destination){
+        const int depart=bar->value();
+        for(int i=1;i<=10;++i){bar->setValue(depart+(destination-depart)*i/10);if(!frame())return false;}
+        return true;
+    };
+    defilement->verticalScrollBar()->setValue(0); recherche->clear(); top5=false; modePersonnages=false;
+    tri->setCurrentIndex(5);page=0; idSelection=13;actualiser();
+    if(!key(1)||!hold(3))return false;
+    if(galerie->count()<6)return false;
+    galerie->setCurrentRow(1);if(!hold(2))return false;
+    galerie->setCurrentRow(2);if(!hold(2))return false;
+    if(!scroll(galerie->horizontalScrollBar(),galerie->horizontalScrollBar()->maximum())||!hold(1)||!scroll(galerie->horizontalScrollBar(),0))return false;
+    recherche->setFocus();
+    for(const QChar c:QString("Komi")){recherche->setText(recherche->text()+c);if(!hold(.3))return false;}
+    if(resultats.empty()||!key(2)||!hold(2))return false;
+    recherche->clear();top5=true;actualiser();if(resultats.size()!=5||!key(3)||!hold(2.5))return false;
+    top5=false;modePersonnages=true;recherche->setText("Luffy");if(resultats.empty()||!key(4)||!hold(2))return false;
+    modePersonnages=false;recherche->setText("One Piece");onglets->setCurrentIndex(0);
+    if(!scroll(defilement->verticalScrollBar(),defilement->verticalScrollBar()->maximum())||!key(5)||!hold(2))return false;
+    onglets->setCurrentIndex(1);if(!key(6)||!hold(2))return false;
+    onglets->setCurrentIndex(2);if(!key(7)||!hold(2))return false;
+    recherche->clear();top5=false;modePersonnages=false;idSelection=13;actualiser();onglets->setCurrentIndex(0);
+    if(!scroll(defilement->verticalScrollBar(),0)||!hold(2))return false;
+    return true;
+}
+
