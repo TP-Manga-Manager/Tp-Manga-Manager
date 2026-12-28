@@ -4,7 +4,7 @@ La table `assets/sources_affiches.json` utilise les 100 identifiants MAL du cata
 
 ## État après contrôle des archives
 
-Les trois archives fournies contiennent 68 visuels pouvant être associés à leur titre. 32 affiches restent à compléter ; plusieurs autres fichiers ont été écartés car le titre représenté était différent ou le visuel était générique. Consultez [Etat_affiches.csv](Etat_affiches.csv), qui recense les 100 entrées. La saison ou l’édition exacte des affiches n’a pas été vérifiée.
+Les trois archives fournies contiennent 68 visuels pouvant être associés à leur titre. 32 affiches restent à compléter ; plusieurs autres fichiers ont été écartés car le titre représenté était différent ou le visuel était générique. Consultez [Etat_affiches.csv](Etat_affiches.csv), qui recense les 100 entrées. Quatre couvertures ont été remplacées par des visuels promotionnels retrouvés dans les fichiers transmis et identifiés par comparaison avec leurs références : Berserk, Grand Blue, March Comes in Like a Lion et Tokyo Revengers. Le fichier CSV distingue le type de visuel actuel, le type souhaité, l’état de vérification et les références de chaque titre. Les autres éditions et saisons restent à confirmer.
 
 ## Importer en une fois
 1. Ouvrir Manga Manager, sélectionner un manga, cliquer sur **Source de l’affiche** pour accéder aux pages de référence.
