@@ -46,7 +46,7 @@ Le catalogue de départ attribuait 119161 à deux titres. L’identifiant 144267
 
 Les 100 PNG numérotés par ID sont des compositions graphiques alternatives originales créées pour ce TP. Le titre, la palette et les motifs constituent une série graphique indépendante des illustrations d’éditeur. Chaque chemin trailer pointe vers un MP4 muet de 12 secondes, créé pour ce TP avec une couverture, un résumé français et des fondus. Ces présentations sur carton fixe ne sont pas des bandes-annonces commerciales. L’image et le MP4 de démonstration proviennent du dossier Etape7/assets du groupe. Le fichier demo.json reprend la première fiche fictive du jeu de tests. L’étape 7 du guide, pages 11 et 12, prévoit une couverture et une bande-annonce consultables avec repli, ainsi qu’une galerie facultative.
 
-## Tests et soutenance
+## Tests
 
 Après compilation, lancer avec Python 3 depuis Etape7
 
