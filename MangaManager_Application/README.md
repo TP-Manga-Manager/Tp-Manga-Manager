@@ -15,5 +15,3 @@ Windows 64 bits est nécessaire. Aucun logiciel de développement ni aucune comm
 - [Version Windows publiée (v1.1)](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/releases/tag/v1.1).
 - [Test de démarrage du ZIP extrait sur Windows](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52404606766).
 - [Code source de la version présentée](../MangaManagerFinal/).
-
-L'application est la version graphique existante du projet ; son code et son interface n'ont pas été modifiés pour la publication.
