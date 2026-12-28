@@ -1,12 +1,10 @@
 > **Interface actuelle :** galerie, fiche couverture + synopsis, 100 couvertures et 100 vidéos locales de présentation (20 s, HD, sans son), références et import par identifiant. Les médias fictifs de test restent séparés.
 
-# Manga Manager — version finale à valider sur Windows
+# Manga Manager — version finale
 
 Application C++17 / Qt 6 avec catalogue JSON, version console et graphique.
-Les versions antérieures sont conservées. Ce jalon rassemble les extensions
-du guide : profils, favoris, suivi, recommandations, statistiques, API/cache,
-musique de fond, galerie, thèmes et tests. Pas de nouvelle installation Qt
-si MSYS2 UCRT64 est déjà configuré.
+Ce jalon rassemble les extensions du guide : profils, favoris, suivi, recommandations, statistiques, API/cache,
+musique de fond, galerie, thèmes et tests.
 
 ## Installation et compilation
 
@@ -22,8 +20,7 @@ ctest --test-dir build --output-on-failure
 ./build/manga_graphique.exe
 ```
 
-Le catalogue `mangas.json` de 100 mangas est **déjà inclus**. Ne pas le
-remplacer par le catalogue fictif de démonstration. Le dossier de compilation
+Le catalogue de 100 mangas se trouve dans `mangas.json`. Les jeux de données fictifs se trouvent dans `tests/`. Le dossier de compilation
 est créé localement. Lancer le programme depuis ce dossier de sources pour
 résoudre les chemins relatifs des médias.
 
@@ -33,16 +30,11 @@ l'installation Qt 6 de la même chaîne UCRT64.
 
 ## Vérifications
 
-Les 12 étapes console et la console finale ont été compilées sur Linux
-avec GCC 14.2 (C++17). Les tests de sauvegarde, les six cas limites, les
-profils et les tests API/cache ont réussi. Sur Windows, les captures réelles
-fournies montrent le catalogue de 100 mangas et l'enrichissement hors ligne.
-L'import Internet n'a pas abouti durant le test utilisateur ; il ne constitue
-pas une validation du service distant. Le rendu graphique Qt et le son Windows
-n'ont pas été recompilés dans l'environnement Linux de cette dernière revue.
+Les 12 étapes console et la console finale ont été compilées sur Linux avec GCC 14.2 (C++17). Les tests de sauvegarde, les cas limites, les profils et les tests API/cache ont réussi lors de la revue historique. La compilation Windows et les trois tests C++ ont réussi le 28 décembre. Le démarrage de l'exécutable depuis le ZIP extrait, sans environnement de développement, est validé par [le test de publication](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52404606766).
 
-Voir [les résultats de la revue](docs/RESULTATS_TESTS.md) et la
-[instructions de démonstration](../README.md#documentation-et-démonstration).
+Limites : le test de lecture du fichier vidéo Naruto sous Qt/Linux a échoué lors de [cette exécution](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52359516841). La lecture sur un poste Windows reste à vérifier. L'import Internet dépend de la connexion et n'a pas été validé lors du test utilisateur précédent.
+
+Voir [les résultats de tests](docs/RESULTATS_TESTS.md) et les [instructions de démonstration](../README.md#documentation-et-démonstration).
 
 ### 1. Galerie et ambiance
 
@@ -73,8 +65,7 @@ Lancer l'import. Le bilan doit signaler une fiche lue du cache et des
 champs manquants enrichis. Cliquer **Oui** à la confirmation.
 Aurore doit avoir 30 chapitres, Auteur fictif et Genres Aventure, Mystere.
 Le fichier de cache de test est fictif et n'est pas un résultat réel de Jikan.
-Relancer le même catalogue de test. Vérifier la sauvegarde. L'original n'a
-pas été touché. Ne pas utiliser ces deux IDs fictifs en mode en ligne.
+Relancer le même catalogue de test et vérifier la sauvegarde. Ne pas utiliser les IDs fictifs en mode en ligne.
 
 ### 3. Import en ligne (sur copie du vrai catalogue)
 
@@ -119,7 +110,7 @@ par JsonManager (transaction, .bak). Le cache n'est pas le catalogue.
 - Le catalogue réel de 100 mangas est inclus.
 - Garder les données personnelles de profils hors Git (le .gitignore exclut
   profils et fichiers de test de travail, caches et compilations).
-- Les anciennes vidéos ont été retirées de la liste actuelle; une seule démonstration sera publiée à partir des couvertures disponibles. Les tests Qt peuvent être reproduits sur Windows.
+- [Présentation et démonstration](../README.md#documentation-et-démonstration). Les tests Qt peuvent être reproduits sur Windows.
 - Pour vérifier la version console :
     cmake --build build --target manga_etape12 -j2
     python tests/test_etape12.py build/manga_etape12.exe
@@ -160,7 +151,6 @@ par JsonManager (transaction, .bak). Le cache n'est pas le catalogue.
 - Vignettes graphiques : formes géométriques et texte générés dans Qt.
 - Aucun fichier commercial téléchargé. Ajouter uniquement vos ressources
   personnelles ou autorisées.
-
 
 ## Correction des personnages
 Voir [le guide d’import des portraits et de documentation des données](docs/GUIDE_PERSONNAGES.md).
