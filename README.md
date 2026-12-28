@@ -2,6 +2,18 @@
 
 Application de gestion d'un catalogue de 100 mangas, développée progressivement en C++17. Le projet comprend les douze étapes du TP et une extension graphique Qt 6. Le catalogue réel est inclus dans chaque jalon ; les petits catalogues fictifs servent uniquement à tester les fonctionnalités.
 
+## Télécharger et lancer l'application Windows
+
+**[⬇ Télécharger Manga Manager — application portable (ZIP)](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/releases/download/v1.1/MangaManager_Application.zip)**
+
+1. Télécharger le fichier ZIP.
+2. Faire un clic droit sur le ZIP et choisir **Extraire tout**.
+3. Dans le dossier extrait, double-cliquer sur **`Lancer_ApplicationMangaManager_app.bat`**.
+
+Prérequis : Windows 64 bits et suffisamment d'espace libre pour l'extraction. Aucune installation de VS Code, de Qt ou de compilateur n'est nécessaire. Conserver le dossier `assets`, le catalogue et les DLL à côté de l'exécutable. Ne pas lancer directement depuis le ZIP.
+
+[Version publiée](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/releases/tag/v1.1) · [Vérification du démarrage sous Windows](https://github.com/TP-Manga-Manager/Tp-Manga-Manager/actions/runs/52404606766)
+
 ## Parcours du projet
 
 | Étape | Fonctionnalité | Dossier |
@@ -42,7 +54,7 @@ La galerie horizontale conserve la présentation bleu nuit et violet, avec des a
 
 **État des médias :** 100/100 couvertures et 100/100 vidéos de présentation pour chacune des trois versions graphiques. Chaque vidéo est un MP4 silencieux de 20 secondes à partir des données du catalogue : couverture, titre, auteur, note, genres et synopsis complet. Ce ne sont pas des bandes-annonces officielles. Les médias fictifs utilisés par les tests restent présents. Voir [le relevé des titres](MangaManagerFinal/docs/Etat_affiches.csv). Les références existantes ne prouvent pas les droits d’usage des images ; vérifier les autorisations avant publication. Les étapes 1 à 8 conservent leur contenu précédent. Les étapes 9 à 12 partagent les nouvelles fiches de personnages et leurs portraits avec les extensions.
 
-## Exécuter la version finale (Windows)
+## Compiler la version finale depuis les sources (facultatif)
 
 Prérequis : MSYS2 UCRT64, GCC compatible C++17, CMake ≥ 3.15, Ninja, Qt ≥ 6.2 avec Widgets, Multimedia, MultimediaWidgets et Network ; Python 3 pour les tests facultatifs. Utiliser le terminal UCRT64.
 
