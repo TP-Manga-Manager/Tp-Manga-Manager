@@ -1,0 +1,7 @@
+1. Fichier absent : OK
+2. JSON invalide : OK
+3. Valeurs null : OK
+4. Score absent : OK
+5. ID dupliqué : OK
+6. Chemins médias inexistants, catalogue inchangé : OK
+6 cas limites du guide : OK

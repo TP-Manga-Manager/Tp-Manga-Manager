@@ -11,11 +11,11 @@
           "abilities": [
             "Combat à l’épée"
           ],
-          "age": null,
+          "age": 24,
           "description": "Mercenaire qui manie une épée démesurée.",
-          "height": null,
+          "height": 204,
           "id": 1,
-          "image": null,
+          "image": "assets/images/personnages/2_1.png",
           "name": "Guts",
           "role": "Protagoniste"
         },
@@ -23,13 +23,13 @@
           "id": 2,
           "name": "Casca",
           "role": "Commandante",
-          "age": null,
-          "height": null,
+          "age": 24,
+          "height": 165,
           "description": "Guerrière de la troupe du Faucon.",
           "abilities": [
             "Escrime"
           ],
-          "image": null
+          "image": "assets/images/personnages/2_2.png"
         }
       ],
       "date": "1989",
@@ -65,13 +65,13 @@
           "id": 1,
           "name": "Johnny Joestar",
           "role": "Personnage principal",
-          "age": null,
+          "age": 19,
           "height": null,
           "description": "Ancien jockey engagé dans une course à travers les États-Unis.",
           "abilities": [
             "Équitation"
           ],
-          "image": null
+          "image": "assets/images/personnages/1706_1.png"
         }
       ],
       "date": "2004",
@@ -112,7 +112,7 @@
           "abilities": [
             "Escrime"
           ],
-          "image": null
+          "image": "assets/images/personnages/656_1.png"
         }
       ],
       "date": "1998",
@@ -147,25 +147,25 @@
           "id": 1,
           "name": "Monkey D. Luffy",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 19,
+          "height": 174,
           "description": "Capitaine du Chapeau de paille, il rêve de devenir roi des pirates.",
           "abilities": [
             "Élasticité"
           ],
-          "image": null
+          "image": "assets/images/personnages/13_1.png"
         },
         {
           "id": 2,
           "name": "Roronoa Zoro",
           "role": "Épéiste",
-          "age": null,
-          "height": null,
+          "age": 21,
+          "height": 181,
           "description": "Il accompagne Luffy et rêve de devenir le meilleur sabreur du monde.",
           "abilities": [
             "Combat à trois sabres"
           ],
-          "image": null
+          "image": "assets/images/personnages/13_2.png"
         }
       ],
       "date": "1997",
@@ -200,13 +200,13 @@
           "id": 1,
           "name": "Kenzo Tenma",
           "role": "Personnage principal",
-          "age": null,
+          "age": 28,
           "height": null,
           "description": "Neurochirurgien qui tente de retrouver un ancien patient.",
           "abilities": [
             "Neurochirurgie"
           ],
-          "image": null
+          "image": "assets/images/personnages/1_1.png"
         }
       ],
       "date": "1994",
@@ -242,12 +242,12 @@
           "name": "Hanamichi Sakuragi",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 189.2,
           "description": "Débutant au basket, il rejoint l’équipe de Shōhoku.",
           "abilities": [
             "Rebond"
           ],
-          "image": null
+          "image": "assets/images/personnages/51_1.png"
         }
       ],
       "date": "1990",
@@ -282,13 +282,13 @@
           "id": 1,
           "name": "Thorfinn",
           "role": "Personnage principal",
-          "age": null,
+          "age": 6,
           "height": null,
           "description": "Jeune guerrier islandais marqué par la perte de son père.",
           "abilities": [
             "Combat aux dagues"
           ],
-          "image": null
+          "image": "assets/images/personnages/642_1.png"
         }
       ],
       "date": "2005",
@@ -323,25 +323,25 @@
           "id": 1,
           "name": "Edward Elric",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 149,
           "description": "Alchimiste parti à la recherche de la pierre philosophale avec son frère.",
           "abilities": [
             "Alchimie"
           ],
-          "image": null
+          "image": "assets/images/personnages/25_1.png"
         },
         {
           "id": 2,
           "name": "Alphonse Elric",
           "role": "Frère d’Edward",
-          "age": null,
+          "age": 14,
           "height": null,
           "description": "Son âme est liée à une armure.",
           "abilities": [
             "Alchimie"
           ],
-          "image": null
+          "image": "assets/images/personnages/25_2.png"
         }
       ],
       "date": "2001",
@@ -381,7 +381,7 @@
           "height": null,
           "description": "Garçon dont on suit le passage de l’enfance à la vie adulte.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/4632_1.png"
         }
       ],
       "date": "2007",
@@ -422,7 +422,7 @@
           "abilities": [
             "Plongée"
           ],
-          "image": null
+          "image": "assets/images/personnages/70345_1.png"
         }
       ],
       "date": "2014",
@@ -463,7 +463,7 @@
           "abilities": [
             "Maniement de l’épée"
           ],
-          "image": null
+          "image": "assets/images/personnages/16765_1.png"
         }
       ],
       "date": "2006",
@@ -504,7 +504,7 @@
           "abilities": [
             "Guitare"
           ],
-          "image": null
+          "image": "assets/images/personnages/3_1.png"
         }
       ],
       "date": "1999",
@@ -539,13 +539,13 @@
           "id": 1,
           "name": "Eikichi Onizuka",
           "role": "Personnage principal",
-          "age": null,
+          "age": 22,
           "height": null,
           "description": "Ancien motard qui devient professeur.",
           "abilities": [
             "Arts martiaux"
           ],
-          "image": null
+          "image": "assets/images/personnages/336_1.png"
         }
       ],
       "date": "1997",
@@ -586,7 +586,7 @@
           "abilities": [
             "Basket-ball"
           ],
-          "image": null
+          "image": "assets/images/personnages/657_1.png"
         }
       ],
       "date": "1999",
@@ -621,13 +621,13 @@
           "id": 1,
           "name": "Rei Kiriyama",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 170,
           "description": "Joueur professionnel de shōgi encore lycéen.",
           "abilities": [
             "Shōgi"
           ],
-          "image": null
+          "image": "assets/images/personnages/1224_1.png"
         }
       ],
       "date": "2007",
@@ -662,11 +662,11 @@
           "id": 1,
           "name": "Yotsuba Koiwai",
           "role": "Personnage principal",
-          "age": null,
+          "age": 5,
           "height": null,
           "description": "Petite fille curieuse qui explore son nouveau quartier.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/104_1.png"
         }
       ],
       "date": "2003",
@@ -708,7 +708,7 @@
           "abilities": [
             "Boxe"
           ],
-          "image": null
+          "image": "assets/images/personnages/1474_1.png"
         }
       ],
       "date": "1968",
@@ -748,7 +748,7 @@
           "height": null,
           "description": "Gemme fragile chargée de préparer une encyclopédie.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/44489_1.png"
         }
       ],
       "date": "2012",
@@ -789,7 +789,7 @@
           "abilities": [
             "Pâtisserie"
           ],
-          "image": null
+          "image": "assets/images/personnages/144267_1.png"
         }
       ],
       "date": "2021",
@@ -824,13 +824,13 @@
           "id": 1,
           "name": "Yuji Itadori",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 173,
           "description": "Lycéen entraîné dans le monde des exorcistes.",
           "abilities": [
             "Combat rapproché"
           ],
-          "image": null
+          "image": "assets/images/personnages/113138_1.png"
         }
       ],
       "date": "2018",
@@ -865,13 +865,13 @@
           "id": 1,
           "name": "Denji",
           "role": "Personnage principal",
-          "age": null,
+          "age": 16,
           "height": null,
           "description": "Chasseur de démons lié à Pochita.",
           "abilities": [
             "Transformation"
           ],
-          "image": null
+          "image": "assets/images/personnages/116778_1.png"
         }
       ],
       "date": "2018",
@@ -913,7 +913,7 @@
           "abilities": [
             "Magie"
           ],
-          "image": null
+          "image": "assets/images/personnages/126287_1.png"
         }
       ],
       "date": "2020",
@@ -948,13 +948,13 @@
           "id": 1,
           "name": "Kaguya Shinomiya",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 158,
           "description": "Vice-présidente du conseil des élèves qui dissimule ses sentiments.",
           "abilities": [
             "Stratégie"
           ],
-          "image": null
+          "image": "assets/images/personnages/90125_1.png"
         }
       ],
       "date": "2015",
@@ -994,7 +994,7 @@
           "height": null,
           "description": "Jeune homme qui rêve de découvrir le monde au-delà des murs.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/23390_1.png"
         }
       ],
       "date": "2009",
@@ -1029,13 +1029,13 @@
           "id": 1,
           "name": "Light Yagami",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 179,
           "description": "Lycéen qui découvre un carnet aux pouvoirs mortels.",
           "abilities": [
             "Déduction"
           ],
-          "image": null
+          "image": "assets/images/personnages/21_1.png"
         }
       ],
       "date": "2003",
@@ -1068,13 +1068,13 @@
           "id": 1,
           "name": "Gon Freecss",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 12,
+          "height": 154,
           "description": "Garçon parti sur les traces de son père pour devenir Hunter.",
           "abilities": [
             "Pistage"
           ],
-          "image": null
+          "image": "assets/images/personnages/26_1.png"
         }
       ],
       "date": "1998",
@@ -1109,13 +1109,13 @@
           "id": 1,
           "name": "Saitama",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 25,
+          "height": 175,
           "description": "Héros qui cherche un adversaire à sa mesure.",
           "abilities": [
             "Force physique"
           ],
-          "image": null
+          "image": "assets/images/personnages/44347_1.png"
         }
       ],
       "date": "2012",
@@ -1150,11 +1150,11 @@
           "id": 1,
           "name": "Ken Kaneki",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 18,
+          "height": 169,
           "description": "Étudiant dont la vie bascule après une rencontre avec une goule.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/33327_1.png"
         }
       ],
       "date": "2011",
@@ -1189,13 +1189,13 @@
           "id": 1,
           "name": "Shoyo Hinata",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 16,
+          "height": 162.8,
           "description": "Volleyeur qui mise sur sa détente malgré sa petite taille.",
           "abilities": [
             "Saut"
           ],
-          "image": null
+          "image": "assets/images/personnages/35243_1.png"
         }
       ],
       "date": "2012",
@@ -1228,25 +1228,25 @@
           "id": 1,
           "name": "Naruto Uzumaki",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 12,
+          "height": 145.3,
           "description": "Ninja de Konoha qui souhaite devenir Hokage.",
           "abilities": [
             "Multiclonage"
           ],
-          "image": null
+          "image": "assets/images/personnages/11_1.png"
         },
         {
           "id": 2,
           "name": "Sasuke Uchiha",
           "role": "Rival",
-          "age": null,
-          "height": null,
+          "age": 12,
+          "height": 150.8,
           "description": "Ninja de Konoha membre de l’équipe 7.",
           "abilities": [
             "Sharingan"
           ],
-          "image": null
+          "image": "assets/images/personnages/11_2.png"
         }
       ],
       "date": "1999",
@@ -1282,12 +1282,12 @@
           "name": "Ichigo Kurosaki",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 181,
           "description": "Lycéen capable de voir les esprits.",
           "abilities": [
             "Combat au sabre"
           ],
-          "image": null
+          "image": "assets/images/personnages/12_1.png"
         }
       ],
       "date": "2001",
@@ -1328,7 +1328,7 @@
           "abilities": [
             "Arts martiaux"
           ],
-          "image": null
+          "image": "assets/images/personnages/42_1.png"
         }
       ],
       "date": "1984",
@@ -1364,12 +1364,12 @@
           "name": "Izuku Midoriya",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 166,
           "description": "Élève qui rêve de suivre les traces de son héros All Might.",
           "abilities": [
             "Analyse des adversaires"
           ],
-          "image": null
+          "image": "assets/images/personnages/75989_1.png"
         }
       ],
       "date": "2014",
@@ -1404,13 +1404,13 @@
           "id": 1,
           "name": "Tanjiro Kamado",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 165,
           "description": "Jeune pourfendeur de démons qui cherche à sauver sa sœur.",
           "abilities": [
             "Odorat"
           ],
-          "image": null
+          "image": "assets/images/personnages/96792_1.png"
         }
       ],
       "date": "2016",
@@ -1445,13 +1445,13 @@
           "id": 1,
           "name": "Asta",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 155,
           "description": "Aspirant chevalier-mage né sans pouvoir magique.",
           "abilities": [
             "Anti-magie"
           ],
-          "image": null
+          "image": "assets/images/personnages/86337_1.png"
         }
       ],
       "date": "2015",
@@ -1486,13 +1486,13 @@
           "id": 1,
           "name": "Takemichi Hanagaki",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 14,
+          "height": 165,
           "description": "Jeune adulte qui retourne dans le passé pour sauver une amie.",
           "abilities": [
             "Voyage temporel"
           ],
-          "image": null
+          "image": "assets/images/personnages/100448_1.png"
         }
       ],
       "date": "2017",
@@ -1527,13 +1527,13 @@
           "id": 1,
           "name": "Emma",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 11,
+          "height": 145,
           "description": "Orpheline qui organise la fuite des enfants de sa maison.",
           "abilities": [
             "Agilité"
           ],
-          "image": null
+          "image": "assets/images/personnages/100128_1.png"
         }
       ],
       "date": "2016",
@@ -1569,12 +1569,12 @@
           "name": "Senku Ishigami",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 171,
           "description": "Scientifique qui cherche à reconstruire la civilisation.",
           "abilities": [
             "Chimie"
           ],
-          "image": null
+          "image": "assets/images/personnages/103897_1.png"
         }
       ],
       "date": "2017",
@@ -1610,12 +1610,12 @@
           "name": "Loid Forger",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 187,
           "description": "Espion qui se crée une famille pour sa mission.",
           "abilities": [
             "Déguisement"
           ],
-          "image": null
+          "image": "assets/images/personnages/119161_1.png"
         }
       ],
       "date": "2019",
@@ -1651,12 +1651,12 @@
           "name": "Aqua Hoshino",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 172,
           "description": "Fils d’une idole, il enquête sur le milieu du spectacle.",
           "abilities": [
             "Jeu d’acteur"
           ],
-          "image": null
+          "image": "assets/images/personnages/126479_1.png"
         }
       ],
       "date": "2020",
@@ -1697,7 +1697,7 @@
           "abilities": [
             "Télékinésie"
           ],
-          "image": null
+          "image": "assets/images/personnages/135496_1.png"
         }
       ],
       "date": "2021",
@@ -1733,13 +1733,13 @@
           "id": 1,
           "name": "Kafka Hibino",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 32,
+          "height": 181,
           "description": "Employé chargé de nettoyer les restes de monstres, il souhaite intégrer les forces de défense.",
           "abilities": [
             "Transformation"
           ],
-          "image": null
+          "image": "assets/images/personnages/124719_1.png"
         }
       ],
       "date": "2020",
@@ -1774,13 +1774,13 @@
           "id": 1,
           "name": "Yoichi Isagi",
           "role": "Personnage principal",
-          "age": null,
+          "age": 16,
           "height": null,
           "description": "Attaquant qui cherche sa place dans un programme de sélection.",
           "abilities": [
             "Vision du jeu"
           ],
-          "image": null
+          "image": "assets/images/personnages/114745_1.png"
         }
       ],
       "date": "2018",
@@ -1819,7 +1819,7 @@
           "height": null,
           "description": "Chasseur qui découvre un système lui permettant de progresser.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/121496_1.png"
         }
       ],
       "date": "2018",
@@ -1853,12 +1853,12 @@
           "name": "Haruka Sakura",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 169,
           "description": "Lycéen qui arrive à Fûrin avec l’ambition de devenir le plus fort.",
           "abilities": [
             "Combat rapproché"
           ],
-          "image": null
+          "image": "assets/images/personnages/117195_1.png"
         }
       ],
       "date": "2021",
@@ -1893,13 +1893,13 @@
           "id": 1,
           "name": "Taro Sakamoto",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 27,
+          "height": 188,
           "description": "Ancien tueur à gages devenu épicier.",
           "abilities": [
             "Improvisation"
           ],
-          "image": null
+          "image": "assets/images/personnages/128595_1.png"
         }
       ],
       "date": "2020",
@@ -1932,13 +1932,13 @@
           "id": 1,
           "name": "Rudo",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 163,
           "description": "Garçon qui redonne de la valeur aux objets jetés.",
           "abilities": [
             "Réparation"
           ],
-          "image": null
+          "image": "assets/images/personnages/131586_1.png"
         }
       ],
       "date": "2022",
@@ -1971,13 +1971,13 @@
           "id": 1,
           "name": "Chihiro Rokuhira",
           "role": "Personnage principal",
-          "age": null,
+          "age": 18,
           "height": null,
           "description": "Fils d’un forgeron lancé sur la piste de sabres enchantés.",
           "abilities": [
             "Escrime"
           ],
-          "image": null
+          "image": "assets/images/personnages/162479_1.png"
         }
       ],
       "date": "2023",
@@ -2014,12 +2014,12 @@
           "name": "Ippo Makunouchi",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 164,
           "description": "Jeune boxeur qui aide sa famille dans une entreprise de pêche.",
           "abilities": [
             "Boxe"
           ],
-          "image": null
+          "image": "assets/images/personnages/7_1.png"
         }
       ],
       "date": "1989",
@@ -2060,7 +2060,7 @@
           "abilities": [
             "Chant"
           ],
-          "image": null
+          "image": "assets/images/personnages/145_1.png"
         }
       ],
       "date": "1999",
@@ -2099,7 +2099,7 @@
           "abilities": [
             "Chant"
           ],
-          "image": null
+          "image": "assets/images/personnages/10_1.png"
         }
       ],
       "date": "2000",
@@ -2134,11 +2134,11 @@
           "id": 1,
           "name": "Tohru Honda",
           "role": "Personnage principal",
-          "age": null,
+          "age": 16,
           "height": null,
           "description": "Lycéenne accueillie par la famille Sôma.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/102_1.png"
         }
       ],
       "date": "1998",
@@ -2171,13 +2171,13 @@
           "id": 1,
           "name": "Shotaro Kaneda",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 16,
+          "height": 168,
           "description": "Chef d’une bande de motards de Néo-Tokyo.",
           "abilities": [
             "Moto"
           ],
-          "image": null
+          "image": "assets/images/personnages/142_1.png"
         }
       ],
       "date": "1982",
@@ -2217,7 +2217,7 @@
           "height": null,
           "description": "Lycéen dont la main droite abrite un parasite.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/401_1.png"
         }
       ],
       "date": "1988",
@@ -2258,7 +2258,7 @@
           "abilities": [
             "Collecte de débris orbitaux"
           ],
-          "image": null
+          "image": "assets/images/personnages/481_1.png"
         }
       ],
       "date": "1999",
@@ -2294,13 +2294,13 @@
           "id": 1,
           "name": "Yona",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 16,
+          "height": 157,
           "description": "Princesse en fuite qui apprend à se défendre.",
           "abilities": [
             "Tir à l’arc"
           ],
-          "image": null
+          "image": "assets/images/personnages/664_1.png"
         }
       ],
       "date": "2009",
@@ -2335,11 +2335,11 @@
           "id": 1,
           "name": "Futaba Yoshioka",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 160,
           "description": "Lycéenne qui retrouve un garçon connu au collège.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/24294_1.png"
         }
       ],
       "date": "2011",
@@ -2374,11 +2374,11 @@
           "id": 1,
           "name": "Misaki Ayuzawa",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 16,
+          "height": 165,
           "description": "Présidente du conseil des élèves qui travaille en secret dans un café.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/2921_1.png"
         }
       ],
       "date": "2005",
@@ -2418,7 +2418,7 @@
           "height": null,
           "description": "Lycéenne timide qui cherche à se rapprocher de ses camarades.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/3649_1.png"
         }
       ],
       "date": "2005",
@@ -2460,7 +2460,7 @@
           "abilities": [
             "Escalade"
           ],
-          "image": null
+          "image": "assets/images/personnages/1303_1.png"
         }
       ],
       "date": "2007",
@@ -2499,7 +2499,7 @@
           "height": null,
           "description": "Collégien isolé qui doit faire face aux conséquences de ses actes.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/9115_1.png"
         }
       ],
       "date": "2007",
@@ -2540,7 +2540,7 @@
           "abilities": [
             "Observation des mushi"
           ],
-          "image": null
+          "image": "assets/images/personnages/418_1.png"
         }
       ],
       "date": "1999",
@@ -2582,7 +2582,7 @@
           "abilities": [
             "Service en salle"
           ],
-          "image": null
+          "image": "assets/images/personnages/4_1.png"
         }
       ],
       "date": "1994",
@@ -2623,7 +2623,7 @@
           "abilities": [
             "Combat à l’épée"
           ],
-          "image": null
+          "image": "assets/images/personnages/60_1.png"
         }
       ],
       "date": "2001",
@@ -2656,11 +2656,11 @@
           "id": 1,
           "name": "Koyomi Araragi",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 165,
           "description": "Lycéen qui aide des personnes confrontées à des phénomènes étranges.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/14893_1.png"
         }
       ],
       "date": "2006",
@@ -2695,13 +2695,13 @@
           "id": 1,
           "name": "Gintoki Sakata",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 27,
+          "height": 177,
           "description": "Samouraï qui accepte toutes sortes de petits travaux.",
           "abilities": [
             "Escrime"
           ],
-          "image": null
+          "image": "assets/images/personnages/28_1.png"
         }
       ],
       "date": "2003",
@@ -2738,12 +2738,12 @@
           "name": "Kenshin Himura",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 158,
           "description": "Sabreur errant qui a fait le vœu de ne plus tuer.",
           "abilities": [
             "Escrime"
           ],
-          "image": null
+          "image": "assets/images/personnages/44_1.png"
         }
       ],
       "date": "1994",
@@ -2778,13 +2778,13 @@
           "id": 1,
           "name": "Yusuke Urameshi",
           "role": "Personnage principal",
-          "age": null,
+          "age": 14,
           "height": null,
           "description": "Adolescent chargé d’enquêter pour le monde des esprits.",
           "abilities": [
             "Combat rapproché"
           ],
-          "image": null
+          "image": "assets/images/personnages/53_1.png"
         }
       ],
       "date": "1990",
@@ -2819,13 +2819,13 @@
           "id": 1,
           "name": "Kagome Higurashi",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 157.5,
           "description": "Collégienne qui voyage entre son époque et le Japon féodal.",
           "abilities": [
             "Tir à l’arc"
           ],
-          "image": null
+          "image": "assets/images/personnages/988_1.png"
         }
       ],
       "date": "1996",
@@ -2860,13 +2860,13 @@
           "id": 1,
           "name": "Lucy Heartfilia",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 165,
           "description": "Magicienne qui rejoint la guilde Fairy Tail.",
           "abilities": [
             "Invocation d’esprits"
           ],
-          "image": null
+          "image": "assets/images/personnages/74_1.png"
         }
       ],
       "date": "2006",
@@ -2901,11 +2901,11 @@
           "id": 1,
           "name": "Kei Kurono",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 168,
           "description": "Lycéen entraîné dans des missions imposées par une sphère noire.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/442_1.png"
         }
       ],
       "date": "2000",
@@ -2946,7 +2946,7 @@
           "abilities": [
             "Dessin"
           ],
-          "image": null
+          "image": "assets/images/personnages/6444_1.png"
         }
       ],
       "date": "2008",
@@ -2987,7 +2987,7 @@
           "abilities": [
             "Combat au sabre"
           ],
-          "image": null
+          "image": "assets/images/personnages/11592_1.png"
         }
       ],
       "date": "2010",
@@ -3020,11 +3020,11 @@
           "id": 1,
           "name": "Arata Kaizaki",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 27,
+          "height": 176,
           "description": "Jeune adulte qui accepte de revivre une année au lycée.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/55215_1.png"
         }
       ],
       "date": "2013",
@@ -3065,7 +3065,7 @@
           "abilities": [
             "Langue des signes"
           ],
-          "image": null
+          "image": "assets/images/personnages/56805_1.png"
         }
       ],
       "date": "2013",
@@ -3105,7 +3105,7 @@
           "height": null,
           "description": "Jeune homme qui décide de vendre une partie de son espérance de vie.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/98720_1.png"
         }
       ],
       "date": "2016",
@@ -3142,12 +3142,12 @@
           "name": "Laios Touden",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 185,
           "description": "Chef d’un groupe d’aventuriers qui explore un donjon pour sauver sa sœur.",
           "abilities": [
             "Connaissance des monstres"
           ],
-          "image": null
+          "image": "assets/images/personnages/78523_1.png"
         }
       ],
       "date": "2014",
@@ -3182,13 +3182,13 @@
           "id": 1,
           "name": "Riko",
           "role": "Personnage principal",
-          "age": null,
+          "age": 12,
           "height": null,
           "description": "Apprentie exploratrice qui descend dans le gouffre sur les traces de sa mère.",
           "abilities": [
             "Exploration"
           ],
-          "image": null
+          "image": "assets/images/personnages/85135_1.png"
         }
       ],
       "date": "2012",
@@ -3230,7 +3230,7 @@
           "abilities": [
             "Dessin"
           ],
-          "image": null
+          "image": "assets/images/personnages/91941_1.png"
         }
       ],
       "date": "2016",
@@ -3265,13 +3265,13 @@
           "id": 1,
           "name": "Legoshi",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 185,
           "description": "Loup gris qui travaille dans les coulisses du club de théâtre.",
           "abilities": [
             "Éclairage scénique"
           ],
-          "image": null
+          "image": "assets/images/personnages/104565_1.png"
         }
       ],
       "date": "2016",
@@ -3312,7 +3312,7 @@
           "abilities": [
             "Survie"
           ],
-          "image": null
+          "image": "assets/images/personnages/99007_1.png"
         }
       ],
       "date": "2014",
@@ -3348,12 +3348,12 @@
           "name": "Yatora Yaguchi",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 173,
           "description": "Lycéen qui prépare le concours d’entrée d’une école d’art.",
           "abilities": [
             "Peinture"
           ],
-          "image": null
+          "image": "assets/images/personnages/114793_1.png"
         }
       ],
       "date": "2017",
@@ -3392,7 +3392,7 @@
           "abilities": [
             "Guitare"
           ],
-          "image": null
+          "image": "assets/images/personnages/107237_1.png"
         }
       ],
       "date": "2007",
@@ -3432,7 +3432,7 @@
           "height": null,
           "description": "Lycéenne qui souhaite se faire cent amis malgré ses difficultés à communiquer.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/100664_1.png"
         }
       ],
       "date": "2016",
@@ -3474,7 +3474,7 @@
           "abilities": [
             "Judo"
           ],
-          "image": null
+          "image": "assets/images/personnages/106625_1.png"
         }
       ],
       "date": "2017",
@@ -3509,13 +3509,13 @@
           "id": 1,
           "name": "Wakana Gojo",
           "role": "Personnage principal",
-          "age": null,
+          "age": 15,
           "height": null,
           "description": "Apprenti artisan de poupées qui découvre le cosplay.",
           "abilities": [
             "Couture"
           ],
-          "image": null
+          "image": "assets/images/personnages/112268_1.png"
         }
       ],
       "date": "2018",
@@ -3552,7 +3552,7 @@
           "height": null,
           "description": "Lycéenne qui s’occupe de son petit frère après les cours.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/103851_1.png"
         }
       ],
       "date": "2011",
@@ -3589,12 +3589,12 @@
           "name": "Narumi Momose",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 154,
           "description": "Employée de bureau qui préfère garder ses loisirs secrets.",
           "abilities": [
             "Dessin"
           ],
-          "image": null
+          "image": "assets/images/personnages/89357_1.png"
         }
       ],
       "date": "2014",
@@ -3635,7 +3635,7 @@
           "abilities": [
             "Maniement de la faux"
           ],
-          "image": null
+          "image": "assets/images/personnages/908_1.png"
         }
       ],
       "date": "2004",
@@ -3671,13 +3671,13 @@
           "id": 1,
           "name": "Shinra Kusakabe",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 17,
+          "height": 173,
           "description": "Pompier de la huitième brigade spéciale.",
           "abilities": [
             "Propulsion par les pieds"
           ],
-          "image": null
+          "image": "assets/images/personnages/91154_1.png"
         }
       ],
       "date": "2015",
@@ -3713,12 +3713,12 @@
           "name": "Mash Burnedead",
           "role": "Personnage principal",
           "age": null,
-          "height": null,
+          "height": 171,
           "description": "Garçon sans magie qui entre dans une école de magie.",
           "abilities": [
             "Force physique"
           ],
-          "image": null
+          "image": "assets/images/personnages/110737_1.png"
         }
       ],
       "date": "2020",
@@ -3753,13 +3753,13 @@
           "id": 1,
           "name": "Fuko Izumo",
           "role": "Personnage principal",
-          "age": null,
+          "age": 18,
           "height": null,
           "description": "Jeune femme dont le contact porte malheur.",
           "abilities": [
             "Malchance"
           ],
-          "image": null
+          "image": "assets/images/personnages/127907_1.png"
         }
       ],
       "date": "2020",
@@ -3801,7 +3801,7 @@
           "abilities": [
             "Ninjutsu"
           ],
-          "image": null
+          "image": "assets/images/personnages/108556_1.png"
         }
       ],
       "date": "2018",
@@ -3843,7 +3843,7 @@
           "abilities": [
             "Stratégie"
           ],
-          "image": null
+          "image": "assets/images/personnages/115710_1.png"
         }
       ],
       "date": "2017",
@@ -3876,13 +3876,13 @@
           "id": 1,
           "name": "Ohma Tokita",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 28,
+          "height": 182,
           "description": "Combattant qui participe aux affrontements entre entreprises.",
           "abilities": [
             "Arts martiaux"
           ],
-          "image": null
+          "image": "assets/images/personnages/104493_1.png"
         }
       ],
       "date": "2012",
@@ -3923,7 +3923,7 @@
           "abilities": [
             "Arts martiaux"
           ],
-          "image": null
+          "image": "assets/images/personnages/24692_1.png"
         }
       ],
       "date": "1991",
@@ -3956,13 +3956,13 @@
           "id": 1,
           "name": "Allen Walker",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 15,
+          "height": 168,
           "description": "Exorciste qui combat les Akuma.",
           "abilities": [
             "Exorcisme"
           ],
-          "image": null
+          "image": "assets/images/personnages/1155_1.png"
         }
       ],
       "date": "2004",
@@ -3997,11 +3997,11 @@
           "id": 1,
           "name": "Tsunayoshi Sawada",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 13,
+          "height": 157,
           "description": "Collégien choisi comme héritier de la famille Vongola.",
           "abilities": [],
-          "image": null
+          "image": "assets/images/personnages/175_1.png"
         }
       ],
       "date": "2004",
@@ -4036,13 +4036,13 @@
           "id": 1,
           "name": "Aladin",
           "role": "Personnage principal",
-          "age": null,
-          "height": null,
+          "age": 10,
+          "height": 130,
           "description": "Jeune voyageur accompagné d’un djinn.",
           "abilities": [
             "Magie"
           ],
-          "image": null
+          "image": "assets/images/personnages/14790_1.png"
         }
       ],
       "date": "2009",
@@ -4083,7 +4083,7 @@
           "abilities": [
             "Vitesse"
           ],
-          "image": null
+          "image": "assets/images/personnages/39883_1.png"
         }
       ],
       "date": "2012",

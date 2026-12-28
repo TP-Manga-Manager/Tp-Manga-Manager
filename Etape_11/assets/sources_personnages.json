@@ -1,0 +1,525 @@
+{
+  "1706_1": {
+    "nom": "Johnny Joestar",
+    "age": 19,
+    "taille_cm": null,
+    "repere": "Profil de Steel Ball Run",
+    "source": "https://anilist.co/character/19492",
+    "type_source": "secondaire"
+  },
+  "13_1": {
+    "nom": "Monkey D. Luffy",
+    "age": 19,
+    "taille_cm": 174,
+    "repere": "Après les deux années d’ellipse",
+    "source": "https://one-piece.com/character/luffy/index.html",
+    "type_source": "officielle"
+  },
+  "13_2": {
+    "nom": "Roronoa Zoro",
+    "age": 21,
+    "taille_cm": 181,
+    "repere": "Après les deux années d’ellipse",
+    "source": "https://one-piece.com/character/zoro/index.html",
+    "type_source": "officielle"
+  },
+  "1_1": {
+    "nom": "Kenzo Tenma",
+    "age": 28,
+    "taille_cm": null,
+    "repere": "Début du récit",
+    "source": "https://anilist.co/character/718",
+    "type_source": "secondaire"
+  },
+  "51_1": {
+    "nom": "Hanamichi Sakuragi",
+    "age": null,
+    "taille_cm": 189.2,
+    "repere": "Profil du joueur",
+    "source": "https://anilist.co/character/310",
+    "type_source": "secondaire"
+  },
+  "25_2": {
+    "nom": "Alphonse Elric",
+    "age": 14,
+    "taille_cm": null,
+    "repere": "Profil initial",
+    "source": "https://anilist.co/character/12",
+    "type_source": "secondaire"
+  },
+  "336_1": {
+    "nom": "Eikichi Onizuka",
+    "age": 22,
+    "taille_cm": null,
+    "repere": "Début de GTO",
+    "source": "https://kodansha.us/series/gto-great-teacher-onizuka/",
+    "type_source": "officielle"
+  },
+  "1224_1": {
+    "nom": "Rei Kiriyama",
+    "age": 17,
+    "taille_cm": 170,
+    "repere": "Profil initial",
+    "source": "https://anilist.co/character/21044",
+    "type_source": "secondaire"
+  },
+  "104_1": {
+    "nom": "Yotsuba Koiwai",
+    "age": 5,
+    "taille_cm": null,
+    "repere": "Début de la série",
+    "source": "https://anilist.co/character/3568",
+    "type_source": "secondaire"
+  },
+  "116778_1": {
+    "nom": "Denji",
+    "age": 16,
+    "taille_cm": null,
+    "repere": "Début de Chainsaw Man",
+    "source": "https://www.anime.com/characters/denji",
+    "type_source": "secondaire"
+  },
+  "90125_1": {
+    "nom": "Kaguya Shinomiya",
+    "age": 17,
+    "taille_cm": 158,
+    "repere": "Profil du personnage",
+    "source": "https://anilist.co/character/120649/Shinomiya-Kaguya",
+    "type_source": "secondaire"
+  },
+  "26_1": {
+    "nom": "Gon Freecss",
+    "age": 12,
+    "taille_cm": 154,
+    "repere": "Profil du jeune chasseur",
+    "source": "https://www.anime.com/characters/gon-freecss",
+    "type_source": "secondaire"
+  },
+  "35243_1": {
+    "nom": "Shoyo Hinata",
+    "age": 16,
+    "taille_cm": 162.8,
+    "repere": "Première année du lycée (taille au début de l’année)",
+    "source": "https://www.anime.com/characters/shouyou-hinata",
+    "type_source": "secondaire"
+  },
+  "11_1": {
+    "nom": "Naruto Uzumaki",
+    "age": 12,
+    "taille_cm": 145.3,
+    "repere": "Première partie, première fiche du databook",
+    "source": "https://www.fanverse.org/threads/databook-collection-thread-part-i.496343/",
+    "type_source": "secondaire"
+  },
+  "11_2": {
+    "nom": "Sasuke Uchiha",
+    "age": 12,
+    "taille_cm": 150.8,
+    "repere": "Première partie, première fiche du databook",
+    "source": "https://www.fanverse.org/threads/databook-collection-thread-part-i.496343/",
+    "type_source": "secondaire"
+  },
+  "75989_1": {
+    "nom": "Izuku Midoriya",
+    "age": null,
+    "taille_cm": 166,
+    "repere": "Fiche officielle de la série animée",
+    "source": "https://www.heroaca.com/character/chara_group01/01-01/",
+    "type_source": "officielle"
+  },
+  "96792_1": {
+    "nom": "Tanjiro Kamado",
+    "age": 15,
+    "taille_cm": 165,
+    "repere": "Après son entraînement initial",
+    "source": "https://www.oricon-group.com/news/5573/",
+    "type_source": "secondaire"
+  },
+  "86337_1": {
+    "nom": "Asta",
+    "age": 15,
+    "taille_cm": 155,
+    "repere": "Début de l’histoire",
+    "source": "https://anibase.net/fr/character/mwGLn/Asta",
+    "type_source": "secondaire"
+  },
+  "124719_1": {
+    "nom": "Kafka Hibino",
+    "age": 32,
+    "taille_cm": 181,
+    "repere": "Profil de la série",
+    "source": "https://www.oricon-group.com/news/5086/",
+    "type_source": "secondaire"
+  },
+  "114745_1": {
+    "nom": "Yoichi Isagi",
+    "age": 16,
+    "taille_cm": null,
+    "repere": "Présentation de la première saison",
+    "source": "https://tv.bluelock-pr.com/tv1st/character/",
+    "type_source": "officielle"
+  },
+  "131586_1": {
+    "nom": "Rudo",
+    "age": 15,
+    "taille_cm": 163,
+    "repere": "Profil du personnage",
+    "source": "https://anilist.co/character/266433/Rudo",
+    "type_source": "secondaire"
+  },
+  "7_1": {
+    "nom": "Ippo Makunouchi",
+    "age": null,
+    "taille_cm": 164,
+    "repere": "Profil du boxeur",
+    "source": "https://anilist.co/character/15/Ippo-Makunouchi",
+    "type_source": "secondaire"
+  },
+  "102_1": {
+    "nom": "Tohru Honda",
+    "age": 16,
+    "taille_cm": null,
+    "repere": "Début de l’histoire",
+    "source": "https://anilist.co/character/207",
+    "type_source": "secondaire"
+  },
+  "142_1": {
+    "nom": "Shotaro Kaneda",
+    "age": 16,
+    "taille_cm": 168,
+    "repere": "Profil du personnage",
+    "source": "https://www.absoluteanime.com/akira/kaneda",
+    "type_source": "secondaire"
+  },
+  "664_1": {
+    "nom": "Yona",
+    "age": 16,
+    "taille_cm": 157,
+    "repere": "Début de son aventure",
+    "source": "https://www.anime.com/characters/yona-1",
+    "type_source": "secondaire"
+  },
+  "24294_1": {
+    "nom": "Futaba Yoshioka",
+    "age": 17,
+    "taille_cm": 160,
+    "repere": "Profil au lycée",
+    "source": "https://anilist.co/character/41025",
+    "type_source": "secondaire"
+  },
+  "2921_1": {
+    "nom": "Misaki Ayuzawa",
+    "age": 16,
+    "taille_cm": 165,
+    "repere": "Profil du personnage",
+    "source": "https://anilist.co/character/14941",
+    "type_source": "secondaire"
+  },
+  "14893_1": {
+    "nom": "Koyomi Araragi",
+    "age": 17,
+    "taille_cm": 165,
+    "repere": "Début de la série",
+    "source": "https://anilist.co/character/22036",
+    "type_source": "secondaire"
+  },
+  "28_1": {
+    "nom": "Gintoki Sakata",
+    "age": 27,
+    "taille_cm": 177,
+    "repere": "Profil du personnage",
+    "source": "https://anilist.co/character/672",
+    "type_source": "secondaire"
+  },
+  "44_1": {
+    "nom": "Kenshin Himura",
+    "age": null,
+    "taille_cm": 158,
+    "repere": "Profil du personnage",
+    "source": "https://anilist.co/character/147/Kenshin-Himura",
+    "type_source": "secondaire"
+  },
+  "53_1": {
+    "nom": "Yusuke Urameshi",
+    "age": 14,
+    "taille_cm": null,
+    "repere": "Début de la série",
+    "source": "https://www.absoluteanime.com/yu_yu_hakusho/yusuke",
+    "type_source": "secondaire"
+  },
+  "988_1": {
+    "nom": "Kagome Higurashi",
+    "age": 15,
+    "taille_cm": 157.5,
+    "repere": "Profil de l’héroïne au début de la série (source secondaire)",
+    "source": "https://anilist.co/character/1354/Higurashi-Kagome",
+    "type_source": "secondaire"
+  },
+  "74_1": {
+    "nom": "Lucy Heartfilia",
+    "age": 17,
+    "taille_cm": 165,
+    "repere": "Début de Fairy Tail",
+    "source": "https://www.absoluteanime.com/fairy_tail/lucy",
+    "type_source": "secondaire"
+  },
+  "442_1": {
+    "nom": "Kei Kurono",
+    "age": 17,
+    "taille_cm": 168,
+    "repere": "Profil initial",
+    "source": "https://anilist.co/character/2867",
+    "type_source": "secondaire"
+  },
+  "78523_1": {
+    "nom": "Laios Touden",
+    "age": null,
+    "taille_cm": 185,
+    "repere": "Profil du personnage",
+    "source": "https://anibase.net/en/character/lB03g/Laios-Touden",
+    "type_source": "secondaire"
+  },
+  "114793_1": {
+    "nom": "Yatora Yaguchi",
+    "age": null,
+    "taille_cm": 173,
+    "repere": "Profil du personnage",
+    "source": "https://anilist.co/character/144674/Yatora-Yaguchi",
+    "type_source": "secondaire"
+  },
+  "91154_1": {
+    "nom": "Shinra Kusakabe",
+    "age": 17,
+    "taille_cm": 173,
+    "repere": "Profil initial",
+    "source": "https://anilist.co/character/120462/Shinra-Kusakabe",
+    "type_source": "secondaire"
+  },
+  "127907_1": {
+    "nom": "Fuko Izumo",
+    "age": 18,
+    "taille_cm": null,
+    "repere": "Début de l’histoire",
+    "source": "https://epicstream.com/article/undead-unluck-characters",
+    "type_source": "secondaire"
+  },
+  "1155_1": {
+    "nom": "Allen Walker",
+    "age": 15,
+    "taille_cm": 168,
+    "repere": "Profil initial",
+    "source": "https://anilist.co/character/139/",
+    "type_source": "secondaire"
+  },
+  "175_1": {
+    "nom": "Tsunayoshi Sawada",
+    "age": 13,
+    "taille_cm": 157,
+    "repere": "Profil initial",
+    "source": "https://anilist.co/character/670",
+    "type_source": "secondaire"
+  },
+  "14790_1": {
+    "nom": "Aladin",
+    "age": 10,
+    "taille_cm": 130,
+    "repere": "Arc du donjon",
+    "source": "https://www.magi.moe/aladdin.html",
+    "type_source": "officielle"
+  },
+  "2_1": {
+    "nom": "Guts",
+    "age": 24,
+    "taille_cm": 204,
+    "repere": "Estimations du guide officiel (2016), retranscrites par une source secondaire",
+    "source": "https://specterscans.me/series/berserk/wiki/berserk-official-guidebook",
+    "type_source": "secondaire",
+    "estimation": true
+  },
+  "2_2": {
+    "nom": "Casca",
+    "age": 24,
+    "taille_cm": 165,
+    "repere": "Estimations du guide officiel (2016), retranscrites par une source secondaire",
+    "source": "https://specterscans.me/series/berserk/wiki/berserk-official-guidebook",
+    "type_source": "secondaire",
+    "estimation": true
+  },
+  "642_1": {
+    "nom": "Thorfinn",
+    "age": 6,
+    "taille_cm": null,
+    "repere": "Âge au prologue ; l’âge évolue ensuite",
+    "source": "https://anilist.co/character/10138/",
+    "type_source": "secondaire"
+  },
+  "25_1": {
+    "nom": "Edward Elric",
+    "age": 15,
+    "taille_cm": 149,
+    "repere": "Début de la série ; taille variable au fil du récit",
+    "source": "https://anilist.co/character/11/edward-elric",
+    "type_source": "secondaire"
+  },
+  "113138_1": {
+    "nom": "Yuji Itadori",
+    "age": 15,
+    "taille_cm": 173,
+    "repere": "Profil durant son entrée au lycée d’exorcisme",
+    "source": "https://anilist.co/character/127212/yuuji-itadori",
+    "type_source": "secondaire"
+  },
+  "21_1": {
+    "nom": "Light Yagami",
+    "age": 17,
+    "taille_cm": 179,
+    "repere": "Début du manga ; référence au guide Death Note: How to Read",
+    "source": "https://www.absoluteanime.com/death_note/light",
+    "type_source": "secondaire"
+  },
+  "44347_1": {
+    "nom": "Saitama",
+    "age": 25,
+    "taille_cm": 175,
+    "repere": "Profil du protagoniste",
+    "source": "https://www.animecharactersdatabase.com/characters.php?id=70498",
+    "type_source": "secondaire"
+  },
+  "33327_1": {
+    "nom": "Ken Kaneki",
+    "age": 18,
+    "taille_cm": 169,
+    "repere": "Début de Tokyo Ghoul, avant Tokyo Ghoul:re",
+    "source": "https://www.kanetou.licious.org/intro/kaneki",
+    "type_source": "secondaire"
+  },
+  "12_1": {
+    "nom": "Ichigo Kurosaki",
+    "age": null,
+    "taille_cm": 181,
+    "repere": "Taille du profil tardif, âge variable durant le récit",
+    "source": "https://anilist.co/character/5/Ichigo-Kurosaki",
+    "type_source": "secondaire"
+  },
+  "100448_1": {
+    "nom": "Takemichi Hanagaki",
+    "age": 14,
+    "taille_cm": 165,
+    "repere": "Chronologie de 2005",
+    "source": "https://anibase.net/en/character/4dNxB/Takemichi-Hanagaki",
+    "type_source": "secondaire"
+  },
+  "100128_1": {
+    "nom": "Emma",
+    "age": 11,
+    "taille_cm": 145,
+    "repere": "Début de The Promised Neverland",
+    "source": "https://anibase.net/en/character/4Zny8/Emma",
+    "type_source": "secondaire"
+  },
+  "103897_1": {
+    "nom": "Senku Ishigami",
+    "age": null,
+    "taille_cm": 171,
+    "repere": "Taille du profil de la série ; âge chronologique variable",
+    "source": "https://taizen.moe/character/124142",
+    "type_source": "secondaire"
+  },
+  "119161_1": {
+    "nom": "Loid Forger",
+    "age": null,
+    "taille_cm": 187,
+    "repere": "Taille du profil ; âge exact non communiqué",
+    "source": "https://anilist.co/character/138101",
+    "type_source": "secondaire"
+  },
+  "126479_1": {
+    "nom": "Aqua Hoshino",
+    "age": null,
+    "taille_cm": 172,
+    "repere": "Profil adolescent ; âge exact dépendant de la période",
+    "source": "https://anibase.net/en/character/4d0Q4/Aqua-Hoshino",
+    "type_source": "secondaire"
+  },
+  "117195_1": {
+    "nom": "Haruka Sakura",
+    "age": null,
+    "taille_cm": 169,
+    "repere": "Présentation du personnage par Animate Times",
+    "source": "https://www.animatetimes.com/news/details.php?id=1711552627",
+    "type_source": "secondaire"
+  },
+  "128595_1": {
+    "nom": "Taro Sakamoto",
+    "age": 27,
+    "taille_cm": 188,
+    "repere": "Profil de Sakamoto Days",
+    "source": "https://www.anime.com/characters/tarou-sakamoto",
+    "type_source": "secondaire"
+  },
+  "162479_1": {
+    "nom": "Chihiro Rokuhira",
+    "age": 18,
+    "taille_cm": null,
+    "repere": "Après l’ellipse de trois ans",
+    "source": "https://kagurabachi.org/characters/chihiro.html",
+    "type_source": "secondaire"
+  },
+  "55215_1": {
+    "nom": "Arata Kaizaki",
+    "age": 27,
+    "taille_cm": 176,
+    "repere": "Âge réel au début de ReLIFE",
+    "source": "https://www.animecharactersdatabase.com/characters.php?id=77325",
+    "type_source": "secondaire"
+  },
+  "85135_1": {
+    "nom": "Riko",
+    "age": 12,
+    "taille_cm": null,
+    "repere": "Début de l’aventure",
+    "source": "https://en.wikipedia.org/wiki/List_of_Made_in_Abyss_characters",
+    "type_source": "secondaire"
+  },
+  "104565_1": {
+    "nom": "Legoshi",
+    "age": 17,
+    "taille_cm": 185,
+    "repere": "Profil initial de Beastars",
+    "source": "https://www.animeclick.it/personaggio/99645/legoshi",
+    "type_source": "secondaire"
+  },
+  "112268_1": {
+    "nom": "Wakana Gojo",
+    "age": 15,
+    "taille_cm": null,
+    "repere": "Titre de l’épisode de la saison 2 confirmant son âge",
+    "source": "https://tv.apple.com/us/episode/wakana-gojo-15-years-old-teenager/umc.cmc.42akn5vots0dzh7ri55k9mamr?showId=umc.cmc.2okl89pm42qe246klo7rtttu4",
+    "type_source": "diffuseur"
+  },
+  "89357_1": {
+    "nom": "Narumi Momose",
+    "age": null,
+    "taille_cm": 154,
+    "repere": "Taille du profil de la série",
+    "source": "https://anibase.net/en/character/4WPLx/Narumi-Momose",
+    "type_source": "secondaire"
+  },
+  "110737_1": {
+    "nom": "Mash Burnedead",
+    "age": null,
+    "taille_cm": 171,
+    "repere": "Fiche officielle de la saison 1",
+    "source": "https://mashleanime.com/1st/character/",
+    "type_source": "officielle"
+  },
+  "104493_1": {
+    "nom": "Ohma Tokita",
+    "age": 28,
+    "taille_cm": 182,
+    "repere": "Profil du combattant ; taille officielle et âge de la base secondaire",
+    "source": "https://www.animecharactersdatabase.com/characters.php?id=104243",
+    "type_source": "secondaire",
+    "source_taille": "https://kengan.net/chara/"
+  }
+}

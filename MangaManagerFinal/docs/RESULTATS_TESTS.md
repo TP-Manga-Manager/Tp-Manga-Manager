@@ -1,6 +1,6 @@
 # Bilan de vérification du projet
 
-## Contrôles de la dernière revue
+## Contrôles historiques (avant la synchronisation des médias)
 
 | Contrôle | Résultat |
 | --- | --- |
@@ -14,7 +14,7 @@
 | Démonstration hors ligne sur Windows | Captures réelles : un résultat du cache, sept champs complétés, Aurore à 30 chapitres |
 | Import en ligne sur Windows | Non validé : erreur de connexion observée |
 
-Le code de production des 12 étapes et de la version finale envoyé par les étudiants reste inchangé. L'étape 1 produit deux avertissements de comparaison signé/non signé lors de la compilation avec -Wall -Wextra ; ils n'empêchent pas l'exécution. Le contrôle sur Linux ne remplace pas une recompilation de Qt/Windows, ni l'écoute des médias sur le PC de soutenance. La vidéo de démonstration et les captures fournies sont conservées.
+Lors de cette revue historique, le code de production avait été conservé. L'étape 1 produit deux avertissements de comparaison signé/non signé lors de la compilation avec -Wall -Wextra ; ils n'empêchent pas l'exécution. Le contrôle sur Linux ne remplace pas une recompilation de Qt/Windows, ni l'écoute des médias sur le PC de soutenance. La vidéo de démonstration et les captures fournies sont conservées.
 
 ## Bibliothèques et versions
 
@@ -42,3 +42,12 @@ ctest --test-dir build --output-on-failure
 python tests/test_etape12.py build/manga_etape12.exe
 python tests/test_cas_limites.py build/manga_etape12.exe
 ```
+
+## Revue actuelle : synchronisation des médias
+- Compilation de la console finale avec GCC 14.2 (Linux, C++17) : réussie.
+- Tests de CRUD et sauvegarde : 12 scénarios réussis.
+- Tests des six cas limites : 6/6.
+- Tests des profils et du cache/API : réussis, hors ligne.
+- Le contrôle de la présence et des empreintes des fichiers est reproductible avec `python outils/verifier_medias.py` depuis la racine ; l'option `--ffprobe` contrôle les MP4.
+- Le nouveau rendu Qt doit être recompilé et vérifié sur Windows : Qt 6 de développement et CMake n'étaient pas disponibles dans l'environnement de cette revue.
+- Les captures et la démonstration générale précédentes ne prouvent pas le rendu de la nouvelle interface.

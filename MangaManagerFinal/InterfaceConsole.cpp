@@ -14,7 +14,7 @@ using json = nlohmann::json;
 static const vector<string> options = {
     "1. Catalogue", "2. Recherche", "3. Top 5", "4. Trier",
     "5. Fiche manga", "6. Gestion", "7. Filtre score", "8. Parametres",
-    "9. Personnages", "10. Affichage", "11. Disposition", "0. Quitter"
+    "9. Personnages", "10. Affichage", "11. Disposition", "12. Galerie", "13. Ambiance", "14. Demonstration", "0. Quitter"
 };
 
 string InterfaceConsole::nomDisposition() const
@@ -199,6 +199,9 @@ string InterfaceConsole::nomAction(int choix)
         case 9: return "Recherche de personnage";
         case 10: return "Affichage console";
         case 11: return "Disposition";
+        case 12: return "Galerie";
+        case 13: return "Ambiance";
+        case 14: return "Demonstration";
         default: return "Choix invalide";
     }
 }

@@ -1,3 +1,5 @@
+> **Interface actuelle :** galerie, fiche couverture + synopsis, 100 couvertures et 100 vidéos locales de présentation (20 s, HD, sans son), références et import par identifiant. Les médias fictifs de test restent séparés.
+
 # Manga Manager — extensions avancées : jalon 1
 
 Cette version complète est indépendante d'ExtensionGraphique. Elle reprend
@@ -7,22 +9,16 @@ et clair. Ne pas écraser votre version validée.
 
 ## Installation Windows
 
-Télécharger l'archive `MangaManager_Expert_1.zip` dans Téléchargements.
-Fermer Manga Manager. Dans MSYS2 UCRT64 (Qt, CMake, Ninja et GCC déjà installés) :
-
-    cd "/c/Users/HP/Desktop/Tp Manga Manager"
-    unzip "/c/Users/HP/Downloads/MangaManager_Expert_1.zip" -d MangaManagerExpert
-    cd MangaManagerExpert
-    cp ../ExtensionGraphique/mangas.json mangas.json
-    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-    cmake --build build --target manga_graphique test_profils -j2
-    ./build/test_profils.exe
-    ./build/manga_graphique.exe
-
-Si unzip n'est pas disponible, extraire avec l'Explorateur Windows dans un
-nouveau dossier nommé MangaManagerExpert au même niveau qu'ExtensionGraphique.
-Ne pas extraire deux fois dans un même dossier ; choisir un nouveau dossier.
-Ne pas réinstaller Qt. Ne pas déplacer l'exécutable seul.
+Depuis le dossier racine du ZIP extrait, lancer MSYS2 UCRT64 :
+```bash
+cd MangaManagerExpert
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target manga_graphique test_profils -j2
+./build/test_profils.exe
+./build/manga_graphique.exe
+```
+Le catalogue et les médias sont inclus. Ne pas remplacer le catalogue réel.
+Ne pas déplacer l’exécutable seul.
 
 Les profils sont stockés dans `mangas.json.profils.json` et non dans
 mangas.json. Chaque autre catalogue utilise son propre fichier de profils.

@@ -1,0 +1,507 @@
+[
+  {
+    "etape": "Etape1",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "chargement et affichage",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape2",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "chargement et affichage",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape3",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "chargement et affichage",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape4",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape5",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape6",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape7",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape8",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "menu audio",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape9",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape_10",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "dimensions console",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape_11",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "dimensions console",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "menu disposition",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "Etape_12",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "dimensions console",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "menu disposition",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "ExtensionGraphique",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "dimensions console",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "menu disposition",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "MangaManagerExpert",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "dimensions console",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "menu disposition",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "etape": "MangaManagerFinal",
+    "compilation": true,
+    "tests": true,
+    "scenarios": [
+      {
+        "test": "catalogue et sortie",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par titre",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche par ID",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "top 5",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "fiche et synopsis",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "recherche personnage",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "dimensions console",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "test": "menu disposition",
+        "ok": true,
+        "detail": ""
+      }
+    ]
+  }
+]

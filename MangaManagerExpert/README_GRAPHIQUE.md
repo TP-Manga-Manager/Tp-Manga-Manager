@@ -1,3 +1,5 @@
+> **Interface actuelle :** galerie, fiche couverture + synopsis, 100 couvertures et 100 vidéos locales de présentation (20 s, HD, sans son), références et import par identifiant. Les médias fictifs de test restent séparés.
+
 # Manga Manager — extension graphique (Qt 6)
 
 Version de départ du parcours B du guide TP. Elle conserve l'étape 12 console
@@ -7,15 +9,11 @@ et ses classes métier. La fenêtre graphique est un deuxième exécutable,
 ## 1. Préparer le dossier
 
 Décompresser l'archive dans un dossier **ExtensionGraphique**, à côté de
-Etape_12. Copier **Etape_12/mangas.json**, la version corrigée à 100 mangas,
-dans ExtensionGraphique. Le json.hpp 3.11.3 est déjà joint (licence MIT).
+Etape_12. Le catalogue corrigé à 100 mangas est déjà fourni dans ce dossier. Le json.hpp 3.11.3 est déjà joint (licence MIT).
 Le catalogue de 2 mangas fictifs est un jeu de test séparé. Ne pas remplacer
 le catalogue réel par ce fichier.
 
-Depuis PowerShell à la racine du TP :
-```powershell
-Copy-Item .\Etape_12\mangas.json .\ExtensionGraphique\mangas.json
-```
+Aucune copie du catalogue n’est nécessaire.
 
 ## 2. Dépendances Windows (MSYS2 UCRT64)
 
@@ -77,7 +75,7 @@ sur un autre PC sans déploiement des dépendances.
   12 sont réutilisés : l'interface construit une copie, valide la sauvegarde,
   puis remplace le catalogue en mémoire seulement en cas de succès.
 
-Aucune image ni musique commerciale n'a été ajoutée. Le catalogue corrigé
+Les couvertures proviennent des fichiers remis par l’équipe ; leur permission d’usage reste à confirmer. Aucune nouvelle piste audio n’a été ajoutée. Le catalogue corrigé
 peut contenir des chemins manquants ou des informations inconnues ; ces champs
 restent indiqués comme tels. Les médias de démonstration fictifs déjà utilisés
 dans les étapes précédentes sont présents dans assets/.

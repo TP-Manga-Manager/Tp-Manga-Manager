@@ -1,0 +1,91 @@
+100 mangas charges, 0 ignores.
+
+----------------------------------------
+
+================================================================================
+MANGA MANAGER
+================================================================================
+NAVIGATION
+1. Catalogue | 2. Recherche | 3. Top 5 | 4. Trier | 5. Fiche manga | 6. Gestion
+7. Filtre score | 8. Parametres | 9. Personnages | 10. Affichage
+11. Disposition | 12. Galerie | 13. Ambiance | 14. Demonstration | 0. Quitter
+--------------------------------------------------------------------------------
+ZONE PRINCIPALE
+Catalogue : 100 mangas en memoire
+Disposition : HAUT
+Derniere operation : Aucune operation
+Choisissez une action pour consulter le contenu.
+F11 / ESC / Q : commandes texte.
+================================================================================
+Votre choix : 
+----------------------------------------
+
+MANGA MANAGER > Fiche / multimedia / personnages
+--------------------------------------------------------------------------------
+ZONE PRINCIPALE
+Entrez l'identifiant du manga : 
+===== FICHE DETAILLEE =====
+ID : 13
+Titre : One Piece
+Titre original : ONE PIECE
+Titres alternatifs : Wan Pīsu
+Auteur : Eiichiro Oda
+Date de publication : 1997
+Statut : En cours
+Genres : Aventure, Fantasy
+Chapitres : Inconnu
+Score : 9.22
+Synopsis : Luffy rassemble un équipage pour traverser Grand Line et retrouver le trésor qui fera de lui le roi des pirates.
+
+--- Media (chemins uniquement) ---
+Couverture : assets/images/13.png
+Bande-annonce : assets/videos/13.mp4
+Audio : assets/audio/archives_du_vent_ambiance.mp3
+
+--- Personnages enregistres : 2 ---
+1 - Monkey D. Luffy (Personnage principal)
+2 - Roronoa Zoro (Épéiste)
+
+===== MULTIMEDIA =====
+1. Ouvrir la couverture
+2. Lire la bande-annonce
+3. Gestion du son
+4. Consulter les personnages
+0. Retour au menu principal
+Votre choix : 
+Appuyez sur Entree pour revenir au menu principal...
+----------------------------------------
+
+================================================================================
+MANGA MANAGER
+================================================================================
+NAVIGATION
+1. Catalogue | 2. Recherche | 3. Top 5 | 4. Trier | 5. Fiche manga | 6. Gestion
+7. Filtre score | 8. Parametres | 9. Personnages | 10. Affichage
+11. Disposition | 12. Galerie | 13. Ambiance | 14. Demonstration | 0. Quitter
+--------------------------------------------------------------------------------
+ZONE PRINCIPALE
+Catalogue : 100 mangas en memoire
+Disposition : HAUT
+Derniere operation : Fiche / multimedia / personnages
+Choisissez une action pour consulter le contenu.
+F11 / ESC / Q : commandes texte.
+================================================================================
+Votre choix : Saisie invalide.
+
+================================================================================
+MANGA MANAGER
+================================================================================
+NAVIGATION
+1. Catalogue | 2. Recherche | 3. Top 5 | 4. Trier | 5. Fiche manga | 6. Gestion
+7. Filtre score | 8. Parametres | 9. Personnages | 10. Affichage
+11. Disposition | 12. Galerie | 13. Ambiance | 14. Demonstration | 0. Quitter
+--------------------------------------------------------------------------------
+ZONE PRINCIPALE
+Catalogue : 100 mangas en memoire
+Disposition : HAUT
+Derniere operation : Fiche / multimedia / personnages
+Choisissez une action pour consulter le contenu.
+F11 / ESC / Q : commandes texte.
+================================================================================
+Votre choix : Au revoir !

@@ -25,3 +25,9 @@ tests/mangas_demo_horsligne.json
 tests/mangas_video_*.json
 .env
 .env.*
+
+# Intermédiaires facultatifs de génération
+**/assets/videos_nouvelles/
+**/assets/cartes_video/
+**/assets/videos_anciennes/
+__pycache__/
